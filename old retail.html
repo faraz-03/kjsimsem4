@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retail Marketing — Exam Intelligence Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f3ee;
+  --surface: #ffffff;
+  --surface2: #f0ebe3;
+  --ink: #1a1510;
+  --muted: rgba(26,21,16,0.55);
+  --dimmed: rgba(26,21,16,0.32);
+  --border: rgba(26,21,16,0.1);
+  --border-strong: rgba(26,21,16,0.22);
+
+  --rust: #c2491a;
+  --rust-pale: #fdf0eb;
+  --rust-mid: #3d1508;
+
+  --forest: #1f5c3a;
+  --forest-pale: #eaf4ee;
+
+  --indigo: #2d3fa0;
+  --indigo-pale: #eef0fb;
+
+  --amber: #9a6500;
+  --amber-pale: #fdf4e0;
+
+  --purple: #6b3fa0;
+  --purple-pale: #f5eeff;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.65; overflow-x: hidden; }
+
+/* Subtle halftone-like noise */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── MASTHEAD ── */
+.masthead {
+  position: relative;
+  background: var(--ink);
+  color: #f7f3ee;
+  overflow: hidden;
+}
+
+.masthead-accent {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 110%, rgba(194,73,26,0.3) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 70% at -5% 40%, rgba(31,92,58,0.25) 0%, transparent 50%),
+    linear-gradient(155deg, #1a1510 0%, #0f0d0a 100%);
+}
+
+/* Shopping bag silhouette decoration */
+.masthead-deco {
+  position: absolute;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.04;
+  font-size: 240px;
+  line-height: 1;
+  pointer-events: none;
+  font-family: serif;
+}
+
+.masthead-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 52px 40px 44px;
+}
+
+.masthead-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.masthead-eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--rust); }
+
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #f7f3ee;
+  margin-bottom: 14px;
+}
+h1 em { font-style: italic; color: var(--rust); }
+
+.masthead-sub { font-size: 14px; color: rgba(247,243,238,0.55); max-width: 500px; line-height: 1.75; margin-bottom: 32px; }
+
+.masthead-chips { display: flex; gap: 20px; flex-wrap: wrap; }
+.masthead-chip {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: rgba(247,243,238,0.45);
+  display: flex;
+  gap: 6px;
+}
+.masthead-chip strong { color: rgba(247,243,238,0.85); font-weight: 500; }
+
+/* ── LEGEND STRIP ── */
+.legend-strip {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 40px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.legend-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--dimmed); }
+.legend-items { display: flex; gap: 18px; flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── MAIN ── */
+main { max-width: 920px; margin: 0 auto; padding: 44px 40px 80px; position: relative; z-index: 1; }
+
+/* ── SECTION HEADER ── */
+.section-hdr {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--ink);
+}
+.section-hdr h2 { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 700; line-height: 1; }
+.sec-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 2px;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+.sec-hot { background: var(--rust); color: #fff; }
+.sec-warm { background: var(--amber); color: #fff; }
+.sec-cool { background: var(--indigo); color: #fff; }
+
+/* ── CARDS ── */
+.cards { display: flex; flex-direction: column; gap: 14px; margin-bottom: 44px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 5px 1fr;
+  transition: box-shadow 0.18s, transform 0.18s;
+}
+.card:hover { box-shadow: 0 6px 28px rgba(26,21,16,0.1); transform: translateY(-2px); }
+
+.stripe { width: 5px; }
+.s-rust { background: var(--rust); }
+.s-amber { background: var(--amber); }
+.s-indigo { background: var(--indigo); }
+.s-forest { background: var(--forest); }
+
+.card-body {
+  padding: 18px 22px;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 0;
+}
+.card-left { padding-right: 18px; border-right: 1px solid var(--border); }
+.card-right { padding-left: 22px; display: flex; flex-direction: column; }
+
+.card-topic { font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 700; line-height: 1.3; margin-bottom: 10px; }
+.card-sess { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dimmed); margin-bottom: 6px; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
+.tag { font-size: 10px; font-family: 'IBM Plex Mono', monospace; font-weight: 500; padding: 2px 8px; border-radius: 2px; letter-spacing: 0.04em; }
+.t-sess { background: var(--surface2); color: var(--muted); border: 1px solid var(--border); }
+.t-co { background: var(--forest); color: #fff; }
+
+.freq-lbl { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dimmed); margin-bottom: 4px; }
+.freq-bar { height: 5px; background: var(--surface2); border-radius: 3px; overflow: hidden; margin-bottom: 3px; }
+.freq-fill { height: 100%; border-radius: 3px; }
+.f-rust { background: var(--rust); }
+.f-amber { background: var(--amber); }
+.f-indigo { background: var(--indigo); }
+.freq-ct { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; }
+
+.chips { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 10px; }
+.chip { font-size: 10px; font-family: 'IBM Plex Mono', monospace; font-weight: 500; padding: 2px 8px; border-radius: 2px; letter-spacing: 0.04em; }
+.c22 { background: #eef0fb; color: #1e2d8a; border: 1px solid #c5cbf5; }
+.c24 { background: #fdf0eb; color: #8a2a0a; border: 1px solid #f5c2a8; }
+.c25 { background: #eaf4ee; color: #1a5c3a; border: 1px solid #a8d9b8; }
+
+.how { font-size: 13px; color: var(--muted); line-height: 1.65; margin-bottom: 10px; }
+.note { font-size: 12px; color: rgba(26,21,16,0.48); line-height: 1.55; padding: 7px 12px; background: var(--amber-pale); border-left: 3px solid var(--amber); border-radius: 0 3px 3px 0; margin-bottom: 10px; }
+
+/* ── TOGGLE BUTTONS ── */
+.btn-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: auto; }
+.tbtn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 6px 13px; border-radius: 2px;
+  border: 1px solid var(--border-strong);
+  background: transparent; color: var(--muted);
+  cursor: pointer; transition: all 0.16s ease;
+}
+.tbtn:hover { background: var(--surface2); color: var(--ink); }
+.tbtn.active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.tbtn.ans-btn { border-color: rgba(31,92,58,0.4); color: var(--forest); }
+.tbtn.ans-btn:hover { background: var(--forest-pale); }
+.tbtn.ans-btn.active { background: var(--forest); border-color: var(--forest); color: #fff; }
+.tbtn.mem-btn { border-color: rgba(107,63,160,0.35); color: var(--purple); }
+.tbtn.mem-btn:hover { background: var(--purple-pale); }
+.tbtn.mem-btn.active { background: var(--purple); border-color: var(--purple); color: #fff; }
+.btn-icon { display: inline-block; transition: transform 0.25s ease; font-size: 10px; line-height: 1; }
+.tbtn.active .btn-icon { transform: rotate(180deg); }
+
+/* ── DRAWERS ── */
+.drawer { grid-column: 1 / -1; max-height: 0; overflow: hidden; transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1), opacity 0.3s; opacity: 0; }
+.drawer.open { max-height: 8000px; opacity: 1; }
+
+/* Questions drawer */
+.q-inner { border-top: 1px solid var(--border); background: #fafaf8; padding: 16px 22px 18px 28px; }
+.q-hdr { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dimmed); margin-bottom: 12px; }
+.qlist { display: flex; flex-direction: column; gap: 9px; }
+.qitem { display: grid; grid-template-columns: 88px 1fr; border: 1px solid var(--border); border-radius: 3px; overflow: hidden; background: var(--surface); }
+.qtag-col { padding: 11px 8px; border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 13px; }
+.qyr { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 2px; }
+.qno { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--dimmed); }
+.qtext { padding: 11px 14px; font-size: 13px; line-height: 1.65; color: rgba(26,21,16,0.8); font-style: italic; }
+.qmk { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 10px; margin-top: 5px; padding: 1px 8px; background: var(--surface2); border-radius: 2px; color: var(--dimmed); font-style: normal; }
+
+/* Answer drawer */
+.a-inner { border-top: 2px solid var(--forest); background: var(--forest-pale); padding: 22px 28px 26px; }
+.a-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.a-lbl { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--forest); font-weight: 500; }
+.a-mark { font-family: 'IBM Plex Mono', monospace; font-size: 10px; padding: 2px 10px; background: var(--forest); color: #fff; border-radius: 2px; }
+.a-body h4 { font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 700; color: var(--forest); margin: 18px 0 7px; }
+.a-body h4:first-child { margin-top: 0; }
+.a-body p { font-size: 14px; line-height: 1.78; color: rgba(26,21,16,0.82); margin-bottom: 9px; }
+.a-body ul, .a-body ol { padding-left: 20px; margin-bottom: 9px; }
+.a-body li { font-size: 14px; line-height: 1.72; color: rgba(26,21,16,0.78); margin-bottom: 4px; }
+.a-body strong { font-weight: 600; color: var(--ink); }
+.a-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+.a-table th { background: var(--forest); color: #fff; padding: 8px 12px; text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.06em; font-weight: 500; }
+.a-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.55; }
+.a-table tr:last-child td { border-bottom: none; }
+.a-table tr:nth-child(even) td { background: rgba(31,92,58,0.04); }
+.a-callout { margin: 12px 0; padding: 10px 14px; background: var(--rust-pale); border-left: 3px solid var(--rust); border-radius: 0 3px 3px 0; font-size: 13px; color: rgba(194,73,26,0.88); line-height: 1.6; }
+
+/* Memory drawer */
+.m-inner { border-top: 2px solid var(--purple); background: var(--purple-pale); padding: 18px 28px 22px; }
+.m-lbl { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--purple); margin-bottom: 10px; font-weight: 500; }
+.m-inner p { font-size: 14px; line-height: 1.7; color: rgba(107,63,160,0.85); margin-bottom: 7px; }
+.m-inner ul { padding-left: 18px; margin-bottom: 8px; }
+.m-inner li { font-size: 13px; line-height: 1.65; color: rgba(107,63,160,0.78); margin-bottom: 4px; }
+.m-inner strong { color: var(--purple); font-weight: 600; }
+.acro { font-family: 'IBM Plex Mono', monospace; font-size: 1.2rem; font-weight: 500; color: var(--purple); letter-spacing: 0.1em; display: block; margin: 7px 0 5px; }
+
+/* Pattern box */
+.pattern-box { background: var(--ink); color: #f7f3ee; border-radius: 4px; padding: 26px 30px; margin-top: 44px; position: relative; overflow: hidden; }
+.pattern-box::before { content: ''; position: absolute; top: -35px; right: -35px; width: 180px; height: 180px; border-radius: 50%; border: 28px solid rgba(194,73,26,0.12); }
+.pattern-box::after { content: ''; position: absolute; bottom: -50px; right: 70px; width: 120px; height: 120px; border-radius: 50%; border: 18px solid rgba(31,92,58,0.12); }
+.pb-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rust); margin-bottom: 8px; }
+.pattern-box h3 { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 16px; }
+.pb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; position: relative; z-index: 1; }
+.pb-item { display: flex; gap: 10px; align-items: flex-start; }
+.pb-num { font-family: 'IBM Plex Mono', monospace; font-size: 1.5rem; font-weight: 500; color: var(--rust); line-height: 1; min-width: 28px; margin-top: 2px; }
+.pb-text { font-size: 13px; color: rgba(247,243,238,0.72); line-height: 1.55; }
+.pb-text strong { color: #f7f3ee; font-weight: 500; }
+
+/* Divider */
+.divider { margin: 38px 0; border: none; border-top: 1px solid var(--border); position: relative; }
+.divider::after { content: '✦'; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); background: var(--bg); padding: 0 12px; font-size: 9px; color: var(--amber); letter-spacing: 0.3em; }
+
+/* Footer */
+footer { border-top: 2px solid var(--ink); padding: 18px 40px; max-width: 920px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; position: relative; z-index: 1; }
+footer span { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dimmed); }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+.card { animation: fadeUp 0.5s ease both; }
+.card:nth-child(1){animation-delay:.04s}.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.12s}
+.card:nth-child(4){animation-delay:.16s}.card:nth-child(5){animation-delay:.20s}.card:nth-child(6){animation-delay:.24s}
+
+@media (max-width: 660px) {
+  .masthead-inner, main, footer { padding-left: 20px; padding-right: 20px; }
+  .legend-strip { padding: 10px 20px; }
+  .card-body { grid-template-columns: 1fr; }
+  .card-left { border-right: none; padding-right: 0; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+  .card-right { padding-left: 0; padding-top: 14px; }
+  .pb-grid { grid-template-columns: 1fr; }
+  .qitem { grid-template-columns: 72px 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-accent"></div>
+  <div class="masthead-deco">🛍</div>
+  <div class="masthead-inner">
+    <div class="masthead-eyebrow">MBA Marketing · Semester V</div>
+    <h1>Retail Marketing<br><em>Exam Intelligence</em></h1>
+    <p class="masthead-sub">Cross-paper analysis of repeated question themes mapped to the session plan — with model MBA answers and memory tricks.</p>
+    <div class="masthead-chips">
+      <div class="masthead-chip">Papers: <strong>3 (2022–2025)</strong></div>
+      <div class="masthead-chip">Course: <strong>Retail Marketing</strong></div>
+      <div class="masthead-chip">Sessions: <strong>15</strong></div>
+      <div class="masthead-chip">Prepared for Exam Practice</div>
+    </div>
+  </div>
+</header>
+
+<div class="legend-strip">
+  <span class="legend-label">Frequency</span>
+  <div class="legend-items">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--rust)"></div> 3 papers (High)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div> 2 papers (Medium)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--indigo)"></div> 1 paper (Watch)</div>
+  </div>
+</div>
+
+<main>
+
+<!-- ══ HIGH FREQUENCY ══ -->
+<div class="section-hdr">
+  <h2>High-Frequency Topics</h2>
+  <span class="sec-badge sec-hot">All 3 Papers</span>
+</div>
+
+<div class="cards">
+
+  <!-- CARD 1: Case Study — Retail Strategy -->
+  <div class="card">
+    <div class="stripe s-rust"></div>
+    <div class="card-body">
+      <div class="card-left">
+        <div class="card-topic">Compulsory Case Study — Retail Strategy & Format</div>
+        <div class="card-sess">Session Plan Reference</div>
+        <div class="tags"><span class="tag t-sess">Sessions 1–4, 7–8</span><span class="tag t-co">CO3</span><span class="tag t-co">CO4</span><span class="tag t-co">CO5</span></div>
+        <div class="freq-lbl">Frequency</div>
+        <div class="freq-bar"><div class="freq-fill f-rust" style="width:100%"></div></div>
+        <div class="freq-ct">3 / 3 papers</div>
+      </div>
+      <div class="card-right">
+        <div class="chips"><span class="chip c22">2022</span><span class="chip c24">2024</span><span class="chip c25">2025</span></div>
+        <p class="how">2022: Pantaloons brand strategy · 2024: Yousta (Reliance value retail) — competition, new categories, e-commerce · 2025: Pottery Barn India — market feasibility, success factors, retail strategy design</p>
+        <div class="note">Q1 is always a 20-mark compulsory case. It always asks: (a) competitive challenges + strategy, (b) retail strategy design/new categories, (c) omnichannel/e-commerce decision, (d) global retail expansion.</div>
+        <div class="btn-row">
+          <button class="tbtn" onclick="toggleD(this,'qd1')"><span class="btn-icon">▾</span> View exact questions</button>
+          <button class="tbtn ans-btn" onclick="toggleD(this,'ad1')"><span class="btn-icon">▾</span> Model answer</button>
+          <button class="tbtn mem-btn" onclick="toggleD(this,'md1')"><span class="btn-icon">▾</span> Memory tricks</button>
+        </div>
+      </div>
+    </div>
+    <div class="drawer" id="qd1">
+      <div class="q-inner">
+        <div class="q-hdr">Exact questions from past papers</div>
+        <div class="qlist">
+          <div class="qitem">
+            <div class="qtag-col"><span class="qyr c24">2024</span><span class="qno">Q1(a)</span></div>
+            <div class="qtext">What are the key challenges that Yousta retail format may face wrt to competition from the major players? Suggest strategies to address these challenges.<span class="qmk">7 marks</span></div>
+          </div>
+          <div class="qitem">
+            <div class="qtag-col"><span class="qyr c24">2024</span><span class="qno">Q1(b)</span></div>
+            <div class="qtext">How can Yousta increase their category from value apparel to new categories? Suggest any 2 new categories the brand can enter other than apparel to increase more footfalls.<span class="qmk">5 marks</span></div>
+          </div>
+          <div class="qitem">
+            <div class="qtag-col"><span class="qyr c24">2024</span><span class="qno">Q1(c)</span></div>
+            <div class="qtext">Do you think Yousta should launch their own e-commerce platform instead of depending on AJIO and Reliance JioMart platform? Give your opinion with justification.<span class="qmk">4 marks</span></div>
+          </div>
+          <div class="qitem">
+            <div class="qtag-col"><span class="qyr c24">2024</span><span class="qno">Q1(d)</span></div>
+            <div class="qtext">Design a Retail Strategy for Yousta if it wants to tap the South Asian markets like Malaysia, Indonesia, Burma etc.<span class="qmk">4 marks</span></div>
+          </div>
+          <div class="qitem">
+            <div class="qtag-col"><span class="qyr c25">2025</span><span class="qno">Q1(a)</span></div>
+            <div class="qtext">Do you think that there would be a market for the Pottery Barn retail brand growth story in India?<span class="qmk">7 marks</span></div>
+          </div>
+          <div class="qitem">
+            <div class="qtag-col"><span class="qyr c25">2025</span><span class="qno">Q1(b)</span></div>
+            <div class="qtext">What factors do you think Pottery Barn should take into consideration to get success in the Indian Market?<span class="qmk">7 marks</span></div>
+          </div>
+          <div class="qitem">
+            <div class="qtag-col"><span class="qyr c25">2025</span><span class="qno">Q1(c)</span></div>
+            <div class="qtext">Illustrate and design a Retail Strategy for Pottery Barn launch in Kingfisher Towers in Bengaluru and Jio World, Mumbai with their twin store launch to test waters in the Indian market?<span class="qmk">6 marks</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="drawer" id="ad1">
+      <div class="a-inner">
+        <div class="a-meta"><span class="a-lbl">✦ Model MBA Answer</span><span class="a-mark">20 marks compulsory</span></div>
+        <div class="a-body">
+          <h4>Framework: How to Answer Any Retail Case Study</h4>
+          <p>Every retail case Q1 follows the same blueprint: <strong>Situation → Challenge → Strategy → Execution</strong>. You open by acknowledging market opportunity, then diagnose the competitive threat, then prescribe a strategy using retail frameworks. Here are model answers for all sub-questions using the Yousta case (adaptable to any retail brand).</p>
+
+          <h4>Q1(a): Competitive Challenges & Strategies — Yousta vs Zudio, Max, InTune</h4>
+          <p><strong>Key Challenges:</strong></p>
+          <ul>
+            <li><strong>Late Mover Disadvantage:</strong> Zudio (Trent/Tata), Max Fashion (Landmark Group), and InTune (Shoppers Stop) are already entrenched in the value apparel space with established store networks, supply chains, and brand recall. Zudio alone planned 200 new stores in FY24. Yousta enters a market where shelves, malls, and consumer mindshare are already contested.</li>
+            <li><strong>Price War Risk:</strong> The value segment competes primarily on price. With products priced below ₹999 and majority below ₹499, margins are thin. Established players can absorb price cuts longer due to economies of scale in procurement and distribution.</li>
+            <li><strong>Consumer Loyalty:</strong> Young consumers in India's value segment are highly price-elastic and not brand-loyal. The switching cost is near zero — a ₹50 price difference can redirect footfalls.</li>
+            <li><strong>Mall Real Estate Competition:</strong> Premium mall space in Tier 1 cities is finite and expensive. Zudio and Max already occupy prime retail corridors, making it difficult and costly for Yousta to secure comparable locations.</li>
+            <li><strong>Supply Chain Agility:</strong> The "Starring Now" collection model (new looks weekly) demands an extremely agile fast-fashion supply chain. Competitors with longer supply chain experience have optimised their procurement and logistics over years.</li>
+          </ul>
+          <p><strong>Strategies to Address Challenges:</strong></p>
+          <ul>
+            <li><strong>Leverage Reliance's Ecosystem:</strong> Reliance Retail's 18,500+ store network, AJIO platform, and JioMart infrastructure give Yousta unparalleled omnichannel reach that Zudio and Max cannot match. Using this ecosystem for customer acquisition, data mining, and integrated loyalty programs (JioPoints) is a key differentiation lever.</li>
+            <li><strong>Tech-Enabled In-Store Experience as Moat:</strong> QR-enabled screens, self-checkout, Wi-Fi charging stations, and the "Starring Now" weekly collection create an experiential retail environment that value competitors have not replicated at scale. This builds habitual footfall — customers visit weekly for new drops.</li>
+            <li><strong>Community & Purpose Positioning:</strong> The NGO clothing donation partnership resonates with Gen Z's sustainability values. Positioning Yousta as India's first "conscious value fashion brand" creates a differentiation platform that goes beyond price.</li>
+            <li><strong>Aggressive Tier 2/3 City Expansion:</strong> Rather than competing head-to-head in Tier 1 malls, Yousta should prioritise Tier 2 and 3 cities where Zudio and Max have lighter penetration, lower real estate costs, and an aspirational middle class hungry for branded fashion.</li>
+            <li><strong>Unisex and Character Merchandise:</strong> Introducing exclusive licensed character merchandise and unisex lines creates product categories where Yousta has first-mover advantage within its format.</li>
+          </ul>
+
+          <h4>Q1(b): New Category Expansion Beyond Apparel</h4>
+          <p>The objective of category expansion is to increase <strong>basket size, footfall frequency, and dwell time</strong>. Based on Yousta's youth-centric positioning and existing store infrastructure, two high-potential categories are:</p>
+          <p><strong>1. Accessories & Youth Lifestyle Products (Bags, Footwear, Sunglasses, Caps):</strong> The case already mentions matching accessories as part of the "Starring Now" complete outfit concept. Formalising this into a dedicated accessories range (priced ₹199–₹599) is a natural extension. Young consumers prefer one-stop outfit solutions — shoes, bags, and accessories alongside apparel increases ATV (average transaction value) significantly. Zudio has already begun this transition; Yousta can differentiate by making accessories the visual anchor of the "Starring Now" display.</p>
+          <p><strong>2. Beauty & Personal Care / Grooming:</strong> India's youth beauty market is the fastest-growing retail segment. A curated, affordable range of skincare, hair care, and cosmetics (under ₹499) would create a compelling reason for weekly store visits beyond fashion drops. The store's digital touchpoints (QR screens) can serve as virtual beauty consultants. This also aligns with character and lifestyle merchandise themes and targets the same demographic with a high-frequency repurchase category (unlike apparel which has longer repurchase cycles).</p>
+
+          <h4>Q1(c): Own E-Commerce Platform vs. AJIO/JioMart</h4>
+          <p><strong>Recommendation: No — Yousta should NOT launch a standalone e-commerce platform at this stage.</strong></p>
+          <p><strong>Reasons against standalone platform:</strong> Building and sustaining an independent D2C e-commerce platform requires massive investment in technology, logistics, marketing, customer acquisition, and customer service. The customer acquisition cost on a new platform would far exceed the marginal revenue benefit. Most critically, AJIO already has 50M+ registered users and a trusted fashion-discovery environment — Yousta gets free access to this captive audience.</p>
+          <p><strong>Strategic recommendation instead:</strong> Yousta should maximise its presence on AJIO with a <em>Yousta Exclusive</em> section featuring early access to Starring Now drops (24 hours before in-store launch) — creating a digital-first excitement loop that drives both online sales and physical store footfalls. JioMart can handle hyperlocal delivery for last-mile convenience. This asset-light approach preserves capital for physical store rollout, which is where Yousta's experiential advantage lies.</p>
+
+          <h4>Q1(d): Retail Strategy for South Asian Markets (Malaysia, Indonesia, Myanmar)</h4>
+          <p>A phased entry strategy using a <strong>franchise + master licensee</strong> model is recommended:</p>
+          <ul>
+            <li><strong>Market Selection — Start with Malaysia:</strong> Malaysia has the most established Indian diaspora, a strong youth consumer base, and existing familiarity with Indian fashion brands. Cultural proximity, English fluency, and a robust mall culture reduce market entry risk.</li>
+            <li><strong>Entry Mode — Master Franchise:</strong> Partner with an established local fashion retailer as master franchisee. They bring real estate relationships, regulatory knowledge, and local consumer insights. Yousta provides brand guidelines, supply chain support, and the Starring Now collection drops.</li>
+            <li><strong>Localisation:</strong> Adapt product mix for local modesty preferences (Indonesia is 87% Muslim — modest fashion is a growth category). Maintain the weekly collection model but incorporate local festival occasions (Eid, Diwali for Malaysian Indians, Vesak).</li>
+            <li><strong>Digital-First Launch:</strong> Enter with an e-commerce presence on local platforms (Lazada, Shopee) 3 months before physical stores to build brand awareness and test demand at zero real estate risk.</li>
+            <li><strong>Store Format:</strong> Use compact 2,000-3,000 sq ft format in premium youth malls (IOI City Mall KL, Grand Indonesia Jakarta). Tech touchpoints are universal differentiators in these digitally native markets.</li>
+          </ul>
+
+          <h4>Q1(a): Pottery Barn India — Market Feasibility</h4>
+          <p>Yes, there is a significant and growing market for Pottery Barn in India, driven by three structural trends: (1) <strong>Rising affluence</strong> — India's HNI/affluent population is growing at 12% annually, creating a consumer base for premium home furnishings; (2) <strong>Premiumisation of home décor</strong> — Post-COVID, Indians have dramatically increased spending on home aesthetics; and (3) <strong>Urbanisation and nuclear families</strong> — India's growing nuclear urban family segment has both the aspiration and the living space for curated home furnishing. Pottery Barn's $500–$5,000 price point targets the top 5% of urban India — still 35+ million households. The Reliance Brands partnership gives it immediate distribution, local regulatory navigation, and a credible luxury ecosystem (they manage Armani, Brooks Brothers, and others in India).</p>
+        </div>
+      </div>
+    </div>
+    <div class="drawer" id="md1">
+      <div class="m-inner">
+        <div class="m-lbl">🧠 Memory System</div>
+        <p><strong>Case study Q1 answer framework — "SCSE":</strong></p>
+        <span class="acro">S · C · S · E</span>
+        <ul><li><strong>S</strong>ituation (market context, brand position) · <strong>C</strong>hallenges (competitive, operational) · <strong>S</strong>trategy (concrete response) · <strong>E</strong>xecution (store format, channel, geography)</li></ul>
+        <p style="margin-top:10px;"><strong>Yousta challenges — "LPCMS":</strong></p>
+        <span class="acro">L · P · C · M · S</span>
+        <ul><li><strong>L</strong>ate mover · <strong>P</strong>rice war · <strong>C</strong>onsumer loyalty near-zero · <strong>M</strong>all real estate · <strong>S</strong>upply chain agility</li></ul>
+        <p style="margin-top:10px;"><strong>Category expansion criteria:</strong> Any new category should increase at least 2 of these 3: <strong>Footfall frequency</strong> (reason to visit weekly) · <strong>Basket size</strong> (add-on purchase) · <strong>Dwell time</strong> (spend more time in store). Accessories and beauty both score on all 3.</p>
+        <p style="margin-top:8px;"><strong>E-commerce answer tip:</strong> Always recommend a "Digital-First on Existing Platform" approach over standalone. Examiners want strategic thinking, not just "yes launch it." The AJIO argument + early access drops answer is unique and shows understanding of ecosystem retail.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 2: Distinguish Between / Compare -->
+  <div class="card">
+    <div class="stripe s-rust"></div>
+    <div class="card-body">
+      <div class="card-left">
+        <div class="card-topic">Distinguish Between / Compare (Q2)</div>
+        <div class="card-sess">Session Plan Reference</div>
+        <div class="tags"><span class="tag t-sess">Sessions 1–4, 7–8</span><span class="tag t-co">CO1</span><span class="tag t-co">CO4</span></div>
+        <div class="freq-lbl">Frequency</div>
+        <div class="freq-bar"><div class="freq-fill f-rust" style="width:100%"></div></div>
+        <div class="freq-ct">3 / 3 papers</div>
+      </div>
+      <div class="card-right">
+        <div class="chips"><span class="chip c22">2022</span><span class="chip c24">2024</span><span class="chip c25">2025</span></div>
+        <p class="how">Supermarket vs Specialty Store · Destination vs Convenience · Franchising vs Shop-in-Shop · Online vs Offline Retail · Marketplace vs Inventory model · Hypermarket vs Convenience · Cyclical vs Environmental Theory · Race Track vs Grid Layout</p>
+        <div class="note">Q2 is always "Distinguish between Any Two" (choose from 4 options). The pairs change every year but always draw from the same topic clusters: store formats, retail theories, category roles, store layouts, and e-commerce models.</div>
+        <div class="btn-row">
+          <button class="tbtn" onclick="toggleD(this,'qd2')"><span class="btn-icon">▾</span> View exact questions</button>
+          <button class="tbtn ans-btn" onclick="toggleD(this,'ad2')"><span class="btn-icon">▾</span> Model answer</button>
+          <button class="tbtn mem-btn" onclick="toggleD(this,'md2')"><span class="btn-icon">▾</span> Memory tricks</button>
+        </div>
+      </div>
+    </div>
+    <div class="drawer" id="qd2">
+      <div class="q-inner">
+        <div class="q-hdr">Exact questions from past papers</div>
+        <div class="qlist">
+          <div class="qitem"><div class="qtag-col"><span class="qyr c24">2024</span><span class="qno">Q2(a)</span></div><div class="qtext">Supermarket vs. Speciality Store Format<span class="qmk">5 marks each</span></div></div>
+          <div class="qitem"><div class="qtag-col"><span class="qyr c24">2024</span><span class="qno">Q2(b)</span></div><div class="qtext">Destination vs. Convenience Category<span class="qmk">5 marks each</span></div></div>
+          <div class="qitem"><div class="qtag-col"><span class="qyr c24">2024</span><span class="qno">Q2(c)</span></div><div class="qtext">Franchising vs. Shop-in-shop<span class="qmk">5 marks each</span></div></div>
+          <div class="qitem"><div class="qtag-col"><span class="qyr c24">2024</span><span class="qno">Q2(d)</span></div><div class="qtext">Online vs. Offline Retail<span class="qmk">5 marks each</span></div></div>
+          <div class="qitem"><div class="qtag-col"><span class="qyr c25">2025</span><span class="qno">Q2(a)</span></div><div class="qtext">Marketplace vs. Inventory Led Model in E-Commerce<span class="qmk">5 marks each</span></div></div>
+          <div class="qitem"><div class="qtag-col"><span class="qyr c25">2025</span><span class="qno">Q2(b)</span></div><div class="qtext">Hypermarket vs. Convenience Stores<span class="qmk">5 marks each</span></div></div>
+          <div class="qitem"><div class="qtag-col"><span class="qyr c25">2025</span><span class="qno">Q2(c)</span></div><div class="qtext">Cyclical Theory vs. Environmental Theory of retail development<span class="qmk">5 marks each</span></div></div>
+          <div class="qitem"><div class="qtag-col"><span class="qyr c25">2025</span><span class="qno">Q2(d)</span></div><div class="qtext">Race Track / Loop layout vs. Grid layout<span class="qmk">5 marks each</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="drawer" id="ad2">
+      <div class="a-inner">
+        <div class="a-meta"><span class="a-lbl">✦ Model MBA Answers — Key Pairs</span><span class="a-mark">5 marks each</span></div>
+        <div class="a-body">
+
+          <h4>Supermarket vs Specialty Store</h4>
+          <table class="a-table">
+            <tr><th>Dimension</th><th>Supermarket</th><th>Specialty Store</th></tr>
+            <tr><td>Product Range</td><td>Wide and shallow — many categories, limited depth per category</td><td>Narrow and deep — one category, extensive assortment</td></tr>
+            <tr><td>Focus</td><td>Everyday essentials, FMCG, grocery, personal care</td><td>Specific category: electronics, jewellery, footwear, books</td></tr>
+            <tr><td>Size</td><td>10,000–25,000 sq ft typically</td><td>500–3,000 sq ft typically</td></tr>
+            <tr><td>Pricing</td><td>Competitive, low-margin, high-volume</td><td>Premium or value-for-expertise; higher margins</td></tr>
+            <tr><td>Staff Expertise</td><td>General — cashiers and shelf stackers</td><td>Specialist — product knowledge critical (e.g. jewellery consultants)</td></tr>
+            <tr><td>Examples</td><td>DMart, Big Bazaar, Reliance Fresh</td><td>Croma, Tanishq, Nykaa, Crossword</td></tr>
+          </table>
+
+          <h4>Destination Category vs Convenience Category</h4>
+          <p><strong>Destination Category:</strong> A product category that consumers specifically plan a store visit for. It is the primary reason they come to the store — a "reason to shop." Retailers use destination categories to drive planned footfall. <em>Example:</em> Electronics at Vijay Sales; fresh produce at DMart; jewellery at Kalyan Jewellers. These categories typically have high involvement, high engagement, and the consumer is willing to travel specifically for them.</p>
+          <p><strong>Convenience Category:</strong> Categories that consumers buy opportunistically while already in the store for another reason. They generate impulse purchases and contribute to basket size without being the primary shopping motivation. <em>Example:</em> Chocolates and chewing gum at the checkout counter; travel-size toiletries at a pharmacy; batteries near the electronics section. The placement of convenience categories at high-traffic zones (end caps, checkout queues) is critical to capturing these unplanned purchases.</p>
+          <p><strong>Strategic implication:</strong> A retailer must identify 2-3 destination categories that drive traffic, then strategically place convenience categories in the traffic flow these destinations generate, to maximise basket size.</p>
+
+          <h4>Franchising vs Shop-in-Shop</h4>
+          <table class="a-table">
+            <tr><th>Dimension</th><th>Franchising</th><th>Shop-in-Shop</th></tr>
+            <tr><td>Definition</td><td>Franchisee operates an independent store under the franchisor's brand, guidelines, and systems</td><td>A brand operates a dedicated section/counter within another retailer's larger store</td></tr>
+            <tr><td>Investment</td><td>Higher — franchisee bears full store infrastructure cost</td><td>Lower — host store provides infrastructure; brand provides fixtures and staff</td></tr>
+            <tr><td>Control</td><td>High brand control through franchise agreement</td><td>Moderate — subject to host retailer's footfall, positioning, and rules</td></tr>
+            <tr><td>Risk</td><td>Franchisee bears operational risk</td><td>Lower risk for the brand; depends on host store's performance</td></tr>
+            <tr><td>Scale</td><td>Ideal for rapid geographic expansion with local capital</td><td>Ideal for market testing and brand visibility in existing retail ecosystems</td></tr>
+            <tr><td>Examples</td><td>McDonald's, Subway, Lenskart, Jawed Habib</td><td>Sephora in Lifestyle; H&M Beauty in Shoppers Stop; Titan in Big Bazaar</td></tr>
+          </table>
+
+          <h4>Marketplace vs Inventory-Led Model in E-Commerce</h4>
+          <table class="a-table">
+            <tr><th>Dimension</th><th>Marketplace Model</th><th>Inventory-Led Model</th></tr>
+            <tr><td>Ownership</td><td>Platform connects buyers and sellers; does not own inventory</td><td>Platform owns, stores, and manages its own inventory</td></tr>
+            <tr><td>Capital</td><td>Asset-light — no warehousing or procurement risk</td><td>Capital-intensive — large warehouse and working capital requirements</td></tr>
+            <tr><td>Revenue</td><td>Commissions, advertising, fulfilment fees from sellers</td><td>Direct gross margin on products sold</td></tr>
+            <tr><td>Control over quality</td><td>Lower — depends on seller quality</td><td>High — curated assortment, consistent quality control</td></tr>
+            <tr><td>Scalability</td><td>Highly scalable — more sellers = more SKUs at no cost</td><td>Limited by warehouse capacity and procurement bandwidth</td></tr>
+            <tr><td>Examples</td><td>Amazon (third-party), Flipkart marketplace, Meesho</td><td>Amazon Basics/Fulfilled by Amazon (1P), Nykaa, Myntra</td></tr>
+          </table>
+
+          <h4>Cyclical Theory vs Environmental Theory of Retail Development</h4>
+          <p><strong>Cyclical Theory (Wheel of Retailing — Malcolm McNair):</strong> Retail formats enter as low-cost, low-price, low-margin operations. Over time, they trade up — adding services, improving facilities, and raising prices to attract more affluent customers. This creates a vulnerability gap at the low end, which a new entrant exploits as a low-cost disruptor, beginning the cycle again. <em>Example:</em> Discount stores → Department stores → Luxury department stores (creating space for new discount entrants like DMart). The theory explains why established retailers keep moving upmarket.</p>
+          <p><strong>Environmental Theory:</strong> Retail formats evolve in response to external environmental forces — demographic changes, technology, economic conditions, competition, and cultural shifts — rather than following a predetermined cycle. Retail evolution is adaptive, not cyclical. <em>Example:</em> The rise of quick-commerce (Zepto, Blinkit) was driven by post-COVID behavioral change (demand for convenience), 5G connectivity, and urbanisation — not by a cyclical progression. Environmental theory better explains disruptive, non-linear retail transformations.</p>
+
+          <h4>Race Track (Loop) Layout vs Grid Layout</h4>
+          <table class="a-table">
+            <tr><th>Dimension</th><th>Race Track / Loop Layout</th><th>Grid Layout</th></tr>
+            <tr><td>Design</td><td>One continuous main aisle loops around the store perimeter, guiding customers through the entire store</td><td>Parallel aisles run perpendicular to the main aisle in a regular grid pattern</td></tr>
+            <tr><td>Customer path</td><td>Forced exposure to the entire store — maximises display exposure</td><td>Customer can navigate directly to specific category — efficient for planned shopping</td></tr>
+            <tr><td>Impulse purchases</td><td>High — customer passes all sections</td><td>Moderate — predictable path</td></tr>
+            <tr><td>Best for</td><td>Department stores, fashion stores, lifestyle stores</td><td>Supermarkets, grocery, FMCG retail</td></tr>
+            <tr><td>Examples</td><td>IKEA, Zara, Shoppers Stop</td><td>DMart, Big Bazaar, Spencer's</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="drawer" id="md2">
+      <div class="m-inner">
+        <div class="m-lbl">🧠 Memory System</div>
+        <p><strong>Always choose the two pairs you know most about from the 4 given options. Spend equal time (5 marks each = ~half page each).</strong></p>
+        <p>Structure each distinguish answer as: <strong>Definition A → Definition B → Comparison table (4-5 rows) → Example for each</strong>. This formula guarantees 4/5 marks minimum.</p>
+        <p style="margin-top:10px;"><strong>Destination vs Convenience — "TIPS" rule:</strong></p>
+        <ul>
+          <li>Destination = <strong>T</strong>ravel specifically · <strong>I</strong>nvolvement high · <strong>P</strong>lanned purchase · <strong>S</strong>tore pull factor</li>
+          <li>Convenience = Opposite of all 4 — impulse, unplanned, low involvement, opportunistic</li>
+        </ul>
+        <p style="margin-top:10px;"><strong>Wheel of Retailing in 3 words:</strong> Enter Low → Trade Up → Vulnerable Low. New entrant repeats. IKEA entered as low-cost → now perceived as premium → Pepperfry/local flat-pack furniture entering as new low-cost disruptors.</p>
+        <p style="margin-top:8px;"><strong>Store layouts:</strong> Grid = grocery (get in, get out). Loop = fashion (wander, browse, buy more). Remember: IKEA is the ultimate loop store — you cannot exit without walking through everything.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 3: Short Notes -->
+  <div class="card">
+    <div class="stripe s-rust"></div>
+    <div class="card-body">
+      <div class="card-left">
+        <div class="card-topic">Short Notes — Any Two (Q5)</div>
+        <div class="card-sess">Session Plan Reference</div>
+        <div class="tags"><span class="tag t-sess">Sessions 5–6, 9–12</span><span class="tag t-co">CO1</span><span class="tag t-co">CO2</span></div>
+        <div class="freq-lbl">Frequency</div>
+        <div class="freq-bar"><div class="freq-fill f-rust" style="width:100%"></div></div>
+        <div class="freq-ct">3 / 3 papers</div>
+      </div>
+      <div class="card-right">
+        <div class="chips"><span class="chip c22">2022</span><span class="chip c24">2024</span><span class="chip c25">2025</span></div>
+        <p class="how">2024: Global Retailing · Cold Chain · Rural Retailing · GMROI · Visual Merchandising · 2025: Reverse Logistics · KPIs in Retail · Planogram · Private Labels · Category Bifurcation</p>
+        <div class="note">Q5 is always "Short notes on Any Two" from 5 options. GMROI, Visual Merchandising, Private Labels, Global Retailing, and Rural Retailing are recurring. Choose the two you know best — they're worth 5 marks each.</div>
+        <div class="btn-row">
+          <button class="tbtn" onclick="toggleD(this,'qd5')"><span class="btn-icon">▾</span> View exact questions</button>
+          <button class="tbtn ans-btn" onclick="toggleD(this,'ad5')"><span class="btn-icon">▾</span> Model answer</button>
+          <button class="tbtn mem-btn" onclick="toggleD(this,'md5')"><span class="btn-icon">▾</span> Memory tricks</button>
+        </div>
+      </div>
+    </div>
+    <div class="drawer" id="qd5">
+      <div class="q-inner">
+        <div class="q-hdr">Exact questions from past papers</div>
+        <div class="qlist">
+          <div class="qitem"><div class="qtag-col"><span class="qyr c24">2024</span><span class="qno">Q5(a–e)</span></div><div class="qtext">Global Retailing · Cold Chain in Retail · Rural Retailing · GMROI · Visual Merchandising (any two)<span class="qmk">5 marks each</span></div></div>
+          <div class="qitem"><div class="qtag-col"><span class="qyr c25">2025</span><span class="qno">Q5(a–e)</span></div><div class="qtext">Reverse Logistics · KPIs in Retail · Planogram · Private Labels · Category Bifurcation (any two)<span class="qmk">5 marks each</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="drawer" id="ad5">
+      <div class="a-inner">
+        <div class="a-meta"><span class="a-lbl">✦ Model Short Notes — All Key Topics</span><span class="a-mark">5 marks each</span></div>
+        <div class="a-body">
+          <h4>1. GMROI (Gross Margin Return on Investment)</h4>
+          <p>GMROI is the most critical profitability metric in retail. It measures how much gross margin a retailer earns for every rupee invested in inventory. The formula is:</p>
+          <p style="font-family:'IBM Plex Mono',monospace;font-size:13px;background:var(--surface2);padding:8px 12px;border-radius:3px;"><strong>GMROI = (Gross Margin ÷ Average Inventory at Cost) × 100</strong></p>
+          <p>A GMROI above 100% means the retailer earns more in gross margin than it has invested in inventory — a positive signal. A GMROI below 100% signals inventory inefficiency. Retailers use GMROI to compare category performance: a category with a lower gross margin percentage but faster turns (e.g. FMCG) can have a higher GMROI than a high-margin, slow-moving category (e.g. furniture). <em>Example:</em> DMart's GMROI is among the highest in Indian retail because it turns inventory extremely fast with lean inventory investment — its success formula is built on maximising GMROI through operational efficiency.</p>
+          <p><strong>Management application:</strong> GMROI helps buyers allocate shelf space (categories with high GMROI deserve more space), plan markdown strategies, and evaluate supplier performance. A declining GMROI for a category signals the need to either improve margins, accelerate sales velocity, or reduce inventory depth.</p>
+
+          <h4>2. Visual Merchandising</h4>
+          <p>Visual Merchandising (VM) is the practice of presenting products and the store environment in a way that maximises sales, enhances brand experience, and drives shopper behaviour through aesthetic appeal and strategic product placement. It encompasses window displays, in-store fixtures, lighting, signage, colour schemes, and floor layout decisions.</p>
+          <p><strong>Key principles:</strong></p>
+          <ul>
+            <li><strong>Rule of Three:</strong> Products displayed in groups of three are visually more appealing and drive higher engagement than pairs or singles.</li>
+            <li><strong>Eye Level = Buy Level:</strong> High-margin or impulse products are placed at eye level (1.2–1.8m height) where visual attention is highest. Lower shelves carry necessities; upper shelves carry aspirational or secondary options.</li>
+            <li><strong>Colour Blocking:</strong> Grouping products by colour creates visually coherent displays that attract shoppers from a distance.</li>
+            <li><strong>Cross-Merchandising:</strong> Placing complementary products together (e.g. shirts next to matching trousers, wine next to cheese) increases basket size through suggestion selling.</li>
+          </ul>
+          <p><em>Example:</em> Yousta's "Starring Now" complete outfit display — showing a top, bottom, footwear, and accessory as a complete look — is textbook cross-merchandising visual merchandise. Zara's VM is its most powerful competitive weapon — new floor plans every 2 weeks keep the store looking perpetually fresh.</p>
+
+          <h4>3. Private Labels</h4>
+          <p>Private Labels (PLs), also called store brands or own brands, are products manufactured by third-party suppliers but sold exclusively under the retailer's own brand name. They allow retailers to offer differentiated, margin-rich products that competitors cannot stock.</p>
+          <p><strong>Why retailers love private labels:</strong> Gross margins on PLs are typically 15-25% higher than equivalent national brands, since the retailer eliminates brand advertising and manufacturer profit from the value chain. PLs also create retailer differentiation and customer loyalty — a shopper who loves DMart's D'Mart brand of atta can only buy it at DMart.</p>
+          <p><strong>Categories where PLs thrive:</strong> Grocery staples (pulses, rice, flour), personal care, household care, and increasingly, fashion (Shoppers Stop's STOP brand, Marks & Spencer's private range).</p>
+          <p><strong>Consumer perception challenge:</strong> PLs historically suffered from a "cheap imitation" perception. Modern PLs invest in packaging design, quality certification, and category expertise to overcome this. Amazon Basics is the premier example — it has entered over 40 categories globally with products that are often rated higher than national brand equivalents on customer satisfaction metrics.</p>
+
+          <h4>4. Planogram</h4>
+          <p>A planogram is a detailed, schematic diagram that specifies exactly how and where products should be placed on retail shelves and fixtures. It is a visual map of shelf layout — showing which products go on which shelf position, in what facing count, in what order.</p>
+          <p><strong>Why planograms matter:</strong> Shelf space is the retailer's scarcest asset. Planograms ensure that the most profitable products (high GMROI, high sales velocity) occupy premium shelf positions (eye level, high-footfall zones), while ensuring category logical flow that matches shopper navigation patterns. They also enable consistent brand experience across multiple store locations.</p>
+          <p><strong>Process:</strong> Category managers create planograms using software (JDA/Blue Yonder, Spaceman) based on sales data, shopper eye-tracking research, and brand investment. FMCG companies like HUL and P&G invest significantly in planogram optimisation to secure better shelf position in DMart, Big Bazaar, and other retail chains.</p>
+
+          <h4>5. Rural Retailing</h4>
+          <p>Rural retailing refers to organised retail operations targeting India's rural and semi-urban markets — approximately 65% of the population residing in villages and small towns. This represents a market of ₹17+ lakh crore in annual consumer spending, yet remains largely unorganised.</p>
+          <p><strong>Unique challenges:</strong> Poor infrastructure (roads, electricity, cold chain), low average household income, seasonal income patterns tied to agricultural cycles, low brand awareness, and high fragmentation of demand across small, dispersed villages.</p>
+          <p><strong>Successful models:</strong> ITC's e-Choupal (digital kiosks in villages combining agricultural procurement with consumer goods retail), StoreKing (assisted e-commerce model where rural entrepreneurs serve as ordering agents for villagers), and HUL's Shakti programme (women micro-entrepreneurs as last-mile distributors). FMCG companies have pioneered rural retail reach through sachet economics (single-use, affordable portions) and mobile van distribution.</p>
+          <p><strong>Opportunity:</strong> India's rural consumer is increasingly aspirational. Rising minimum support prices, MGNREGA income, and digital payment penetration (Jan Dhan + UPI) are rapidly increasing rural purchasing power, making it the next frontier for organised retail.</p>
+
+          <h4>6. Reverse Logistics</h4>
+          <p>Reverse logistics encompasses all activities involved in moving products backwards through the supply chain — from the customer back to the retailer or manufacturer — for the purpose of return, repair, refurbishment, recycling, or disposal.</p>
+          <p>In e-commerce, reverse logistics is a defining operational challenge: Myntra and Meesho report return rates of 25-40% in fashion categories. Efficient reverse logistics involves return pickup, quality inspection, repackaging for resale (or liquidation to secondary markets), and refund processing. It directly impacts profitability, customer satisfaction, and sustainability goals.</p>
+
+          <h4>7. KPIs in Retail</h4>
+          <p>Key Performance Indicators are the quantitative metrics retailers use to measure business health across sales, operations, and customer experience:</p>
+          <table class="a-table">
+            <tr><th>KPI</th><th>Formula / Definition</th><th>Used For</th></tr>
+            <tr><td><strong>Sales per Sq Ft</strong></td><td>Net Sales ÷ Total Store Area</td><td>Store productivity comparison</td></tr>
+            <tr><td><strong>GMROI</strong></td><td>Gross Margin ÷ Avg Inventory Cost</td><td>Inventory profitability</td></tr>
+            <tr><td><strong>Conversion Rate</strong></td><td>Transactions ÷ Footfalls × 100</td><td>Store effectiveness</td></tr>
+            <tr><td><strong>Average Transaction Value (ATV)</strong></td><td>Total Sales ÷ Number of Bills</td><td>Basket size tracking</td></tr>
+            <tr><td><strong>Inventory Turnover</strong></td><td>COGS ÷ Average Inventory</td><td>Inventory efficiency</td></tr>
+            <tr><td><strong>Sell-Through Rate</strong></td><td>Units Sold ÷ Units Received × 100</td><td>Markdown and replenishment timing</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="drawer" id="md5">
+      <div class="m-inner">
+        <div class="m-lbl">🧠 Memory System</div>
+        <p><strong>GMROI formula anchor:</strong> "How much margin for every rupee stuck in stock?" GM ÷ Avg Inventory Cost. Remember DMart — highest GMROI in India because it sells fast and holds little stock. If asked to calculate: GMROI = (₹50 margin ÷ ₹100 inventory) × 100 = 50%. Above 100% = great.</p>
+        <p style="margin-top:8px;"><strong>Visual merchandising 3 rules to memorise:</strong></p>
+        <span class="acro">3 · E · C</span>
+        <ul>
+          <li><strong>3</strong> = Rule of three · <strong>E</strong>ye level = buy level · <strong>C</strong>ross-merchandising</li>
+        </ul>
+        <p style="margin-top:8px;"><strong>Private labels hierarchy:</strong> Manufacturer brand (premium) → Licensed brand → Private label (retailer owns). PL advantage = 15-25% higher margin. PL challenge = quality perception. Amazon Basics = best global example.</p>
+        <p style="margin-top:8px;"><strong>KPIs — "SCATI":</strong> <strong>S</strong>ales per sq ft · <strong>C</strong>onversion rate · <strong>A</strong>TV · <strong>T</strong>urnover (inventory) · <strong>I</strong>nventory GMROI. Know the formula for each one — they may ask you to calculate in the paper.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<hr class="divider">
+
+<!-- ══ MEDIUM FREQUENCY ══ -->
+<div class="section-hdr">
+  <h2>Medium-Frequency Topics</h2>
+  <span class="sec-badge sec-warm">2 Papers</span>
+</div>
+
+<div class="cards">
+
+  <!-- CARD 4: Retail Theories -->
+  <div class="card">
+    <div class="stripe s-amber"></div>
+    <div class="card-body">
+      <div class="card-left">
+        <div class="card-topic">Theories of Retail Development</div>
+        <div class="card-sess">Session Plan Reference</div>
+        <div class="tags"><span class="tag t-sess">Sessions 1–2</span><span class="tag t-co">CO1</span><span class="tag t-co">CO2</span></div>
+        <div class="freq-lbl">Frequency</div>
+        <div class="freq-bar"><div class="freq-fill f-amber" style="width:66%"></div></div>
+        <div class="freq-ct">2 / 3 papers</div>
+      </div>
+      <div class="card-right">
+        <div class="chips"><span class="chip c22">2022</span><span class="chip c24">2024</span></div>
+        <p class="how">2022: State and explain any two theories of retail development · 2024: Cyclical Theory vs Environmental Theory (as a distinguish question). Wheel of Retailing, Accordion Theory, and Dialectic Process theory are the most commonly asked.</p>
+        <div class="btn-row">
+          <button class="tbtn" onclick="toggleD(this,'qd3')"><span class="btn-icon">▾</span> View exact questions</button>
+          <button class="tbtn ans-btn" onclick="toggleD(this,'ad3')"><span class="btn-icon">▾</span> Model answer</button>
+          <button class="tbtn mem-btn" onclick="toggleD(this,'md3')"><span class="btn-icon">▾</span> Memory tricks</button>
+        </div>
+      </div>
+    </div>
+    <div class="drawer" id="qd3">
+      <div class="q-inner">
+        <div class="q-hdr">Exact questions from past papers</div>
+        <div class="qlist">
+          <div class="qitem"><div class="qtag-col"><span class="qyr c24">2024</span><span class="qno">Q3</span></div><div class="qtext">State and explain ANY TWO theories of retail development with suitable examples.<span class="qmk">10 marks</span></div></div>
+          <div class="qitem"><div class="qtag-col"><span class="qyr c25">2025</span><span class="qno">Q2(c)</span></div><div class="qtext">Cyclical Theory vs. Environmental Theory of retail development (distinguish).<span class="qmk">10 marks</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="drawer" id="ad3">
+      <div class="a-inner">
+        <div class="a-meta"><span class="a-lbl">✦ Model MBA Answer</span><span class="a-mark">10 marks</span></div>
+        <div class="a-body">
+          <h4>Introduction</h4>
+          <p>Retail development theories attempt to explain why and how retail formats emerge, evolve, and eventually decline. They provide frameworks for predicting retail innovation and understanding competitive dynamics. The major theories fall into two categories: cyclical (suggesting retail evolves in patterns) and environmental (suggesting retail evolves in response to external forces).</p>
+
+          <h4>Theory 1: The Wheel of Retailing (Malcolm McNair, 1958)</h4>
+          <p>The Wheel of Retailing is the most widely cited cyclical theory of retail development. It proposes that new retail formats always enter the market as low-cost, low-price, low-margin, low-service operations. Over time, successful retailers "trade up" — they add services, improve store aesthetics, raise prices, and target more affluent consumers. This "trading up" leaves a vacuum at the low-price end of the market, which a new low-cost entrant then exploits, and the wheel turns again.</p>
+          <p><strong>Stages of the Wheel:</strong></p>
+          <ol>
+            <li><strong>Entry Phase:</strong> New format enters as a low-price disruptor with stripped-down offerings. Low overheads allow aggressive pricing.</li>
+            <li><strong>Trading Up Phase:</strong> Success leads to expansion, better stores, more services, and higher prices to improve margin and status.</li>
+            <li><strong>Vulnerability Phase:</strong> The now-premium retailer is susceptible to a new low-cost entrant that targets the price gap created by the original entrant's trading up.</li>
+          </ol>
+          <p><em>Indian example:</em> Kirana stores (unorganised, low-cost) → Big Bazaar entered as low-cost disruptor → gradually traded up (loyalty programs, food courts, better store design) → became vulnerable to DMart (ultra-efficient, ruthlessly low-cost, no frills) → DMart's success is now creating space for quick-commerce (Zepto, Blinkit) as the next disruptor.</p>
+          <div class="a-callout">Limitation: The Wheel doesn't explain why some retailers stay low-end (DMart has deliberately resisted trading up) or why luxury retail formats emerge without going through a low-cost entry phase.</div>
+
+          <h4>Theory 2: The Retail Accordion Theory</h4>
+          <p>The Accordion Theory (Hollander, 1966) describes retail development as oscillating between general-line stores (wide assortment, low depth) and specialist stores (narrow assortment, high depth) — like an accordion expanding and contracting. The theory proposes that retail history is a series of alternating waves between these two formats.</p>
+          <ul>
+            <li><strong>General Phase:</strong> Retail evolves toward wide-assortment formats — department stores, hypermarkets, category killers — that offer everything under one roof.</li>
+            <li><strong>Specialist Phase:</strong> Saturation of general formats creates opportunity for specialist stores that offer deeper expertise and assortment in a single category (Croma, Tanishq, Nykaa).</li>
+          </ul>
+          <p><em>Current context:</em> India is in a specialist phase — Nykaa (beauty), Lenskart (eyewear), CaratLane (fine jewellery), and Pepperfry (furniture) have all succeeded by going deep in one category rather than wide across many. However, the rise of super-apps (Tata Neu, Amazon, JioMart) suggests the next general phase is beginning in digital retail.</p>
+
+          <h4>Theory 3: The Dialectic Process Theory</h4>
+          <p>The Dialectic Process (Gist, 1968) borrows from Hegelian philosophy: a retail thesis (format A) generates an antithesis (format B), and their competition produces a synthesis (format C that combines the strengths of both). <em>Example:</em> Traditional department stores (thesis) + discount stores (antithesis) = off-price department stores like TJX / Max Fashion (synthesis). Online retail (thesis) + physical stores (antithesis) = omnichannel/phygital retail (synthesis).</p>
+
+          <h4>Theory 4: Environmental Theory</h4>
+          <p>The Environmental Theory holds that retail formats evolve in response to external macro-environmental forces — not in a predetermined cycle. PESTLE factors (political, economic, social, technological, legal, environmental) shape which retail formats succeed. <em>Example:</em> Quick-commerce emerged not because of a cyclical retail dynamic but because of 5G penetration, post-COVID consumer behaviour, rising urban density, and platform investment. No wheel or accordion theory predicted it — only the environmental lens explains it.</p>
+        </div>
+      </div>
+    </div>
+    <div class="drawer" id="md3">
+      <div class="m-inner">
+        <div class="m-lbl">🧠 Memory System</div>
+        <p><strong>Four theories — "WRAD":</strong></p>
+        <span class="acro">W · R · A · D</span>
+        <ul>
+          <li><strong>W</strong>heel of Retailing (low → trade up → vulnerable) · <strong>R</strong>etail Life Cycle (intro-growth-maturity-decline) · <strong>A</strong>ccordion (general ↔ specialist) · <strong>D</strong>ialectic (thesis + antithesis = synthesis)</li>
+        </ul>
+        <p style="margin-top:10px;"><strong>Wheel stages in 3 words:</strong> "Enter Low → Trade Up → Vulnerable". The Wheel is always the safest answer for retail theories. Know the Kirana → Big Bazaar → DMart → Zepto example chain — it maps the entire Indian wheel in one sequence.</p>
+        <p style="margin-top:8px;"><strong>Accordion visual:</strong> Imagine an accordion player — when they pull apart (general), you get department stores/hypermarkets. When they push together (specialist), you get Nykaa/Croma/Tanishq. They alternate. The accordion never stops playing.</p>
+        <p style="margin-top:8px;"><strong>Dialectic = Thesis + Antithesis = Synthesis:</strong> Always give online + offline = omnichannel as the synthesis example. It's the most current and relatable.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 5: Private Labels -->
+  <div class="card">
+    <div class="stripe s-amber"></div>
+    <div class="card-body">
+      <div class="card-left">
+        <div class="card-topic">Private Labels — Strategy & Consumer Behaviour</div>
+        <div class="card-sess">Session Plan Reference</div>
+        <div class="tags"><span class="tag t-sess">Session 9</span><span class="tag t-co">CO3</span><span class="tag t-co">CO4</span></div>
+        <div class="freq-lbl">Frequency</div>
+        <div class="freq-bar"><div class="freq-fill f-amber" style="width:66%"></div></div>
+        <div class="freq-ct">2 / 3 papers</div>
+      </div>
+      <div class="card-right">
+        <div class="chips"><span class="chip c24">2024</span><span class="chip c25">2025</span></div>
+        <p class="how">2024: Amazon Basics — would you buy private labels? Pros and cons (10 marks opinion question) · 2025: Private Labels short note (5 marks)</p>
+        <div class="note">Private labels appear in both a 10-mark opinion/analysis format and as a 5-mark short note. The full 10-mark answer requires taking a position (yes/no), supporting it, and listing pros/cons from a consumer perspective.</div>
+        <div class="btn-row">
+          <button class="tbtn" onclick="toggleD(this,'qd4')"><span class="btn-icon">▾</span> View exact questions</button>
+          <button class="tbtn ans-btn" onclick="toggleD(this,'ad4')"><span class="btn-icon">▾</span> Model answer</button>
+          <button class="tbtn mem-btn" onclick="toggleD(this,'md4')"><span class="btn-icon">▾</span> Memory tricks</button>
+        </div>
+      </div>
+    </div>
+    <div class="drawer" id="qd4">
+      <div class="q-inner">
+        <div class="q-hdr">Exact questions from past papers</div>
+        <div class="qlist">
+          <div class="qitem"><div class="qtag-col"><span class="qyr c24">2024</span><span class="qno">Q4</span></div><div class="qtext">Private Labels can become powerhouses for the retailers in the long run. Amazon has a very famous Private Label under the brand name "Basics". This brand has entered into a lot of categories already. As a customer, would you buy private labels like Basics from online retailers? What can be the pros and cons of buying such private labels? Enumerate your views.<span class="qmk">10 marks</span></div></div>
+          <div class="qitem"><div class="qtag-col"><span class="qyr c25">2025</span><span class="qno">Q5(d)</span></div><div class="qtext">Private Labels (short note)<span class="qmk">5 marks</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="drawer" id="ad4">
+      <div class="a-inner">
+        <div class="a-meta"><span class="a-lbl">✦ Model MBA Answer</span><span class="a-mark">10 marks</span></div>
+        <div class="a-body">
+          <h4>Introduction</h4>
+          <p>Private Labels (PLs) represent one of the most transformative strategic developments in modern retailing. Defined as products manufactured by third parties but sold exclusively under the retailer's own brand, PLs have evolved from being low-cost, low-quality substitutes to high-quality, differentiated products that command premium pricing in some categories. Amazon Basics is perhaps the most aggressive and successful PL programme globally — having entered over 40 product categories ranging from batteries, cables, and office supplies to clothing, furniture, and household essentials.</p>
+
+          <h4>My Position: Yes, I Would Buy Private Labels Like Amazon Basics</h4>
+          <p>As an MBA student and informed consumer, I would purchase Amazon Basics products in specific, well-defined categories. My decision framework is category-dependent: for commodity, functional products where brand differentiation is minimal (cables, batteries, basic office supplies, storage solutions), Amazon Basics offers comparable quality at 30-50% lower prices, making it the rational choice. However, for categories requiring brand trust, technical expertise, or aspirational value (skincare, electronics, fashion), I would prefer established national or international brands.</p>
+
+          <h4>Pros of Buying Private Labels (Consumer Perspective)</h4>
+          <ul>
+            <li><strong>Price Advantage:</strong> PLs typically cost 15-40% less than equivalent national brands. Amazon Basics HDMI cables cost ₹299 vs ₹799 for Belkin — the functional difference is nil. For a price-conscious consumer, this is the single most compelling reason to buy PLs.</li>
+            <li><strong>Retailer Quality Guarantee:</strong> Amazon's reputation is staked on the quality of Basics products. Customer reviews are publicly visible and aggregate thousands of purchases. The risk of receiving a substandard product is significantly mitigated by the retailer's accountability and easy return policy.</li>
+            <li><strong>Availability and Convenience:</strong> PLs are always in stock on the platform, prominently displayed, and often shipped faster through the retailer's own fulfilment network. There is no risk of the brand being out of stock or replaced by a different manufacturer variant.</li>
+            <li><strong>Simplicity of Choice:</strong> In commodity categories with hundreds of confusingly similar options, the Amazon Basics label simplifies decision-making. It reduces "choice paralysis" by providing a trusted default.</li>
+            <li><strong>Value in Replenishment Categories:</strong> For frequently repurchased items (batteries, cleaning supplies, printer paper), the consistent quality and lower price of PLs make them ideal subscription or auto-replenishment purchases.</li>
+          </ul>
+
+          <h4>Cons of Buying Private Labels (Consumer Perspective)</h4>
+          <ul>
+            <li><strong>Platform Lock-In Risk:</strong> Buying PLs reinforces dependence on the specific retailer's platform. If Amazon discontinues a Basics product or the pricing changes, the consumer has no alternative source for the same product. This reduces consumer bargaining power over time.</li>
+            <li><strong>Quality Inconsistency Across Categories:</strong> Amazon Basics is exceptional in tech accessories and basics, but consumer reviews for its clothing lines and furniture have been more mixed. The PL quality guarantee is not uniform across all categories it has entered.</li>
+            <li><strong>Data and Privacy Concerns:</strong> Amazon uses PL purchase data — combined with browsing, search, and purchase data from all other categories — to inform its PL expansion decisions. Every Basics purchase effectively contributes to Amazon's competitive intelligence against the national brands whose products the consumer might have otherwise bought.</li>
+            <li><strong>Brand Equity Loss:</strong> For consumers who derive social or psychological value from brand association (wearing a branded running shoe, carrying a premium laptop bag), PLs offer no comparable emotional benefit. Brand is part of the consumption experience in many categories.</li>
+            <li><strong>Undermining Market Competition:</strong> The success of Amazon Basics is partially funded by Amazon's marketplace data — it can see which third-party products are selling well and launch Basics versions at lower prices. This "platform self-preferencing" is anti-competitive and could reduce the diversity and innovation of products available to consumers long-term.</li>
+          </ul>
+
+          <h4>Conclusion</h4>
+          <p>Private labels like Amazon Basics represent genuine value for consumers in functional, commodity categories but raise legitimate concerns about quality consistency, platform lock-in, and competitive fairness. As retail private labelling accelerates across both e-commerce and physical retail (DMart Ready, Reliance Smart, Spencer's Own Brands), the informed consumer's role is to evaluate PLs on a category-by-category basis — embracing them where value is genuine and resisting them where brand differentiation, quality assurance, or category expertise matters.</p>
+        </div>
+      </div>
+    </div>
+    <div class="drawer" id="md4">
+      <div class="m-inner">
+        <div class="m-lbl">🧠 Memory System</div>
+        <p><strong>PL pros — "PAVES":</strong></p>
+        <span class="acro">P · A · V · E · S</span>
+        <ul>
+          <li><strong>P</strong>rice 30-40% lower · <strong>A</strong>vailability guaranteed · <strong>V</strong>alue in repeat categories · <strong>E</strong>asy returns (retailer accountability) · <strong>S</strong>implicity of choice</li>
+        </ul>
+        <p style="margin-top:10px;"><strong>PL cons — "LDQBC":</strong></p>
+        <span class="acro">L · D · Q · B · C</span>
+        <ul>
+          <li><strong>L</strong>ock-in risk · <strong>D</strong>ata privacy concern · <strong>Q</strong>uality varies by category · <strong>B</strong>rand equity lost · <strong>C</strong>ompetition undermined</li>
+        </ul>
+        <p style="margin-top:10px;"><strong>Opinion question format tip:</strong> State your position in the FIRST sentence: "Yes, I would buy private labels in specific categories." Then: pros (5 marks) + cons (5 marks). The examiner wants you to take a position and defend it with evidence — not give a wishy-washy "it depends" answer throughout.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 6: Category Management / Supply Chain -->
+  <div class="card">
+    <div class="stripe s-amber"></div>
+    <div class="card-body">
+      <div class="card-left">
+        <div class="card-topic">Category Management, Retail Operations & Supply Chain</div>
+        <div class="card-sess">Session Plan Reference</div>
+        <div class="tags"><span class="tag t-sess">Sessions 7–9</span><span class="tag t-co">CO3</span><span class="tag t-co">CO4</span></div>
+        <div class="freq-lbl">Frequency</div>
+        <div class="freq-bar"><div class="freq-fill f-amber" style="width:66%"></div></div>
+        <div class="freq-ct">2 / 3 papers</div>
+      </div>
+      <div class="card-right">
+        <div class="chips"><span class="chip c24">2024</span><span class="chip c25">2025</span></div>
+        <p class="how">2025 Q3: Category Roles for Kalyan Jewellers, Freshpik, Vijay Sales · 2025 Q4: Supply Chain Model for Hermès India (luxury import from Paris) · 2024: Category roles implied through Yousta case</p>
+        <div class="note">Category Management is a key Sessions 7-8 topic. Know the four category roles (Destination, Routine, Convenience, Occasional/Seasonal) and how to apply them to real retailers. Supply chain for luxury retail is a new 2025 addition — Sessions 9 + 12.</div>
+        <div class="btn-row">
+          <button class="tbtn" onclick="toggleD(this,'qd6')"><span class="btn-icon">▾</span> View exact questions</button>
+          <button class="tbtn ans-btn" onclick="toggleD(this,'ad6')"><span class="btn-icon">▾</span> Model answer</button>
+          <button class="tbtn mem-btn" onclick="toggleD(this,'md6')"><span class="btn-icon">▾</span> Memory tricks</button>
+        </div>
+      </div>
+    </div>
+    <div class="drawer" id="qd6">
+      <div class="q-inner">
+        <div class="q-hdr">Exact questions from past papers</div>
+        <div class="qlist">
+          <div class="qitem"><div class="qtag-col"><span class="qyr c25">2025</span><span class="qno">Q3</span></div><div class="qtext">Chalk out the Category Roles for Any Two of the following stores with suitable examples: a) Kalyan Jewellers b) Freshpik c) Vijay Sales<span class="qmk">10 marks</span></div></div>
+          <div class="qitem"><div class="qtag-col"><span class="qyr c25">2025</span><span class="qno">Q4</span></div><div class="qtext">Hermès, is the fourth largest luxury retail brand lining up the launch of its first store in India in the upmarket DLF Emporio Mall in Delhi. Create a Supply Chain Model for Hermès in India for importing their merchandise from Paris into India.<span class="qmk">10 marks</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="drawer" id="ad6">
+      <div class="a-inner">
+        <div class="a-meta"><span class="a-lbl">✦ Model MBA Answer</span><span class="a-mark">10 marks</span></div>
+        <div class="a-body">
+          <h4>Category Roles Framework</h4>
+          <p>Category Management is the process of managing product categories as strategic business units, with the goal of maximising sales and profitability through optimal assortment, pricing, placement, and promotions. A critical component is assigning each product category a <strong>strategic role</strong> — which determines how the retailer invests in and communicates that category to shoppers.</p>
+          <p>The four standard category roles (from the Category Management Association / ECR framework) are:</p>
+          <table class="a-table">
+            <tr><th>Role</th><th>Purpose</th><th>Consumer Need</th><th>Retailer Investment</th></tr>
+            <tr><td><strong>Destination</strong></td><td>Primary reason to visit the store; retailer is the preferred choice</td><td>High involvement, planned</td><td>Maximum — widest assortment, best pricing, prime placement</td></tr>
+            <tr><td><strong>Routine</strong></td><td>Preferred source for regular replenishment purchases</td><td>Regular, habitual</td><td>Competitive — consistent availability and pricing</td></tr>
+            <tr><td><strong>Convenience</strong></td><td>Opportunistic add-on during trip; not primary driver</td><td>Impulse, unplanned</td><td>Moderate — placed at high-traffic zones, limited assortment</td></tr>
+            <tr><td><strong>Occasional/Seasonal</strong></td><td>Purchased infrequently; tied to special events or seasons</td><td>Periodic, contextual</td><td>Selective — event-driven, targeted promotions</td></tr>
+          </table>
+
+          <h4>Category Roles: Vijay Sales</h4>
+          <p>Vijay Sales is a consumer electronics specialty retailer operating primarily in Western India.</p>
+          <ul>
+            <li><strong>Destination:</strong> Televisions, laptops, refrigerators, and washing machines — these are high-involvement, high-value purchases for which consumers plan a specific visit to Vijay Sales. The store's reputation for competitive pricing, wide brand selection, and expert staff makes it the preferred destination for these categories. Vijay Sales offers 20-30 TV models across multiple brands and size ranges — the depth of assortment is the destination trigger.</li>
+            <li><strong>Routine:</strong> Mobile phone accessories (chargers, cables, cases) — consumers return regularly for these replenishment items and trust Vijay Sales for genuine products.</li>
+            <li><strong>Convenience:</strong> Batteries, small adapters, cleaning cloths — purchased opportunistically when already in-store for an electronics purchase. These are placed near checkout counters and at the end of main aisles.</li>
+            <li><strong>Occasional/Seasonal:</strong> Air conditioners (pre-summer surge), room heaters (pre-winter), and gifting electronics (Diwali) — purchased with high frequency only during specific seasons, requiring promotional investment at the right time.</li>
+          </ul>
+
+          <h4>Category Roles: Kalyan Jewellers</h4>
+          <ul>
+            <li><strong>Destination:</strong> Bridal jewellery (the entire wedding set — necklace, earrings, bangles, maang tikka) — this is Kalyan's core proposition. Brides and their families plan the jewellery purchase months in advance and make Kalyan a must-visit destination because of its trust, certification, and wide design range.</li>
+            <li><strong>Routine:</strong> Gold coins and small gold ornaments — investors and regular gift-buyers for occasions (birthdays, anniversaries) purchase these on a semi-regular basis.</li>
+            <li><strong>Convenience:</strong> Silverware, small Ganesh idols, and puja items — purchased opportunistically while the customer is in-store for gold purchase.</li>
+            <li><strong>Occasional:</strong> Diamond jewellery for anniversaries; men's jewellery (cufflinks, rings) for corporate gifting events.</li>
+          </ul>
+
+          <h4>Supply Chain Model for Hermès India (Luxury Import from Paris)</h4>
+          <p>Designing a supply chain for a luxury brand like Hermès requires balancing <strong>exclusivity, quality, cost, customs compliance, and last-mile experience</strong> — all without compromising the brand's prestige positioning.</p>
+          <p><strong>Stage 1 — Sourcing (Paris, France):</strong> All Hermès merchandise is manufactured in France under strict quality control. The supply chain begins with production at Hermès ateliers — handbags, silk scarves, leather goods, and accessories. A typical Birkin bag takes 18-25 hours of skilled artisanal work. Production is intentionally constrained to maintain scarcity value.</p>
+          <p><strong>Stage 2 — Export from France:</strong> Shipment via air freight (not sea freight) to preserve product integrity and maintain faster replenishment cycles. Luxury goods are never containerised in bulk — individual crates with climate and humidity control ensure leather and silk goods are not damaged. All goods are insured and tracked in real-time.</p>
+          <p><strong>Stage 3 — Indian Customs & Compliance:</strong> India levies a 20-30% customs duty on luxury goods imports, plus 18% GST. Hermès India would structure imports through a wholly-owned subsidiary (WOS), enabling legal compliance, tax efficiency, and brand control. DLF Emporio's bonded warehouse facility simplifies customs clearance for luxury mall tenants.</p>
+          <p><strong>Stage 4 — Central Distribution Hub (Mumbai or Delhi):</strong> A single, high-security climate-controlled central warehouse serving the initial store(s) in DLF Emporio Delhi and a potential second Mumbai location. Inventory is minimal — Hermès operates on scarcity retail principles (never full shelves; limited stock creates urgency and aspiration).</p>
+          <p><strong>Stage 5 — In-Store Delivery & Display:</strong> The final mile of the supply chain is the most brand-critical for Hermès. Products arrive at the store in branded cartons, inspected by the store manager, and displayed with Hermès-standard visual merchandising guidelines. The store associate (trained in Paris) presents the product from under the counter — not on open shelves — reinforcing the exclusivity and theatre of the luxury retail experience.</p>
+          <div class="a-callout">Key principle of luxury supply chain: Scarcity is not an accident — it is engineered. The supply chain is designed to always have slightly less inventory than demand. This is the opposite of mass retail supply chain philosophy.</div>
+        </div>
+      </div>
+    </div>
+    <div class="drawer" id="md6">
+      <div class="m-inner">
+        <div class="m-lbl">🧠 Memory System</div>
+        <p><strong>Four category roles — "DRCO":</strong></p>
+        <span class="acro">D · R · C · O</span>
+        <ul><li><strong>D</strong>estination (plan a trip for it) · <strong>R</strong>outine (buy regularly) · <strong>C</strong>onvenience (impulse add-on) · <strong>O</strong>ccasional (seasonal/event)</li></ul>
+        <p style="margin-top:10px;"><strong>Apply to any retailer with this template:</strong></p>
+        <ul>
+          <li>D = the category that is the primary reason to visit (always 1 category)</li>
+          <li>R = what they buy again and again (replenishment)</li>
+          <li>C = what's near the checkout (impulse)</li>
+          <li>O = what they buy only at Diwali/wedding/summer (seasonal)</li>
+        </ul>
+        <p style="margin-top:10px;"><strong>Luxury supply chain in 5 words:</strong> "Artisan → Air → Customs → Hub → Theatre." The 5th stage (in-store experience) is what makes luxury supply chain unique. The journey from Paris atelier to Indian consumer is part of the product story.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<hr class="divider">
+
+<!-- ══ WATCH ══ -->
+<div class="section-hdr">
+  <h2>Watch Topics</h2>
+  <span class="sec-badge sec-cool">1 Paper — Emerging</span>
+</div>
+
+<div class="cards">
+  <div class="card">
+    <div class="stripe s-indigo"></div>
+    <div class="card-body">
+      <div class="card-left">
+        <div class="card-topic">Luxury Retail, Global Retailing & Omnichannel</div>
+        <div class="card-sess">Session Plan Reference</div>
+        <div class="tags"><span class="tag t-sess">Sessions 10–12</span><span class="tag t-co">CO5</span></div>
+        <div class="freq-lbl">Frequency</div>
+        <div class="freq-bar"><div class="freq-fill f-indigo" style="width:33%"></div></div>
+        <div class="freq-ct">1 / 3 papers</div>
+      </div>
+      <div class="card-right">
+        <div class="chips"><span class="chip c25">2025</span></div>
+        <p class="how">2025: Pottery Barn India retail strategy for Kingfisher Towers Bengaluru + Jio World Mumbai (20-mark case). Supply chain for luxury import (Hermès, Q4). Sessions 10-12 cover global retailing, rural retailing, and luxury marketing — these were lightly tested before but now form a major part of the 2025 paper.</p>
+        <div class="note">Luxury retail and omnichannel strategy are growing in exam importance. Session 12 (Jio World Plaza case) maps to the 2025 Pottery Barn question. Expect this to become a recurring theme.</div>
+        <div class="btn-row">
+          <button class="tbtn" onclick="toggleD(this,'qd7')"><span class="btn-icon">▾</span> View exact questions</button>
+          <button class="tbtn ans-btn" onclick="toggleD(this,'ad7')"><span class="btn-icon">▾</span> Model answer</button>
+          <button class="tbtn mem-btn" onclick="toggleD(this,'md7')"><span class="btn-icon">▾</span> Memory tricks</button>
+        </div>
+      </div>
+    </div>
+    <div class="drawer" id="qd7">
+      <div class="q-inner">
+        <div class="q-hdr">Exact questions from past papers</div>
+        <div class="qlist">
+          <div class="qitem"><div class="qtag-col"><span class="qyr c25">2025</span><span class="qno">Q1(c)</span></div><div class="qtext">Illustrate and design a Retail Strategy for Pottery Barn launch in Kingfisher Towers in Bengaluru and Jio World, Mumbai with their twin store launch to test waters in the Indian market?<span class="qmk">6 marks</span></div></div>
+          <div class="qitem"><div class="qtag-col"><span class="qyr c25">2025</span><span class="qno">Q4</span></div><div class="qtext">Hermes, is the fourth largest luxury retail brand lining up the launch of its first store in India in the upmarket DLF Emporio Mall in Delhi. Create a Supply Chain Model for Hermes in India for importing their merchandise from Paris into India?<span class="qmk">10 marks</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="drawer" id="ad7">
+      <div class="a-inner">
+        <div class="a-meta"><span class="a-lbl">✦ Model MBA Answer</span><span class="a-mark">6 marks</span></div>
+        <div class="a-body">
+          <h4>Retail Strategy for Pottery Barn India — Twin Store Launch</h4>
+          <p>A twin-store launch in Bengaluru (Kingfisher Towers) and Mumbai (Jio World Drive) is an ideal market-testing strategy for Pottery Barn, allowing simultaneous comparison of two demographically distinct premium markets while managing risk through controlled scale.</p>
+          <p><strong>Location Strategy:</strong> Kingfisher Towers (UB City, Bengaluru) is India's foremost luxury retail destination — home to Louis Vuitton, Canali, and Tod's. Its consumer base is tech-affluent, design-conscious, and internationally travelled. Jio World Drive Mumbai targets India's financial capital where aspirational home ownership is highest and spending on premium home décor is growing at 18% annually.</p>
+          <p><strong>Store Format (3,000–5,000 sq ft each):</strong> Pottery Barn should launch with a curated Edit Store format — not its full US assortment — focusing on its 3 hero categories: living room furniture, bedding and bath, and outdoor furniture. This reduces inventory risk while showcasing the brand's range. The Pottery Barn Kids section should be included as a dedicated bay — it appeals to India's premium parent demographic (25-40, dual income) who are the core target.</p>
+          <p><strong>Design Crew Service (Differentiator):</strong> India's premium home décor buyer is spending ₹20-50 lakh on interior design — the Pottery Barn Design Crew consultation service (free one-on-one interior design advice) should be heavily promoted as a standalone reason to visit, creating a service moat that IKEA and local competitors cannot easily replicate.</p>
+          <p><strong>Digital-Physical Integration:</strong> Pre-launch, build a Pottery Barn India Instagram and Pinterest presence with Indian home interior inspiration content. Launch the India e-commerce website simultaneously with the stores. Partner with Reliance Brands' existing customer database for targeted outreach. QR codes in-store linking to 3D room visualisation tools.</p>
+          <p><strong>Localisation:</strong> Introduce 1-2 India-exclusive product collections (Sabyasachi x Pottery Barn is a precedent from 2016 — revive this collaboration). Indian festivals (Diwali, Navratri) drive significant home décor gifting — a dedicated festive collection will drive seasonality in a category that otherwise has flat purchase frequency.</p>
+          <p><strong>Success Metrics for Market Test:</strong> Revenue per sq ft, Design Crew consultation conversion rate, repeat visits within 90 days, NPS score, and online-to-offline attribution. After 12 months, expand to 3-4 additional cities if benchmarks are met.</p>
+        </div>
+      </div>
+    </div>
+    <div class="drawer" id="md7">
+      <div class="m-inner">
+        <div class="m-lbl">🧠 Memory System</div>
+        <p><strong>Luxury retail strategy — 5 pillars:</strong></p>
+        <span class="acro">L · S · D · E · C</span>
+        <ul>
+          <li><strong>L</strong>ocation (tier-1 luxury mall only) · <strong>S</strong>carcity (limited inventory, curated) · <strong>D</strong>esign Crew / service excellence · <strong>E</strong>xperience over transaction · <strong>C</strong>ollaboration (local designer partnership)</li>
+        </ul>
+        <p style="margin-top:10px;"><strong>Any global retail India entry question structure:</strong></p>
+        <ul>
+          <li>Market feasibility (1 paragraph — yes/no + 3 reasons)</li>
+          <li>Target consumer (who exactly, with demographics)</li>
+          <li>Store format (sq ft, location type, assortment depth)</li>
+          <li>Localisation (what to adapt — products, service, festivals)</li>
+          <li>Omnichannel plan (e-commerce + social media + physical)</li>
+        </ul>
+        <p style="margin-top:8px;">This 5-part structure works for ANY global brand India entry question — Pottery Barn, Hermès, Zara Kids, H&M Home, etc. Memorise it once and apply universally.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PATTERN BOX -->
+<div class="pattern-box">
+  <div class="pb-label">Exam Pattern · Your Batch (Sem V · 2025)</div>
+  <h3>The Retail Marketing Paper Structure</h3>
+  <div class="pb-grid">
+    <div class="pb-item">
+      <div class="pb-num">Q1</div>
+      <div class="pb-text"><strong>Compulsory · 20 marks</strong><br>Always a retail case study. Sub-questions cover: (a) competitive challenges + strategy, (b) new categories or market entry, (c) digital/e-commerce decision, (d) global expansion strategy.</div>
+    </div>
+    <div class="pb-item">
+      <div class="pb-num">Q2</div>
+      <div class="pb-text"><strong>Choose Any 2 · 10 marks</strong><br>Distinguish between pairs. Store formats, retail theories, category types, layout types, e-commerce models. 4 options given — choose 2.</div>
+    </div>
+    <div class="pb-item">
+      <div class="pb-num">Q3</div>
+      <div class="pb-text"><strong>Choose Any 2 · 10 marks</strong><br>Varies — retail theories (2024) or category roles (2025). Must bring real Indian retailer examples.</div>
+    </div>
+    <div class="pb-item">
+      <div class="pb-num">Q4</div>
+      <div class="pb-text"><strong>10 marks</strong><br>Opinion/analysis or strategy design — Private Labels, Supply Chain, or brand strategy. Take a clear position; support with evidence.</div>
+    </div>
+    <div class="pb-item">
+      <div class="pb-num">Q5</div>
+      <div class="pb-text"><strong>Choose Any 2 · 10 marks</strong><br>Short notes from 5 options. GMROI, Visual Merchandising, Private Labels, Planogram, KPIs are recurring. 5 marks each — 2 crisp paragraphs per note.</div>
+    </div>
+    <div class="pb-item">
+      <div class="pb-num">★</div>
+      <div class="pb-text"><strong>Key pattern for 2026</strong><br>Luxury retail + global brand India entry is the rising theme. Sessions 10-12 are being tested more heavily. Expect a luxury or global retailing Q in Q3 or Q4.</div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <span>Retail Marketing · 17P2336 · KJ Somaiya · Batch 2024–26</span>
+  <span>Semester V · End Term Exam</span>
+</footer>
+
+<script>
+function toggleD(btn, id) {
+  const drawer = document.getElementById(id);
+  const opening = !drawer.classList.contains('open');
+  drawer.classList.toggle('open', opening);
+  btn.classList.toggle('active', opening);
+  const icon = btn.querySelector('.btn-icon');
+  icon.textContent = opening ? '▴' : '▾';
+  const txt = btn.childNodes[1];
+  if (txt && txt.nodeType === 3) {
+    const isQ = id.startsWith('qd'), isA = id.startsWith('ad'), isM = id.startsWith('md');
+    txt.textContent = opening
+      ? (isQ ? ' Hide questions' : isA ? ' Hide answer' : ' Hide tricks')
+      : (isQ ? ' View exact questions' : isA ? ' Model answer' : ' Memory tricks');
+  }
+}
+</script>
+
+</body>
+</html>

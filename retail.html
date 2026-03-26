@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retail Marketing — Repeated Topics Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0f14;--surface:#141720;--surface2:#1c2030;
+  --border:rgba(255,255,255,0.07);--border-bright:rgba(255,255,255,0.15);
+  --text:#e8eaf0;--muted:rgba(232,234,240,0.5);--dimmed:rgba(232,234,240,0.28);
+  --c1:#e8a838;--c2:#4fc3a1;--c3:#7b9fff;--c4:#f47560;--c5:#a8e063;--c6:#f8b4d9;--c7:#60d4f4;--c8:#e06bf4;--c9:#f4e06b;
+  --green:#4fc88a;--purple:#c084fc;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+
+/* ── STICKY BAR ── */
+#topbar{position:sticky;top:0;z-index:100;background:rgba(13,15,20,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:10px 40px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.progress-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--dimmed);white-space:nowrap}
+.prog-pills{display:flex;gap:5px;flex-wrap:wrap;flex:1}
+.ppill{font-family:'JetBrains Mono',monospace;font-size:10px;padding:3px 9px;border-radius:2px;border:1px solid var(--border);color:var(--dimmed);cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.ppill .ck{width:11px;height:11px;border-radius:50%;border:1px solid currentColor;display:inline-flex;align-items:center;justify-content:center;font-size:7px;flex-shrink:0}
+.ppill.done{opacity:1}.ppill.done .ck{background:currentColor;color:#000}
+.prog-track{flex:0 0 100px;height:4px;background:var(--surface2);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--c2),var(--c1));border-radius:2px;transition:width 0.4s;width:0%}
+.prog-ct{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--c2);white-space:nowrap}
+.view-btns{display:flex;gap:5px}
+.vbtn{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;padding:5px 11px;border-radius:3px;border:1px solid var(--border-bright);background:transparent;color:var(--muted);cursor:pointer;transition:all 0.18s}
+.vbtn.active{background:rgba(232,168,56,0.15);border-color:var(--c1);color:var(--c1)}
+.vbtn:hover{color:var(--text);border-color:rgba(255,255,255,0.3)}
+
+/* ── HEADER ── */
+.header{position:relative;padding:52px 40px 40px;max-width:980px;margin:0 auto;z-index:1}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--dimmed);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--dimmed)}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:700;line-height:1.05;color:var(--text);margin-bottom:12px}
+h1 em{font-style:italic;color:var(--c1)}
+.header-sub{font-size:14px;color:var(--muted);max-width:560px;line-height:1.7}
+
+/* ── SECTION LABEL ── */
+.sec-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--dimmed);padding:0 40px;max-width:980px;margin:0 auto 16px;display:flex;align-items:center;gap:14px}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.sec-badge{padding:2px 10px;border-radius:2px;font-size:10px}
+.sb-hot{background:rgba(244,117,96,0.15);color:var(--c4);border:1px solid rgba(244,117,96,0.3)}
+.sb-warm{background:rgba(232,168,56,0.12);color:var(--c1);border:1px solid rgba(232,168,56,0.25)}
+.sb-watch{background:rgba(123,159,255,0.1);color:var(--c3);border:1px solid rgba(123,159,255,0.2)}
+
+/* ── CARDS GRID ── */
+main{max-width:980px;margin:0 auto;padding:0 40px 80px;position:relative;z-index:1}
+.cards-grid{display:flex;flex-direction:column;gap:2px;margin-bottom:48px}
+
+/* ── CARD ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:6px;overflow:hidden;animation:fadeUp 0.4s ease both}
+.card:nth-child(1){animation-delay:.04s}.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.12s}
+.card:nth-child(4){animation-delay:.16s}.card:nth-child(5){animation-delay:.2s}.card:nth-child(6){animation-delay:.24s}
+.card:nth-child(7){animation-delay:.28s}.card:nth-child(8){animation-delay:.32s}.card:nth-child(9){animation-delay:.36s}
+.card.done-card{opacity:0.55}
+
+/* Card top row — always visible */
+.card-top{display:grid;grid-template-columns:48px 1fr auto;gap:0;cursor:pointer;transition:background 0.15s}
+.card-top:hover{background:rgba(255,255,255,0.02)}
+.card-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:var(--dimmed);padding:16px 0 16px 20px;line-height:1;opacity:.4}
+.card-info{padding:16px 16px 16px 12px}
+.card-topic-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:4px}
+.card-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;line-height:1.2;color:var(--text);margin-bottom:8px}
+.card-pills{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.pill{font-family:'JetBrains Mono',monospace;font-size:9px;padding:2px 8px;border-radius:2px;font-weight:500;letter-spacing:.04em}
+.p-sess{background:rgba(255,255,255,0.06);color:var(--muted);border:1px solid var(--border)}
+.p-co{background:rgba(79,195,161,0.12);color:var(--c2);border:1px solid rgba(79,195,161,0.2)}
+.p-freq-hot{background:rgba(244,117,96,0.15);color:var(--c4);border:1px solid rgba(244,117,96,0.3)}
+.p-freq-warm{background:rgba(232,168,56,0.12);color:var(--c1);border:1px solid rgba(232,168,56,0.25)}
+.p-verbatim{background:rgba(248,180,217,0.12);color:var(--c6);border:1px solid rgba(248,180,217,0.3)}
+.card-right-meta{padding:16px 16px 16px 8px;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:8px;min-width:120px}
+.done-check{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  padding:5px 12px;
+  border-radius:4px;
+
+  background: rgba(255,255,255,0.04);   /* dark glass look */
+  color: var(--muted);
+
+  border:1px solid var(--border);
+  cursor:pointer;
+  transition: all 0.2s;
+  white-space:nowrap;
+}
+.done-check:hover{border-color:var(--c2);color:var(--c2)}
+.done-check.marked{background:rgba(79,195,161,0.1);border-color:var(--c2);color:var(--c2)}
+
+/* Year appearance dots */
+.year-dots{display:flex;gap:4px;align-items:center}
+.ydot{width:8px;height:8px;border-radius:50%;opacity:.3}
+.ydot.active{opacity:1}
+.yd22{background:var(--c1)}.yd24{background:var(--c3)}.yd25{background:var(--c2)}
+.year-legend{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--dimmed);letter-spacing:.04em}
+
+/* ── BODY (collapses in compact) ── */
+.card-body{border-top:1px solid var(--border)}
+body.compact .card-body{display:none}
+
+/* Paper instances strip */
+.instances-strip{padding:14px 20px;display:flex;flex-direction:column;gap:8px}
+.instance-row{display:grid;grid-template-columns:90px 80px 1fr;gap:0;background:var(--surface2);border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.inst-year{padding:10px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-right:1px solid var(--border)}
+.inst-yr-badge{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;padding:2px 7px;border-radius:2px}
+.y22{background:rgba(232,168,56,0.15);color:var(--c1);border:1px solid rgba(232,168,56,0.3)}
+.y24{background:rgba(123,159,255,0.12);color:var(--c3);border:1px solid rgba(123,159,255,0.25)}
+.y25{background:rgba(79,195,161,0.12);color:var(--c2);border:1px solid rgba(79,195,161,0.25)}
+.inst-qno{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--dimmed)}
+.inst-qtype{padding:10px 12px;border-right:1px solid var(--border);display:flex;align-items:center;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--dimmed);text-transform:uppercase;letter-spacing:.06em}
+.inst-q{padding:10px 14px;font-size:13px;line-height:1.6;color:rgba(232,234,240,0.78);font-style:italic}
+.inst-mk{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:9px;margin-top:4px;padding:1px 7px;background:rgba(255,255,255,0.05);border-radius:2px;color:var(--dimmed);font-style:normal}
+.verbatim-flag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:9px;padding:1px 7px;background:rgba(248,180,217,0.1);border-radius:2px;color:var(--c6);margin-left:6px;font-style:normal}
+
+/* ── ANSWER + MEMORY DRAWERS ── */
+.drawer-btns{padding:0 20px 14px;display:flex;gap:7px;flex-wrap:wrap}
+.tbtn{-webkit-tap-highlight-color:transparent;touch-action:manipulation;display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:3px;border:1px solid var(--border-bright);background:transparent;color:var(--muted);cursor:pointer;transition:all .18s}
+.tbtn:hover{color:var(--text);border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.04)}
+.tbtn.a-btn{border-color:rgba(79,195,161,.4);color:var(--c2)}.tbtn.a-btn:hover{background:rgba(79,195,161,.1)}
+.tbtn.a-btn.active{background:rgba(79,195,161,.15);border-color:var(--c2);color:var(--c2)}
+.tbtn.m-btn{border-color:rgba(192,132,252,.4);color:var(--purple)}.tbtn.m-btn:hover{background:rgba(192,132,252,.08)}
+.tbtn.m-btn.active{background:rgba(192,132,252,.12);border-color:var(--purple);color:var(--purple)}
+.btn-icon{display:inline-block;transition:transform .25s;font-size:10px;line-height:1}
+.tbtn.active .btn-icon{transform:rotate(180deg)}
+
+.drawer{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.4,0,.2,1),opacity .3s;opacity:0}
+.drawer.open{max-height:6000px;opacity:1}
+
+.a-inner{background:rgba(79,195,161,.04);border-top:1px solid rgba(79,195,161,.15);padding:22px 24px 24px}
+.a-inner h3{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:700;color:var(--c2);margin:18px 0 7px}
+.a-inner h3:first-child{margin-top:0}
+.a-inner p{font-size:14px;line-height:1.78;color:rgba(232,234,240,.82);margin-bottom:9px}
+.a-inner ul,.a-inner ol{padding-left:18px;margin-bottom:9px}
+.a-inner li{font-size:14px;line-height:1.7;color:rgba(232,234,240,.78);margin-bottom:4px}
+.a-inner strong{color:var(--text);font-weight:500}
+.a-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+.a-table th{background:rgba(255,255,255,.06);color:var(--muted);padding:7px 11px;text-align:left;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid var(--border-bright);font-weight:500}
+.a-table td{padding:8px 11px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5;color:rgba(232,234,240,.78)}
+.a-table tr:last-child td{border-bottom:none}
+.a-table tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.a-table td strong{color:var(--text)}
+.callout{background:rgba(232,168,56,.07);border-left:3px solid var(--c1);padding:9px 13px;margin:10px 0;border-radius:0 4px 4px 0;font-size:13px;color:rgba(232,168,56,.85);line-height:1.6}
+.callout.teal{background:rgba(79,195,161,.07);border-color:var(--c2);color:rgba(79,195,161,.85)}
+.callout.red{background:rgba(244,117,96,.07);border-color:var(--c4);color:rgba(244,117,96,.85)}
+
+.m-inner{background:rgba(192,132,252,.05);border-top:1px solid rgba(192,132,252,.18);padding:18px 24px 20px}
+.m-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--purple);margin-bottom:10px}
+.m-inner p{font-size:14px;line-height:1.7;color:rgba(192,132,252,.85);margin-bottom:7px}
+.m-inner ul{padding-left:16px;margin-bottom:8px}
+.m-inner li{font-size:13px;line-height:1.65;color:rgba(192,132,252,.75);margin-bottom:4px}
+.m-inner strong{color:var(--purple);font-weight:500}
+.acro{font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:500;color:var(--purple);letter-spacing:.1em;display:block;margin:7px 0 5px}
+
+footer{border-top:1px solid var(--border);padding:16px 40px;max-width:980px;margin:0 auto;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dimmed);letter-spacing:.1em;text-transform:uppercase;position:relative;z-index:1;flex-wrap:wrap;gap:8px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:640px){
+  .header,main,.sec-label,footer{padding-left:20px;padding-right:20px}
+  #topbar{padding:8px 20px}
+  .card-top{grid-template-columns:36px 1fr auto}
+  .instance-row{grid-template-columns:72px 70px 1fr}
+  .prog-track{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <span class="progress-label">Topics done</span>
+  <div class="prog-pills" id="ppills"></div>
+  <div class="prog-track"><div class="prog-fill" id="pfill"></div></div>
+  <span class="prog-ct" id="pct">0 / 9</span>
+  <div class="view-btns">
+    <button class="vbtn active" id="vexp" onclick="setView('expanded')">⊞ Full</button>
+    <button class="vbtn" id="vcmp" onclick="setView('compact')">≡ Compact</button>
+  </div>
+</div>
+
+<div class="header">
+  <div class="eyebrow">Retail Marketing · 17P2336 · MBA Sem IV</div>
+  <h1>Repeated <em>Topic</em> Study Guide</h1>
+  <p class="header-sub">Every topic that appeared across multiple papers — grouped by the actual concept, not question format. Each card shows all past instances, a model answer, and a memory trick.</p>
+</div>
+
+<!-- ══════════ HIGH FREQUENCY ══════════ -->
+<div class="sec-label">High frequency — appeared in all 3 papers <span class="sec-badge sb-hot">3 / 3</span></div>
+
+<main>
+<div class="cards-grid" id="cards-grid">
+
+<!-- ─── CARD 1: Global Retailing / International Retail Strategy ─── -->
+<div class="card" id="c1">
+  <div class="card-top" onclick="toggleDone('c1')">
+    <div class="card-num" style="color:var(--c4)">01</div>
+    <div class="card-info">
+      <div class="card-topic-label" style="color:var(--c4)">Global Retailing & International Strategy</div>
+      <div class="card-title">Retail Strategy in Global / Crisis Markets</div>
+      <div class="card-pills">
+        <span class="pill p-sess">Sessions 10–11</span>
+        <span class="pill p-co">CO5</span>
+        <span class="pill p-freq-hot">3 / 3 papers</span>
+      </div>
+    </div>
+    <div class="card-right-meta">
+      <button class="done-check" id="dc1" onclick="event.stopPropagation();toggleDone('c1')">Mark done</button>
+      <div>
+        <div class="year-dots"><div class="ydot yd22 active"></div><div class="ydot yd24 active"></div><div class="ydot yd25 active"></div></div>
+        <div class="year-legend">2022 · 2024 · 2025</div>
+      </div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="instances-strip">
+      <div class="instance-row">
+        <div class="inst-year"><span class="inst-yr-badge y22">2022</span><span class="inst-qno">Q1(c)</span></div>
+        <div class="inst-qtype">Case · 6 mk</div>
+        <div class="inst-q">What retailing strategy do you recommend for international retailers during such a war-like situation [Russia-Ukraine]?<span class="inst-mk">6 marks</span></div>
+      </div>
+      <div class="instance-row">
+        <div class="inst-year"><span class="inst-yr-badge y24">2024</span><span class="inst-qno">Q1(d)</span></div>
+        <div class="inst-qtype">Strategy · 4 mk</div>
+        <div class="inst-q">Design a Retail Strategy for Yousta if they want to tap the South Asian markets like Malaysia, Indonesia, Burma etc?<span class="inst-mk">4 marks</span></div>
+      </div>
+      <div class="instance-row">
+        <div class="inst-year"><span class="inst-yr-badge y25">2025</span><span class="inst-qno">Q1(b)(c)</span></div>
+        <div class="inst-qtype">Strategy · 13 mk</div>
+        <div class="inst-q">What factors should Pottery Barn consider to get success in the Indian Market? / Illustrate and design a Retail Strategy for Pottery Barn's twin store launch at Kingfisher Towers, Bengaluru and Jio World, Mumbai.<span class="inst-mk">13 marks</span></div>
+      </div>
+    </div>
+    <div class="drawer-btns">
+      <button class="tbtn a-btn" onclick="toggleD(this,'a1')"><span class="btn-icon">▾</span> Model answer</button>
+      <button class="tbtn m-btn" onclick="toggleD(this,'m1')"><span class="btn-icon">▾</span> Memory tricks</button>
+    </div>
+    <div class="drawer" id="a1"><div class="a-inner">
+      <h3>The Universal Framework: Global Retail Entry / Crisis Strategy</h3>
+      <p>Every variation of this question — whether it's a crisis situation (Russia-Ukraine), a new geography (South Asia), or a global brand entering India (Pottery Barn) — requires the same strategic thinking: <strong>assess the environment, define the mode of operation, localise, and build an exit/pivot option.</strong></p>
+
+      <h3>Q: Retail Strategy During a Crisis (Russia-Ukraine, 2022)</h3>
+      <p><strong>Option A — Immediate Exit:</strong> McDonald's, Starbucks, and Nike chose temporary closure. Advantages: avoids reputational damage, signals values alignment with consumers globally, preserves brand equity in Western markets. Disadvantage: abandons 62,000 employees (McDonald's), leaves significant sunk cost, and long-term re-entry costs are high.</p>
+      <p><strong>Option B — Stay Open (Burger King approach):</strong> Leverages "clothing/food is a necessity" argument. Advantages: protects franchise/employee livelihoods, avoids contract breach with local franchisees. Disadvantage: severe global brand backlash, boycotts in Western markets, reputational damage that outlasts the crisis.</p>
+      <p><strong>Recommended Strategy — Suspend + Protect:</strong> Temporarily suspend company-operated stores. Redirect profits to humanitarian aid. Continue paying staff. Maintain infrastructure for re-entry. Use the opportunity to restructure toward franchise model (less financial exposure in future crises). Communicate clearly with all stakeholders — employees, franchise partners, customers.</p>
+
+      <h3>Q: Retail Strategy for Yousta in South Asia (Malaysia, Indonesia, Myanmar)</h3>
+      <ul>
+        <li><strong>Start with Malaysia:</strong> Strongest Indian diaspora, English-fluent business environment, robust mall culture, and culturally closest market — lowest entry risk.</li>
+        <li><strong>Entry mode — Master Franchise:</strong> Local partner brings real estate access, regulatory knowledge, and consumer insight. Yousta provides brand standards, weekly Starring Now drops, and supply chain support. Asset-light approach preserves capital for India expansion.</li>
+        <li><strong>Product localisation:</strong> Indonesia (87% Muslim) — modest fashion category is the growth driver. Myanmar — limited formal retail infrastructure; start with pop-ups or shop-in-shop with existing mall retailers.</li>
+        <li><strong>Digital-first launch:</strong> Go live on Lazada/Shopee 3 months before first store — build brand awareness and test demand at zero real estate cost.</li>
+        <li><strong>Format:</strong> Compact 2,000–3,000 sq ft in premium youth malls. Tech touchpoints (QR, self-checkout) are universal differentiators.</li>
+      </ul>
+
+      <h3>Q: Pottery Barn India — Key Success Factors & Retail Strategy</h3>
+      <p><strong>Success factors:</strong> (1) Physical-first stores — furniture requires touch-and-feel; e-store alone insufficient. (2) Design Crew complimentary consultation — no Indian competitor offers this. (3) Localisation — product sizing for Indian 2–3 BHK apartments, Indian colour palettes, FSC-certified wood credentials. (4) Festival collection — Diwali/wedding season gifting is a high-potential occasion. (5) Sabyasachi collaboration revival — bridges American modernism and Indian craft heritage.</p>
+      <p><strong>Twin store strategy (Bengaluru + Mumbai):</strong> Kingfisher Towers (UB City) targets tech-affluent, design-conscious Bengaluru. Jio World Drive targets finance-and-fashion Mumbai. Two cities = two distinct premium consumer profiles tested simultaneously. Launch with a curated Edit Store (3,000–5,000 sq ft) — three hero categories: living room, bedding/bath, outdoor. Pottery Barn Kids bay included. India e-commerce site + Instagram launch simultaneously with stores. KPIs: revenue per sq ft, Design Crew conversion rate, 90-day repeat visits, NPS.</p>
+    </div></div>
+    <div class="drawer" id="m1"><div class="m-inner">
+      <div class="m-lbl">🧠 Memory</div>
+      <p><strong>Global retail entry/crisis — 5-part structure (TMELP):</strong></p>
+      <span class="acro">T · M · E · L · P</span>
+      <ul>
+        <li><strong>T</strong>arget market / crisis assessment · <strong>M</strong>ode of entry (franchise/WOS/exit) · <strong>E</strong>mployee & stakeholder protection · <strong>L</strong>ocalisation · <strong>P</strong>ivot/exit option</li>
+      </ul>
+      <p style="margin-top:8px;"><strong>For India luxury/premium entry — LSDEC:</strong></p>
+      <span class="acro">L · S · D · E · C</span>
+      <ul><li><strong>L</strong>ocation (Tier-1 luxury mall) · <strong>S</strong>carcity (curated stock) · <strong>D</strong>esign service moat · <strong>E</strong>xperience over transaction · <strong>C</strong>ollaboration (local designer)</li></ul>
+    </div></div>
+  </div>
+</div>
+
+<!-- ─── DIVIDER ─── -->
+</div>
+<div class="sec-label" style="margin-top:32px">Medium frequency — appeared in 2 papers <span class="sec-badge sb-warm">2 / 3</span></div>
+<div class="cards-grid">
+
+<!-- ─── CARD 2: Marketplace vs Inventory Model ─── -->
+<div class="card" id="c2">
+  <div class="card-top" onclick="toggleDone('c2')">
+    <div class="card-num" style="color:var(--c1)">02</div>
+    <div class="card-info">
+      <div class="card-topic-label" style="color:var(--c1)">E-Commerce Models</div>
+      <div class="card-title">Marketplace vs Inventory-Led Model in E-Retail</div>
+      <div class="card-pills">
+        <span class="pill p-sess">Sessions 3–4</span>
+        <span class="pill p-co">CO1</span>
+        <span class="pill p-freq-warm">2 / 3 papers</span>
+        <span class="pill p-verbatim">Verbatim repeat</span>
+      </div>
+    </div>
+    <div class="card-right-meta">
+      <button class="done-check" id="dc2" onclick="event.stopPropagation();toggleDone('c2')">Mark done</button>
+      <div>
+        <div class="year-dots"><div class="ydot yd22 active"></div><div class="ydot yd24"></div><div class="ydot yd25 active"></div></div>
+        <div class="year-legend">2022 · 2025</div>
+      </div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="instances-strip">
+      <div class="instance-row">
+        <div class="inst-year"><span class="inst-yr-badge y22">2022</span><span class="inst-qno">Q2(a)</span></div>
+        <div class="inst-qtype">Distinguish</div>
+        <div class="inst-q">Marketplace vs Inventory Model in E-retail<span class="inst-mk">5 marks</span></div>
+      </div>
+      <div class="instance-row">
+        <div class="inst-year"><span class="inst-yr-badge y25">2025</span><span class="inst-qno">Q2(a)</span></div>
+        <div class="inst-qtype">Distinguish</div>
+        <div class="inst-q">Marketplace vs. Inventory Led Model in E-Commerce<span class="inst-mk">5 marks</span><span class="verbatim-flag">near verbatim</span></div>
+      </div>
+    </div>
+    <div class="drawer-btns">
+      <button class="tbtn a-btn" onclick="toggleD(this,'a2')"><span class="btn-icon">▾</span> Model answer</button>
+      <button class="tbtn m-btn" onclick="toggleD(this,'m2')"><span class="btn-icon">▾</span> Memory tricks</button>
+    </div>
+    <div class="drawer" id="a2"><div class="a-inner">
+      <h3>Marketplace vs Inventory-Led E-Commerce Model</h3>
+      <table class="a-table">
+        <tr><th>Dimension</th><th>Marketplace Model</th><th>Inventory-Led Model</th></tr>
+        <tr><td><strong>Ownership of goods</strong></td><td>Platform connects buyers and third-party sellers; does not own any inventory</td><td>Platform procures, owns, and stores its own inventory</td></tr>
+        <tr><td><strong>Capital requirement</strong></td><td>Asset-light — no warehousing or procurement investment</td><td>Capital-intensive — large working capital in stock + warehouses</td></tr>
+        <tr><td><strong>Revenue source</strong></td><td>Commissions (8–30%) from sellers, advertising fees, fulfilment fees</td><td>Direct gross margin — buys at wholesale, sells at retail price</td></tr>
+        <tr><td><strong>Quality control</strong></td><td>Lower — product quality depends on individual sellers; fake/poor products a risk</td><td>High — retailer controls the entire assortment and quality</td></tr>
+        <tr><td><strong>Assortment size</strong></td><td>Unlimited — any seller can list; millions of SKUs</td><td>Limited by warehouse capacity and procurement bandwidth</td></tr>
+        <tr><td><strong>Pricing power</strong></td><td>Sellers set prices; platform may have price floors</td><td>Platform controls pricing — can offer targeted discounts</td></tr>
+        <tr><td><strong>Examples</strong></td><td>Amazon (3P sellers), Flipkart marketplace, Meesho, Snapdeal</td><td>Nykaa, Myntra (own brands), Amazon Basics (1P), Firstcry</td></tr>
+      </table>
+      <div class="callout teal">Most modern platforms are hybrids — Amazon runs both a marketplace (third-party sellers) and an inventory-led model (Amazon Basics, Fulfilled by Amazon). Meesho is a pure marketplace. Nykaa started inventory-led and has added a marketplace layer.</div>
+    </div></div>
+    <div class="drawer" id="m2"><div class="m-inner">
+      <div class="m-lbl">🧠 Memory</div>
+      <p><strong>One analogy that explains both:</strong></p>
+      <p>Marketplace = the <strong>mall</strong> (collects rent from shops, doesn't sell anything itself). Inventory-led = the <strong>store</strong> (buys stock, sells it, keeps the margin). Amazon does both — it's the mall AND it has its own stores inside the mall.</p>
+      <p style="margin-top:8px;"><strong>This exact question appeared in 2022 and 2025 — nearly verbatim. Prepare this answer cold and write it in 3 minutes.</strong></p>
+    </div></div>
+  </div>
+</div>
+
+<!-- ─── CARD 3: Store Layouts ─── -->
+<div class="card" id="c3">
+  <div class="card-top" onclick="toggleDone('c3')">
+    <div class="card-num" style="color:var(--c2)">03</div>
+    <div class="card-info">
+      <div class="card-topic-label" style="color:var(--c2)">Store Design & Layout</div>
+      <div class="card-title">Loop / Race Track Layout vs Grid Layout</div>
+      <div class="card-pills">
+        <span class="pill p-sess">Sessions 5–6</span>
+        <span class="pill p-co">CO4</span>
+        <span class="pill p-freq-warm">2 / 3 papers</span>
+        <span class="pill p-verbatim">Verbatim repeat</span>
+      </div>
+    </div>
+    <div class="card-right-meta">
+      <button class="done-check" id="dc3" onclick="event.stopPropagation();toggleDone('c3')">Mark done</button>
+      <div>
+        <div class="year-dots"><div class="ydot yd22 active"></div><div class="ydot yd24"></div><div class="ydot yd25 active"></div></div>
+        <div class="year-legend">2022 · 2025</div>
+      </div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="instances-strip">
+      <div class="instance-row">
+        <div class="inst-year"><span class="inst-yr-badge y22">2022</span><span class="inst-qno">Q2(c)</span></div>
+        <div class="inst-qtype">Distinguish</div>
+        <div class="inst-q">Loop layout vs. Grid layout<span class="inst-mk">5 marks</span></div>
+      </div>
+      <div class="instance-row">
+        <div class="inst-year"><span class="inst-yr-badge y25">2025</span><span class="inst-qno">Q2(d)</span></div>
+        <div class="inst-qtype">Distinguish</div>
+        <div class="inst-q">Race Track / Loop layout vs. Grid layout<span class="inst-mk">5 marks</span><span class="verbatim-flag">verbatim</span></div>
+      </div>
+    </div>
+    <div class="drawer-btns">
+      <button class="tbtn a-btn" onclick="toggleD(this,'a3')"><span class="btn-icon">▾</span> Model answer</button>
+      <button class="tbtn m-btn" onclick="toggleD(this,'m3')"><span class="btn-icon">▾</span> Memory tricks</button>
+    </div>
+    <div class="drawer" id="a3"><div class="a-inner">
+      <h3>Loop / Race Track Layout vs Grid Layout</h3>
+      <table class="a-table">
+        <tr><th>Dimension</th><th>Loop / Race Track Layout</th><th>Grid Layout</th></tr>
+        <tr><td><strong>Design</strong></td><td>A single continuous main aisle loops around the entire store perimeter, forcing a circular path through the store</td><td>Parallel aisles arranged in a regular perpendicular grid — like streets on a map</td></tr>
+        <tr><td><strong>Customer path</strong></td><td>Guided, forced exposure — customer must pass through all sections to exit</td><td>Direct, efficient — customer navigates straight to the category they need</td></tr>
+        <tr><td><strong>Exposure to merchandise</strong></td><td>Maximum — entire store is visible; every section gets traffic</td><td>Selective — customer only passes categories in their direct path</td></tr>
+        <tr><td><strong>Impulse purchases</strong></td><td>High — chance encounters with products not on the shopping list</td><td>Moderate — limited browse opportunity</td></tr>
+        <tr><td><strong>Dwell time</strong></td><td>Longer — customer spends more time in-store</td><td>Shorter — in-and-out efficiency</td></tr>
+        <tr><td><strong>Best suited for</strong></td><td>Department stores, lifestyle, fashion, home furnishings — stores where discovery and browsing are desired</td><td>Grocery, supermarkets, FMCG, pharmacy — stores where planned, efficient purchase is the goal</td></tr>
+        <tr><td><strong>Examples</strong></td><td>IKEA (extreme loop — exit impossible without full tour), Zara, Shoppers Stop, Pottery Barn</td><td>DMart, Big Bazaar, Spencer's, Reliance Fresh</td></tr>
+      </table>
+      <div class="callout">IKEA is the world's most deliberate loop layout — the maze is engineered. The average customer spends 3 hours and covers 5km in an IKEA store. That dwell time directly converts to basket size.</div>
+    </div></div>
+    <div class="drawer" id="m3"><div class="m-inner">
+      <div class="m-lbl">🧠 Memory</div>
+      <p><strong>Two sentences — remember forever:</strong></p>
+      <p><strong>Grid</strong> = grocery (get in, get out, you know exactly where the milk is). <strong>Loop</strong> = fashion (wander, discover, buy things you didn't plan to). IKEA is the ultimate loop — you cannot exit without walking through everything.</p>
+      <p style="margin-top:8px;"><strong>This question appeared verbatim in 2022 and 2025. Memorise the table and write it in under 4 minutes.</strong></p>
+    </div></div>
+  </div>
+</div>
+
+<!-- ─── CARD 4: Category Roles ─── -->
+<div class="card" id="c4">
+  <div class="card-top" onclick="toggleDone('c4')">
+    <div class="card-num" style="color:var(--c3)">04</div>
+    <div class="card-info">
+      <div class="card-topic-label" style="color:var(--c3)">Category Management</div>
+      <div class="card-title">Category Roles — Destination, Routine, Convenience, Occasional</div>
+      <div class="card-pills">
+        <span class="pill p-sess">Sessions 7–8</span>
+        <span class="pill p-co">CO3</span>
+        <span class="pill p-freq-warm">2 / 3 papers</span>
+      </div>
+    </div>
+    <div class="card-right-meta">
+      <button class="done-check" id="dc4" onclick="event.stopPropagation();toggleDone('c4')">Mark done</button>
+      <div>
+        <div class="year-dots"><div class="ydot yd22 active"></div><div class="ydot yd24"></div><div class="ydot yd25 active"></div></div>
+        <div class="year-legend">2022 · 2025</div>
+      </div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="instances-strip">
+      <div class="instance-row">
+        <div class="inst-year"><span class="inst-yr-badge y22">2022</span><span class="inst-qno">Q3</span></div>
+        <div class="inst-qtype">Apply</div>
+        <div class="inst-q">Chalk out the Category Roles for Any Two: (a) IKEA (b) Monginis Cake Shop (c) Tata Croma<span class="inst-mk">10 marks</span></div>
+      </div>
+      <div class="instance-row">
+        <div class="inst-year"><span class="inst-yr-badge y25">2025</span><span class="inst-qno">Q3</span></div>
+        <div class="inst-qtype">Apply</div>
+        <div class="inst-q">Chalk out the Category Roles for Any Two: (a) Kalyan Jewellers (b) Freshpik (c) Vijay Sales<span class="inst-mk">10 marks</span></div>
+      </div>
+    </div>
+    <div class="drawer-btns">
+      <button class="tbtn a-btn" onclick="toggleD(this,'a4')"><span class="btn-icon">▾</span> Model answer</button>
+      <button class="tbtn m-btn" onclick="toggleD(this,'m4')"><span class="btn-icon">▾</span> Memory tricks</button>
+    </div>
+    <div class="drawer" id="a4"><div class="a-inner">
+      <h3>The Four Category Roles (DRCO Framework)</h3>
+      <table class="a-table">
+        <tr><th>Role</th><th>What it does</th><th>Consumer behaviour</th><th>Retailer investment</th></tr>
+        <tr><td><strong>Destination</strong></td><td>Primary reason to visit the store</td><td>Planned, high involvement, willing to travel specifically</td><td>Maximum — widest assortment, best pricing, prime floor placement</td></tr>
+        <tr><td><strong>Routine</strong></td><td>Regular replenishment — preferred source</td><td>Habitual, frequent, expected always in stock</td><td>Competitive pricing, consistent availability</td></tr>
+        <tr><td><strong>Convenience</strong></td><td>Opportunistic add-on during a trip</td><td>Impulse, unplanned, low involvement</td><td>Placed at checkout / high-traffic zones</td></tr>
+        <tr><td><strong>Occasional / Seasonal</strong></td><td>Infrequent, event or season triggered</td><td>Periodic, contextual, often gifting</td><td>Event-driven promotions, seasonal displays</td></tr>
+      </table>
+
+      <h3>Application: Tata Croma</h3>
+      <ul>
+        <li><strong>Destination:</strong> TVs, laptops, refrigerators, washing machines — high-involvement purchases; consumer plans a specific visit to Croma because of wide brand range, expert staff, and trusted after-sales service.</li>
+        <li><strong>Routine:</strong> Mobile chargers, cables, screen protectors, earphones — consumers return regularly; trust Croma for genuine products.</li>
+        <li><strong>Convenience:</strong> Batteries, adapters, cleaning kits — at checkout counters for impulse add-on while buying a major product.</li>
+        <li><strong>Occasional:</strong> Air conditioners (pre-summer), room heaters (pre-winter), gifting electronics (Diwali) — promoted heavily at the right seasonal window.</li>
+      </ul>
+
+      <h3>Application: Kalyan Jewellers</h3>
+      <ul>
+        <li><strong>Destination:</strong> Bridal jewellery (full wedding set) — families plan this purchase months in advance; Kalyan is the specifically intended destination due to trust, BIS hallmarking, and wide design range.</li>
+        <li><strong>Routine:</strong> Gold coins, small ornaments for regular occasions — birthdays, anniversaries, baby showers. Investors buying gold coins.</li>
+        <li><strong>Convenience:</strong> Silverware, small Ganesh idols, pooja items — purchased opportunistically when in-store for gold jewellery.</li>
+        <li><strong>Occasional:</strong> Diamond jewellery for anniversaries; men's jewellery for corporate gifting at Dussehra/Diwali.</li>
+      </ul>
+
+      <h3>Application: Vijay Sales</h3>
+      <ul>
+        <li><strong>Destination:</strong> TVs, laptops, refrigerators — planned, high-involvement, specific store visit. 20–30 TV models across brands = deep assortment = destination trigger.</li>
+        <li><strong>Routine:</strong> Mobile phone accessories — regular repurchase, trusted source for genuine products.</li>
+        <li><strong>Convenience:</strong> Batteries, adapters, screen protectors — near checkout, impulse add-on.</li>
+        <li><strong>Occasional:</strong> ACs (summer), heaters (winter), Diwali gifting bundles.</li>
+      </ul>
+    </div></div>
+    <div class="drawer" id="m4"><div class="m-inner">
+      <div class="m-lbl">🧠 Memory</div>
+      <p><strong>Four roles — DRCO:</strong></p>
+      <span class="acro">D · R · C · O</span>
+      <ul><li><strong>D</strong>estination (I came here for this) · <strong>R</strong>outine (I always buy this here) · <strong>C</strong>onvenience (I grabbed this while I was here) · <strong>O</strong>ccasional (only at Diwali/wedding)</li></ul>
+      <p style="margin-top:10px;"><strong>Template for any retailer:</strong> D = the 1 reason people visit. R = what they keep coming back for. C = what's near checkout. O = what spikes in a specific season. Plug any retailer in and you're done in 5 minutes.</p>
+      <p style="margin-top:8px;">This question format (apply category roles to 2 of 3 retailers) has appeared in 2022 and 2025. The retailers change every year but the framework never changes.</p>
+    </div></div>
+  </div>
+</div>
+
+<!-- ─── CARD 5: Franchising / Retail Entry Formats ─── -->
+<div class="card" id="c5">
+  <div class="card-top" onclick="toggleDone('c5')">
+    <div class="card-num" style="color:var(--c5)">05</div>
+    <div class="card-info">
+      <div class="card-topic-label" style="color:var(--c5)">Retail Ownership & Entry Formats</div>
+      <div class="card-title">Franchising, Parasite Store &amp; Shop-in-Shop</div>
+      <div class="card-pills">
+        <span class="pill p-sess">Sessions 3–4</span>
+        <span class="pill p-co">CO1</span>
+        <span class="pill p-freq-warm">2 / 3 papers</span>
+      </div>
+    </div>
+    <div class="card-right-meta">
+      <button class="done-check" id="dc5" onclick="event.stopPropagation();toggleDone('c5')">Mark done</button>
+      <div>
+        <div class="year-dots"><div class="ydot yd22 active"></div><div class="ydot yd24 active"></div><div class="ydot yd25"></div></div>
+        <div class="year-legend">2022 · 2024</div>
+      </div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="instances-strip">
+      <div class="instance-row">
+        <div class="inst-year"><span class="inst-yr-badge y22">2022</span><span class="inst-qno">Q2(b)</span></div>
+        <div class="inst-qtype">Distinguish</div>
+        <div class="inst-q">Parasite Store vs. Franchising<span class="inst-mk">5 marks</span></div>
+      </div>
+      <div class="instance-row">
+        <div class="inst-year"><span class="inst-yr-badge y24">2024</span><span class="inst-qno">Q2(c)</span></div>
+        <div class="inst-qtype">Distinguish</div>
+        <div class="inst-q">Franchising vs. Shop-in-shop<span class="inst-mk">5 marks</span></div>
+      </div>
+    </div>
+    <div class="drawer-btns">
+      <button class="tbtn a-btn" onclick="toggleD(this,'a5')"><span class="btn-icon">▾</span> Model answer</button>
+      <button class="tbtn m-btn" onclick="toggleD(this,'m5')"><span class="btn-icon">▾</span> Memory tricks</button>
+    </div>
+    <div class="drawer" id="a5"><div class="a-inner">
+      <h3>Franchising</h3>
+      <p>Franchising is a business model where the franchisor (brand owner) grants the franchisee (independent operator) the right to operate a retail outlet under the franchisor's brand, systems, and guidelines, in exchange for an initial fee and ongoing royalties. The franchisee owns the store, bears the operational risk, and is responsible for staffing and local compliance — but must follow brand standards strictly.</p>
+      <p><strong>Examples:</strong> McDonald's, Subway, Lenskart, Jawed Habib, Baskin-Robbins, Domino's.</p>
+
+      <h3>Parasite Store (Parasitic Retailing)</h3>
+      <p>A parasite store is a retail outlet that deliberately locates itself adjacent to or within a high-footfall anchor store or destination retailer, feeding off the traffic generated by that anchor without contributing to it. The parasite store benefits from the larger store's marketing and drawing power.</p>
+      <p><strong>Examples:</strong> A small mobile accessories kiosk next to a Croma. A juice bar in a building lobby next to a gym. A photo-printing stall next to a big Reliance Digital store. Unlike shop-in-shop, the parasite store is typically in a separate premises — it just exploits proximity.</p>
+
+      <h3>Shop-in-Shop (Concession Model)</h3>
+      <p>A shop-in-shop (SIS) is where a brand operates a dedicated branded section or counter within another retailer's larger store, sharing the host's footfall, infrastructure, and positioning while maintaining its own brand identity and staff.</p>
+      <p><strong>Examples:</strong> Sephora inside Lifestyle stores; H&M Beauty inside Shoppers Stop; Titan watches inside Shoppers Stop; food court brands inside malls.</p>
+
+      <table class="a-table">
+        <tr><th>Dimension</th><th>Franchising</th><th>Shop-in-Shop</th><th>Parasite Store</th></tr>
+        <tr><td>Independence</td><td>Separate store; franchisee operates independently</td><td>Within host's store; shares infrastructure</td><td>Separate premises; independent but location-dependent</td></tr>
+        <tr><td>Investment</td><td>High (franchisee funds entire store)</td><td>Moderate (brand funds fixtures; host funds infrastructure)</td><td>Low (rent for small adjacent space)</td></tr>
+        <tr><td>Footfall source</td><td>Own brand pull + location</td><td>Entirely from host store's footfall</td><td>Siphoned from anchor neighbour's footfall</td></tr>
+        <tr><td>Risk</td><td>Franchisee bears full operational risk</td><td>Shared with host — dependent on host's performance</td><td>Highly dependent on anchor store continuing to draw traffic</td></tr>
+        <tr><td>Examples</td><td>McDonald's, Lenskart</td><td>Sephora in Lifestyle</td><td>Coffee kiosk next to Croma</td></tr>
+      </table>
+    </div></div>
+    <div class="drawer" id="m5"><div class="m-inner">
+      <div class="m-lbl">🧠 Memory</div>
+      <p><strong>Three formats in one line each:</strong></p>
+      <ul>
+        <li><strong>Franchise</strong> = I give you my brand; you run the shop by my rules; you take the risk.</li>
+        <li><strong>Shop-in-Shop</strong> = I rent a corner inside your shop; we share the footfall.</li>
+        <li><strong>Parasite Store</strong> = I open next to you; I steal your footfall without paying you anything.</li>
+      </ul>
+      <p style="margin-top:8px;">Parasite is the most interesting concept — examiners like it because students often don't know it well. Prepare one clear example (mobile accessory kiosk next to Croma) and you'll stand out.</p>
+    </div></div>
+  </div>
+</div>
+
+<!-- ─── CARD 6: Retail Theories ─── -->
+<div class="card" id="c6">
+  <div class="card-top" onclick="toggleDone('c6')">
+    <div class="card-num" style="color:var(--c6)">06</div>
+    <div class="card-info">
+      <div class="card-topic-label" style="color:var(--c6)">Retail Development</div>
+      <div class="card-title">Theories of Retail Development</div>
+      <div class="card-pills">
+        <span class="pill p-sess">Sessions 1–2</span>
+        <span class="pill p-co">CO1</span>
+        <span class="pill p-co">CO2</span>
+        <span class="pill p-freq-warm">2 / 3 papers</span>
+      </div>
+    </div>
+    <div class="card-right-meta">
+      <button class="done-check" id="dc6" onclick="event.stopPropagation();toggleDone('c6')">Mark done</button>
+      <div>
+        <div class="year-dots"><div class="ydot yd22"></div><div class="ydot yd24 active"></div><div class="ydot yd25 active"></div></div>
+        <div class="year-legend">2024 · 2025</div>
+      </div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="instances-strip">
+      <div class="instance-row">
+        <div class="inst-year"><span class="inst-yr-badge y24">2024</span><span class="inst-qno">Q3</span></div>
+        <div class="inst-qtype">Explain</div>
+        <div class="inst-q">State and explain ANY TWO theories of retail development with suitable examples.<span class="inst-mk">10 marks</span></div>
+      </div>
+      <div class="instance-row">
+        <div class="inst-year"><span class="inst-yr-badge y25">2025</span><span class="inst-qno">Q2(c)</span></div>
+        <div class="inst-qtype">Distinguish</div>
+        <div class="inst-q">Cyclical Theory vs. Environmental Theory of retail development.<span class="inst-mk">5 marks</span></div>
+      </div>
+    </div>
+    <div class="drawer-btns">
+      <button class="tbtn a-btn" onclick="toggleD(this,'a6')"><span class="btn-icon">▾</span> Model answer</button>
+      <button class="tbtn m-btn" onclick="toggleD(this,'m6')"><span class="btn-icon">▾</span> Memory tricks</button>
+    </div>
+    <div class="drawer" id="a6"><div class="a-inner">
+      <h3>Wheel of Retailing (McNair, 1958) — Cyclical Theory</h3>
+      <p>New retail formats always enter as <strong>low-cost, low-price, low-service</strong> disruptors. Over time, success leads to "trading up" — better stores, more services, higher prices — leaving a price gap at the low end. A new disruptor exploits this gap, and the wheel turns again.</p>
+      <p><strong>3 stages:</strong> Entry (low-price disruptor) → Trading Up (services added, prices raised) → Vulnerability (exposed to next low-cost entrant).</p>
+      <p><em>Indian Wheel:</em> Kirana stores → Big Bazaar (low-cost disruptor 2001) → Big Bazaar trades up (food courts, loyalty programmes) → DMart enters as brutal low-cost disruptor → DMart's success creates space for Zepto/Blinkit (quick-commerce disruptor). <strong>The wheel never stops.</strong></p>
+
+      <h3>Retail Accordion Theory (Hollander, 1966) — Cyclical</h3>
+      <p>Retail oscillates between <strong>general formats</strong> (wide assortment, low depth) and <strong>specialist formats</strong> (narrow category, maximum depth). Like an accordion — expand and contract, repeat. Current India is in a specialist phase: Nykaa, Lenskart, CaratLane, Pepperfry. Next wave: super-apps (Tata Neu, JioMart) = general phase in digital retail.</p>
+
+      <h3>Dialectic Process Theory (Gist, 1968) — Cyclical</h3>
+      <p>Thesis (Format A) + Antithesis (Format B) = Synthesis (Format C). <em>Example:</em> Department store (thesis) + Discount store (antithesis) = Off-price department store like Max Fashion (synthesis). Online retail (thesis) + Physical stores (antithesis) = Omnichannel / Phygital retail (synthesis).</p>
+
+      <h3>Environmental Theory — Non-Cyclical</h3>
+      <p>Retail evolves in response to external forces (PESTLE) — not predetermined cycles. Quick-commerce (Zepto, Blinkit) emerged because of 5G, post-COVID behaviour, urban density, and VC funding — not because of any cyclical pattern. Best explains disruptive, non-linear retail transformations.</p>
+
+      <h3>Cyclical vs Environmental — Key Distinction</h3>
+      <p><strong>Cyclical theories</strong> (Wheel, Accordion, Dialectic) suggest retail follows predictable, repeating patterns that can be anticipated. <strong>Environmental theory</strong> says retail adapts to unpredictable external forces — evolution is reactive, not cyclical. The best lens for modern Indian retail is often environmental — the rise of quick-commerce, social commerce, and ONDC cannot be explained by any cyclical theory alone.</p>
+    </div></div>
+    <div class="drawer" id="m6"><div class="m-inner">
+      <div class="m-lbl">🧠 Memory</div>
+      <p><strong>Four theories — WADE:</strong></p>
+      <span class="acro">W · A · D · E</span>
+      <ul>
+        <li><strong>W</strong>heel (enter low → trade up → vulnerable) · <strong>A</strong>ccordion (general ↔ specialist) · <strong>D</strong>ialectic (thesis + antithesis = synthesis) · <strong>E</strong>nvironmental (adapts to PESTLE)</li>
+      </ul>
+      <p style="margin-top:8px;"><strong>Wheel in 4 names:</strong> Kirana → Big Bazaar → DMart → Zepto. This single sequence demonstrates the complete Indian Wheel — use it for every retail theories question.</p>
+      <p style="margin-top:8px;"><strong>Accordion shortcut:</strong> Right now India is "compressed" (specialist phase — Nykaa, Lenskart). Next = "expanded" (general phase — super-apps). The accordion never stops.</p>
+    </div></div>
+  </div>
+</div>
+
+<!-- ─── CARD 7: Supply Chain in Retail ─── -->
+<div class="card" id="c7">
+  <div class="card-top" onclick="toggleDone('c7')">
+    <div class="card-num" style="color:var(--c7)">07</div>
+    <div class="card-info">
+      <div class="card-topic-label" style="color:var(--c7)">Supply Chain & Operations</div>
+      <div class="card-title">Supply Chain in Retail — Modern Trade to Luxury</div>
+      <div class="card-pills">
+        <span class="pill p-sess">Session 9</span>
+        <span class="pill p-co">CO3</span>
+        <span class="pill p-freq-warm">2 / 3 papers</span>
+      </div>
+    </div>
+    <div class="card-right-meta">
+      <button class="done-check" id="dc7" onclick="event.stopPropagation();toggleDone('c7')">Mark done</button>
+      <div>
+        <div class="year-dots"><div class="ydot yd22 active"></div><div class="ydot yd24"></div><div class="ydot yd25 active"></div></div>
+        <div class="year-legend">2022 · 2025</div>
+      </div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="instances-strip">
+      <div class="instance-row">
+        <div class="inst-year"><span class="inst-yr-badge y22">2022</span><span class="inst-qno">Q5(a)</span></div>
+        <div class="inst-qtype">Short note</div>
+        <div class="inst-q">Supply Chain in Modern Trade Retail<span class="inst-mk">5 marks</span></div>
+      </div>
+      <div class="instance-row">
+        <div class="inst-year"><span class="inst-yr-badge y25">2025</span><span class="inst-qno">Q4</span></div>
+        <div class="inst-qtype">Design · 10 mk</div>
+        <div class="inst-q">Hermès is lining up the launch of its first store in India in the upmarket DLF Emporio Mall in Delhi. Create a Supply Chain Model for Hermès in India for importing their merchandise from Paris into India?<span class="inst-mk">10 marks</span></div>
+      </div>
+    </div>
+    <div class="drawer-btns">
+      <button class="tbtn a-btn" onclick="toggleD(this,'a7')"><span class="btn-icon">▾</span> Model answer</button>
+      <button class="tbtn m-btn" onclick="toggleD(this,'m7')"><span class="btn-icon">▾</span> Memory tricks</button>
+    </div>
+    <div class="drawer" id="a7"><div class="a-inner">
+      <h3>Supply Chain in Modern Trade Retail (Short Note)</h3>
+      <p>The modern trade retail supply chain connects manufacturers or distributors to the end consumer through organised, scalable retail infrastructure. Key stages: <strong>Manufacturer/Vendor → Central Distribution Centre (CDC) → Regional Distribution Centre (RDC) → Store → Consumer.</strong></p>
+      <p><strong>Key components:</strong> (1) <strong>Vendor Management:</strong> Organised retailers maintain approved vendor lists, quality audits, and EDI (Electronic Data Interchange) systems for automated ordering. (2) <strong>Central Distribution Centres:</strong> Single or multiple CDCs receive bulk shipments, break bulk, and sort to individual store requirements — reducing per-store delivery complexity. (3) <strong>Replenishment systems:</strong> Modern trade uses POS data to trigger automatic reorders when inventory reaches reorder points — minimising stockouts and overstock. (4) <strong>Last-mile to store:</strong> Hub-and-spoke delivery model using dedicated logistics partners. DMart famously uses a highly efficient centralised DC model that eliminates the traditional RDC layer — one of the reasons for its industry-leading margins.</p>
+
+      <h3>Luxury Retail Supply Chain — Hermès India (Paris → DLF Emporio)</h3>
+      <p><strong>Stage 1 — Artisan Production (Paris ateliers):</strong> All Hermès merchandise is handcrafted in France. A single Birkin bag takes 18–25 hours of skilled artisanal work. Production is intentionally constrained — Hermès makes slightly less than demand to preserve exclusivity. This is opposite to mass retail supply chain philosophy.</p>
+      <p><strong>Stage 2 — Air Freight (never sea freight):</strong> Individual climate-controlled crates. Leather goods and silk scarves require temperature and humidity control. Real-time GPS tracking. Full insurance. Air freight cost is a trivial fraction of a Birkin's retail price.</p>
+      <p><strong>Stage 3 — Indian Customs via WOS:</strong> Hermès India operates as a Wholly-Owned Subsidiary — full brand control, tax efficiency. India levies 20–30% customs duty on luxury imports + 18% GST. DLF Emporio's bonded warehouse simplifies clearance for luxury mall tenants.</p>
+      <p><strong>Stage 4 — Central Hub:</strong> Single high-security, climate-controlled warehouse (Delhi or Mumbai). Minimal inventory — never more than slightly-less-than-demand. A Hermès store rarely has more than 2–3 of any one product.</p>
+      <p><strong>Stage 5 — In-Store Theatre:</strong> Products arrive in branded cartons, inspected by store manager, displayed per Hermès global VM standards. Sales associates trained in Paris present products from below the counter — not on open shelves. The supply chain ends with a brand experience, not just a transaction.</p>
+      <div class="callout red">Core principle: In luxury, scarcity is engineered through the supply chain. Mass retail optimises for availability; luxury retail optimises for perceived scarcity. This single insight is worth 3 marks by itself.</div>
+    </div></div>
+    <div class="drawer" id="m7"><div class="m-inner">
+      <div class="m-lbl">🧠 Memory</div>
+      <p><strong>Modern trade supply chain:</strong> Manufacturer → CDC → RDC → Store → Consumer. DMart shortcut: skips RDC entirely = lower cost = lower prices.</p>
+      <p style="margin-top:10px;"><strong>Luxury supply chain — 5 stages:</strong></p>
+      <span class="acro">Artisan → Air → Customs → Hub → Theatre</span>
+      <p>The 5th stage (in-store theatre) is what makes luxury supply chain unique. The journey from Paris atelier to Indian consumer is part of the product story. Write this insight explicitly — examiners reward conceptual thinking.</p>
+    </div></div>
+  </div>
+</div>
+
+<!-- ─── CARD 8: Private Labels ─── -->
+<div class="card" id="c8">
+  <div class="card-top" onclick="toggleDone('c8')">
+    <div class="card-num" style="color:var(--c8)">08</div>
+    <div class="card-info">
+      <div class="card-topic-label" style="color:var(--c8)">Own Brands & Store Brands</div>
+      <div class="card-title">Private Labels — Strategy &amp; Consumer Perspective</div>
+      <div class="card-pills">
+        <span class="pill p-sess">Session 9</span>
+        <span class="pill p-co">CO3</span>
+        <span class="pill p-freq-warm">2 / 3 papers</span>
+      </div>
+    </div>
+    <div class="card-right-meta">
+      <button class="done-check" id="dc8" onclick="event.stopPropagation();toggleDone('c8')">Mark done</button>
+      <div>
+        <div class="year-dots"><div class="ydot yd22"></div><div class="ydot yd24 active"></div><div class="ydot yd25 active"></div></div>
+        <div class="year-legend">2024 · 2025</div>
+      </div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="instances-strip">
+      <div class="instance-row">
+        <div class="inst-year"><span class="inst-yr-badge y24">2024</span><span class="inst-qno">Q4</span></div>
+        <div class="inst-qtype">Opinion · 10mk</div>
+        <div class="inst-q">Private Labels can become powerhouses for the retailers in the long run. Amazon has a very famous Private Label under the brand name "Basics"... As a customer, would you buy private labels like Basics from online retailers? What can be the pros and cons?<span class="inst-mk">10 marks</span></div>
+      </div>
+      <div class="instance-row">
+        <div class="inst-year"><span class="inst-yr-badge y25">2025</span><span class="inst-qno">Q5(d)</span></div>
+        <div class="inst-qtype">Short note</div>
+        <div class="inst-q">Private Labels<span class="inst-mk">5 marks</span></div>
+      </div>
+    </div>
+    <div class="drawer-btns">
+      <button class="tbtn a-btn" onclick="toggleD(this,'a8')"><span class="btn-icon">▾</span> Model answer</button>
+      <button class="tbtn m-btn" onclick="toggleD(this,'m8')"><span class="btn-icon">▾</span> Memory tricks</button>
+    </div>
+    <div class="drawer" id="a8"><div class="a-inner">
+      <h3>What Are Private Labels?</h3>
+      <p>Private Labels (PLs) are products manufactured by third-party suppliers but sold exclusively under the retailer's own brand name. The retailer eliminates the manufacturer's brand advertising cost and profit margin from the value chain — enabling either lower consumer prices or higher retailer margins (or both). PL gross margins are typically 15–25% higher than equivalent national brands.</p>
+
+      <h3>Position: Yes — I Would Buy Private Labels in Specific Categories</h3>
+      <p>As a consumer I would buy PLs in functional, commodity categories (cables, batteries, basic stationery, cleaning supplies, printer paper) where brand differentiation is objectively minimal. I would not buy PLs in categories where trust, expertise, or aspiration are core — premium skincare, branded sportswear, or technical electronics.</p>
+
+      <h3>Pros for the Consumer</h3>
+      <ul>
+        <li><strong>Price advantage:</strong> 15–40% cheaper than equivalent national brands. Amazon Basics HDMI cable at ₹299 vs ₹799 for Belkin — zero functional difference for most consumers.</li>
+        <li><strong>Retailer accountability:</strong> The retailer's reputation is staked on PL quality. Customer reviews are visible and aggregate thousands of purchases. Easy returns reduce risk.</li>
+        <li><strong>Simplicity:</strong> Reduces choice paralysis in crowded categories with hundreds of confusingly similar options.</li>
+        <li><strong>Availability:</strong> Always in stock, prominent placement, often faster delivery through own fulfilment.</li>
+      </ul>
+
+      <h3>Cons for the Consumer</h3>
+      <ul>
+        <li><strong>Platform lock-in:</strong> A beloved PL can only be purchased from that specific retailer — no alternatives if it's discontinued or priced up.</li>
+        <li><strong>Quality inconsistency across categories:</strong> Amazon Basics excels in tech accessories but has mixed reviews in clothing. The brand promise is not uniform across all 40+ categories it has entered.</li>
+        <li><strong>Anti-competitive risk:</strong> Amazon uses its own marketplace sales data to identify best-selling third-party products and then launches Basics versions at lower prices. This is self-preferencing that reduces market diversity long-term.</li>
+        <li><strong>No brand equity:</strong> No social value, no aspiration, no heritage — for categories where brand is part of the experience.</li>
+      </ul>
+    </div></div>
+    <div class="drawer" id="m8"><div class="m-inner">
+      <div class="m-lbl">🧠 Memory</div>
+      <p><strong>PL pros — PAVES:</strong></p>
+      <span class="acro">P · A · V · E · S</span>
+      <ul><li><strong>P</strong>rice 30-40% lower · <strong>A</strong>vailability guaranteed · <strong>V</strong>alue in replenishment · <strong>E</strong>asy returns · <strong>S</strong>implicity of choice</li></ul>
+      <p style="margin-top:10px;"><strong>PL cons — LDAB:</strong></p>
+      <span class="acro">L · D · A · B</span>
+      <ul><li><strong>L</strong>ock-in to platform · <strong>D</strong>ata privacy / self-preferencing concern · <strong>A</strong>cross-category quality inconsistency · <strong>B</strong>rand equity is zero</li></ul>
+      <p style="margin-top:8px;"><strong>Opinion question tip:</strong> State position in FIRST sentence. Then 4–5 pros + 4 cons. Examiner wants you to commit to a view and defend it. "It depends" is a non-answer.</p>
+    </div></div>
+  </div>
+</div>
+
+<!-- ─── CARD 9: Visual Merchandising & Planogram ─── -->
+<div class="card" id="c9">
+  <div class="card-top" onclick="toggleDone('c9')">
+    <div class="card-num" style="color:var(--c9)">09</div>
+    <div class="card-info">
+      <div class="card-topic-label" style="color:var(--c9)">In-Store Display & Space Management</div>
+      <div class="card-title">Visual Merchandising &amp; Planogram</div>
+      <div class="card-pills">
+        <span class="pill p-sess">Sessions 5–6</span>
+        <span class="pill p-co">CO4</span>
+        <span class="pill p-freq-warm">2 / 3 papers</span>
+      </div>
+    </div>
+    <div class="card-right-meta">
+      <button class="done-check" id="dc9" onclick="event.stopPropagation();toggleDone('c9')">Mark done</button>
+      <div>
+        <div class="year-dots"><div class="ydot yd22"></div><div class="ydot yd24 active"></div><div class="ydot yd25 active"></div></div>
+        <div class="year-legend">2024 · 2025</div>
+      </div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="instances-strip">
+      <div class="instance-row">
+        <div class="inst-year"><span class="inst-yr-badge y24">2024</span><span class="inst-qno">Q5(e)</span></div>
+        <div class="inst-qtype">Short note</div>
+        <div class="inst-q">Visual Merchandising<span class="inst-mk">5 marks</span></div>
+      </div>
+      <div class="instance-row">
+        <div class="inst-year"><span class="inst-yr-badge y25">2025</span><span class="inst-qno">Q5(c)</span></div>
+        <div class="inst-qtype">Short note</div>
+        <div class="inst-q">Planogram<span class="inst-mk">5 marks</span></div>
+      </div>
+    </div>
+    <div class="drawer-btns">
+      <button class="tbtn a-btn" onclick="toggleD(this,'a9')"><span class="btn-icon">▾</span> Model answer</button>
+      <button class="tbtn m-btn" onclick="toggleD(this,'m9')"><span class="btn-icon">▾</span> Memory tricks</button>
+    </div>
+    <div class="drawer" id="a9"><div class="a-inner">
+      <h3>Visual Merchandising (VM)</h3>
+      <p>Visual Merchandising is the practice of presenting products and the store environment in a way that maximises sales and enhances brand experience through aesthetic presentation and strategic product placement. It encompasses window displays, in-store fixtures, lighting, signage, colour schemes, and product arrangement.</p>
+      <p><strong>Three core principles:</strong></p>
+      <ul>
+        <li><strong>Eye level = buy level:</strong> High-margin and impulse products are placed at eye level (1.2–1.8m) where visual attention naturally falls. Budget/necessities go lower; aspirational/display items go higher.</li>
+        <li><strong>Rule of Three:</strong> Products displayed in groups of three are visually more appealing and engaging than pairs or singles. Odd numbers create visual tension that draws the eye.</li>
+        <li><strong>Cross-merchandising:</strong> Complementary products displayed together increase basket size through suggestion selling — shirts displayed with matching trousers and accessories; wine displayed with cheese; pasta displayed with sauce and parmesan.</li>
+      </ul>
+      <p><em>Retail example:</em> Yousta's "Starring Now" display — complete outfit (top + bottom + footwear + accessories) merchandised as a single look — is textbook VM cross-merchandising. Zara changes its VM floor plan every two weeks, keeping the store feeling perpetually fresh and creating urgency to visit frequently.</p>
+
+      <h3>Planogram</h3>
+      <p>A planogram is a detailed schematic diagram that specifies exactly how and where products should be placed on retail shelves and fixtures — showing which products go on which shelf position, in what facing count, in what order, and at what height.</p>
+      <p><strong>Why planograms are critical:</strong> Shelf space is the retailer's scarcest and most valuable asset. Planograms ensure that: (1) High-GMROI, high-velocity products occupy premium eye-level positions. (2) Category flow matches shopper navigation patterns — so consumers can find products intuitively. (3) Brand blocking (grouping a brand's products together) improves visibility. (4) Consistent brand experience across all store locations of a chain.</p>
+      <p><strong>Process:</strong> Category managers create planograms using software (JDA/Blue Yonder, Spaceman, Shelf Logic) based on sales velocity data, GMROI analysis, shopper eye-tracking research, and brand investment agreements. Major FMCG companies like HUL and P&G invest significantly in securing favourable planogram positions — this is why HUL's Surf Excel is almost always at eye level in supermarkets while the store's own brand is at ankle height.</p>
+      <div class="callout teal">VM vs Planogram relationship: VM covers the entire store aesthetic (lighting, windows, fixtures, colour, atmosphere). A planogram is the detailed, product-level shelf execution specification within VM. VM is the strategy; planogram is the tactical execution document.</div>
+    </div></div>
+    <div class="drawer" id="m9"><div class="m-inner">
+      <div class="m-lbl">🧠 Memory</div>
+      <p><strong>VM three principles — 3EC:</strong></p>
+      <span class="acro">3 · E · C</span>
+      <ul><li><strong>3</strong> = Rule of three · <strong>E</strong>ye level = buy level · <strong>C</strong>ross-merchandising</li></ul>
+      <p style="margin-top:10px;"><strong>Planogram one-liner:</strong> "A planogram tells every product exactly where it lives on the shelf — and why." Define → process (JDA/Spaceman software + GMROI data) → result (consistent experience across stores) → example (HUL Surf Excel always at eye level). 4 steps = 5 marks done.</p>
+      <p style="margin-top:8px;"><strong>VM vs Planogram distinction:</strong> VM = store-wide aesthetic strategy. Planogram = shelf-specific product placement map. VM is the architect's vision; planogram is the builder's blueprint.</p>
+    </div></div>
+  </div>
+</div>
+
+</div><!-- end cards-grid -->
+
+<!-- ══ WATCH TOPICS ══ -->
+<div class="sec-label" style="margin-top:32px">Watch topics — appeared once, growing in importance <span class="sec-badge sb-watch">1 / 3</span></div>
+<div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:18px 22px;margin-bottom:48px">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--dimmed);margin-bottom:8px">Only in 2022</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.6">
+        <div style="margin-bottom:6px">• <strong style="color:var(--text)">Category Tree Design</strong> — Q4: Design category tree for Jewellery / Footwear / Cell-phones (10 marks)</div>
+        <div style="margin-bottom:6px">• <strong style="color:var(--text)">Airport Retailing</strong> — Q5(b): Short note</div>
+        <div>• <strong style="color:var(--text)">FDI Policy in Indian Retail</strong> — Q5(c): Short note</div>
+      </div>
+    </div>
+    <div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--dimmed);margin-bottom:8px">Only in 2024</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.6">
+        <div style="margin-bottom:6px">• <strong style="color:var(--text)">GMROI</strong> — Q5(d): Short note (formula + management use)</div>
+        <div style="margin-bottom:6px">• <strong style="color:var(--text)">Rural Retailing</strong> — Q5(c): Short note</div>
+        <div>• <strong style="color:var(--text)">Cold Chain in Retail</strong> — Q5(b): Short note</div>
+      </div>
+    </div>
+    <div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--dimmed);margin-bottom:8px">Only in 2025</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.6">
+        <div style="margin-bottom:6px">• <strong style="color:var(--text)">Reverse Logistics</strong> — Q5(a): Short note</div>
+        <div style="margin-bottom:6px">• <strong style="color:var(--text)">KPIs in Retail</strong> — Q5(b): Formulae-based short note</div>
+        <div>• <strong style="color:var(--text)">Category Bifurcation</strong> — Q5(e): Short note</div>
+      </div>
+    </div>
+    <div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--dimmed);margin-bottom:8px">Pattern note</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.6">Q5 offers 5 short note options — you choose 2. The 9 repeated topics above are your primary focus. For Q5, GMROI + Planogram or Visual Merchandising are the safest reliable pair across years.</div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <span>Retail Marketing · 17P2336 · Batch 2024–26</span>
+  <span>Sem IV · All 3 papers analysed</span>
+</footer>
+
+<script>
+// Progress tracker
+const TOTAL = 9;
+const done = new Set();
+
+// Build pills
+const pillsEl = document.getElementById('ppills');
+const pillColors = {c1:'var(--c4)',c2:'var(--c1)',c3:'var(--c2)',c4:'var(--c3)',c5:'var(--c5)',c6:'var(--c6)',c7:'var(--c7)',c8:'var(--c8)',c9:'var(--c9)'};
+const pillLabels = {c1:'Global',c2:'E-Commerce',c3:'Layouts',c4:'Cat. Roles',c5:'Franchising',c6:'Theories',c7:'Supply Chain',c8:'Pvt Labels',c9:'VM/Planogram'};
+for(let i=1;i<=TOTAL;i++){
+  const id='c'+i;
+  const p=document.createElement('div');
+  p.className='ppill';p.setAttribute('data-id',id);
+  p.style.color=pillColors[id];p.style.borderColor=pillColors[id].replace('var(--','rgba(').replace(')',',0.3)');
+  p.innerHTML=`<span class="ck">✓</span>${pillLabels[id]}`;
+  p.onclick=()=>toggleDone(id);
+  pillsEl.appendChild(p);
+}
+
+function toggleDone(id){
+  if(done.has(id)){done.delete(id)}else{done.add(id)}
+  updateUI();
+}
+function updateUI(){
+  const d=done.size;
+  document.getElementById('pfill').style.width=(d/TOTAL*100)+'%';
+  document.getElementById('pct').textContent=d+' / '+TOTAL;
+  document.querySelectorAll('.ppill').forEach(p=>{
+    p.classList.toggle('done',done.has(p.getAttribute('data-id')));
+  });
+  document.querySelectorAll('.card').forEach(c=>{
+    c.classList.toggle('done-card',done.has(c.id));
+    const dc=document.getElementById('dc'+c.id.slice(1));
+    if(dc){dc.classList.toggle('marked',done.has(c.id));dc.textContent=done.has(c.id)?'✓ Done':'Mark done';}
+  });
+}
+
+// Drawer toggle
+function toggleD(btn, id){
+  const drawer=document.getElementById(id);
+  const opening=!drawer.classList.contains('open');
+  drawer.classList.toggle('open',opening);
+  btn.classList.toggle('active',opening);
+  const icon=btn.querySelector('.btn-icon');
+  icon.textContent=opening?'▴':'▾';
+  const txt=btn.childNodes[1];
+  if(txt&&txt.nodeType===3){
+    const isA=id.startsWith('a'),isM=id.startsWith('m');
+    txt.textContent=opening?(isA?' Hide answer':' Hide tricks'):(isA?' Model answer':' Memory tricks');
+  }
+}
+
+// View toggle
+function setView(mode){
+  document.body.classList.toggle('compact',mode==='compact');
+  document.getElementById('vexp').classList.toggle('active',mode==='expanded');
+  document.getElementById('vcmp').classList.toggle('active',mode==='compact');
+  if(mode==='compact'){
+    document.querySelectorAll('.drawer.open').forEach(d=>{
+      d.classList.remove('open');
+      const btn=document.querySelector('[onclick*="\''+d.id+'\'"]');
+      if(btn){btn.classList.remove('active');const ic=btn.querySelector('.btn-icon');if(ic)ic.textContent='▾';}
+    });
+  }
+}
+</script>
+</body>
+</html>

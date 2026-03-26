@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing Strategy — Exam Intelligence Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#0e1014; --paper:#f5f0e8; --cream:#ede8dc;
+  --gold:#b8860b; --gold-light:#d4a931; --gold-pale:#f5eacc;
+  --red:#9b2335; --navy:#1a2744; --navy-mid:#243460; --teal:#1d6b6b;
+  --border:rgba(14,16,20,0.12); --border-strong:rgba(14,16,20,0.25);
+  --green:#1a5c38; --green-pale:#eaf4ee;
+  --purple:#4a1d7c; --purple-pale:#f3eeff;
+  --orange:#c45e1a; --orange-pale:#fdf0e6;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.6;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.5;}
+
+/* ── MASTHEAD ── */
+.masthead{position:relative;background:var(--navy);color:var(--paper);overflow:hidden;}
+.masthead-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 120%,rgba(184,134,11,.25) 0%,transparent 60%),radial-gradient(ellipse 50% 80% at -10% 50%,rgba(29,107,107,.3) 0%,transparent 55%),linear-gradient(160deg,#1a2744 0%,#0e1830 60%,#162040 100%);}
+.globe-lines{position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:420px;height:420px;opacity:.07;}
+.masthead-inner{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:56px 40px 48px;}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.1;letter-spacing:-.02em;color:var(--paper);margin-bottom:16px;}
+h1 em{font-style:italic;color:var(--gold-light);}
+.masthead-sub{font-size:15px;color:rgba(245,240,232,.6);max-width:520px;line-height:1.7;margin-bottom:36px;}
+.masthead-meta{display:flex;gap:28px;flex-wrap:wrap;}
+.meta-chip{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(245,240,232,.55);font-family:'DM Mono',monospace;}
+.meta-chip strong{color:rgba(245,240,232,.9);font-weight:500;}
+
+/* ── PROGRESS TRACKER ── */
+.progress-bar-wrap{background:var(--navy-mid);padding:18px 40px;position:relative;z-index:1;}
+.progress-inner{max-width:900px;margin:0 auto;}
+.progress-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;}
+.progress-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:rgba(245,240,232,.6);}
+.progress-count{font-family:'DM Mono',monospace;font-size:12px;color:var(--gold-light);font-weight:500;}
+.progress-track{height:6px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:3px;transition:width .5s cubic-bezier(.4,0,.2,1);}
+.progress-topics{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.prog-chip{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.2);color:rgba(245,240,232,.5);cursor:pointer;transition:all .2s;white-space:nowrap;}
+.prog-chip.done{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:500;}
+.prog-chip.done::before{content:'✓ ';}
+
+/* ── CONTROLS BAR ── */
+.controls-bar{background:var(--cream);border-bottom:1px solid var(--border);padding:12px 40px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.controls-left{display:flex;align-items:center;gap:12px;flex:1;flex-wrap:wrap;}
+.legend-strip-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:rgba(14,16,20,.4);}
+.legend-items{display:flex;gap:16px;flex-wrap:wrap;}
+.legend-item{display:flex;align-items:center;gap:7px;font-size:12px;color:rgba(14,16,20,.65);}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.view-toggle{display:flex;border:1.5px solid var(--border-strong);border-radius:4px;overflow:hidden;flex-shrink:0;}
+.view-btn{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;background:transparent;border:none;color:rgba(14,16,20,.5);cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:5px;}
+.view-btn.active{background:var(--navy);color:#fff;}
+.view-btn + .view-btn{border-left:1.5px solid var(--border-strong);}
+.expand-all-btn{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;background:transparent;border:1.5px solid var(--border-strong);border-radius:4px;color:rgba(14,16,20,.5);cursor:pointer;transition:all .18s;}
+.expand-all-btn:hover{background:var(--cream);color:var(--ink);border-color:var(--ink);}
+
+/* ── MAIN ── */
+.main{max-width:900px;margin:0 auto;padding:48px 40px 80px;}
+.section-header{display:flex;align-items:flex-end;gap:16px;margin-bottom:24px;padding-bottom:12px;border-bottom:2px solid var(--ink);}
+.section-header h2{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;line-height:1;}
+.section-badge{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;padding:3px 10px;border-radius:2px;font-weight:500;margin-bottom:2px;}
+.badge-hot{background:var(--red);color:#fff;}
+.badge-warm{background:var(--gold);color:#fff;}
+.badge-cool{background:var(--navy-mid);color:#fff;}
+
+/* ── CARDS GRID ── */
+.cards-grid{display:flex;flex-direction:column;gap:16px;margin-bottom:48px;}
+
+/* ── CARD — EXPANDED (default) ── */
+.card{background:#fff;border:1px solid var(--border);border-radius:4px;overflow:hidden;display:grid;grid-template-columns:6px 1fr;transition:box-shadow .2s,transform .2s;animation:fadeUp .5s ease both;}
+.card:hover{box-shadow:0 8px 32px rgba(14,16,20,.1);transform:translateY(-2px);}
+.card:nth-child(1){animation-delay:.05s}.card:nth-child(2){animation-delay:.1s}.card:nth-child(3){animation-delay:.15s}.card:nth-child(4){animation-delay:.2s}.card:nth-child(5){animation-delay:.25s}.card:nth-child(6){animation-delay:.3s}
+.card-stripe{width:6px;flex-shrink:0;}
+.stripe-red{background:var(--red);}.stripe-gold{background:var(--gold);}.stripe-navy{background:var(--navy);}
+.card-body{padding:20px 24px;display:grid;grid-template-columns:210px 1fr;gap:0;}
+.card-left{padding-right:20px;border-right:1px solid var(--border);}
+.card-topic{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;line-height:1.3;margin-bottom:12px;color:var(--ink);}
+.card-session{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(14,16,20,.45);margin-bottom:6px;}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;}
+.tag{font-size:10px;font-family:'DM Mono',monospace;font-weight:500;padding:2px 8px;border-radius:2px;letter-spacing:.05em;}
+.tag-session{background:var(--cream);color:rgba(14,16,20,.65);border:1px solid var(--border);}
+.tag-hot{background:var(--red);color:#fff;}
+.tag-med{background:var(--gold);color:#fff;}
+.tag-watch{background:var(--navy-mid);color:#fff;}
+.freq-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(14,16,20,.4);margin-bottom:5px;}
+.freq-track{height:6px;background:var(--cream);border-radius:3px;overflow:hidden;margin-bottom:4px;}
+.freq-fill{height:100%;border-radius:3px;}
+.fill-red{background:var(--red);}.fill-gold{background:var(--gold);}.fill-navy{background:var(--navy-mid);}
+.freq-count{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;color:var(--ink);}
+.card-right{padding-left:24px;}
+.paper-chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px;}
+.paper-chip{font-size:10px;font-family:'DM Mono',monospace;font-weight:500;padding:3px 9px;border-radius:2px;letter-spacing:.04em;}
+.chip-2024a{background:#EEF2FF;color:#3730a3;border:1px solid #c7d2fe;}
+.chip-2024b{background:#F0FDF4;color:#166534;border:1px solid #bbf7d0;}
+.chip-2025{background:#FFF1F2;color:#9f1239;border:1px solid #fecdd3;}
+.card-how{font-size:13px;color:rgba(14,16,20,.72);line-height:1.65;margin-bottom:10px;}
+.card-note{font-size:12px;color:rgba(14,16,20,.5);line-height:1.55;padding:8px 12px;background:var(--gold-pale);border-left:3px solid var(--gold);border-radius:0 2px 2px 0;margin-bottom:12px;}
+
+/* ── COMPACT VIEW ── */
+body.compact-view .card-body{grid-template-columns:1fr;padding:14px 20px;}
+body.compact-view .card-left{border-right:none;padding-right:0;border-bottom:none;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:0;}
+body.compact-view .card-session{display:none;}
+body.compact-view .card-tags{margin-bottom:0;}
+body.compact-view .freq-label,body.compact-view .freq-track,body.compact-view .freq-count{display:none;}
+body.compact-view .card-right{padding-left:0;padding-top:0;}
+body.compact-view .card-how,body.compact-view .card-note{display:none;}
+body.compact-view .paper-chips{margin-bottom:8px;}
+body.compact-view .card-topic{font-size:.95rem;margin-bottom:4px;}
+body.compact-view .questions-drawer.open,body.compact-view .answer-drawer.open{max-height:8000px;}
+
+/* ── TOGGLE BUTTONS ── */
+.toggle-btn{-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;display:inline-flex;align-items:center;gap:7px;font-family:'DM Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:7px 16px;border-radius:3px;border:1.5px solid var(--border-strong);background:transparent;color:rgba(14,16,20,.6);cursor:pointer;transition:all .18s ease;margin-top:4px;margin-right:8px;}
+.toggle-btn:hover{border-color:var(--ink);color:var(--ink);background:var(--cream);}
+.toggle-btn.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+.toggle-btn.answer-btn{border-color:var(--green);color:var(--green);}
+.toggle-btn.answer-btn:hover{background:var(--green);border-color:var(--green);color:#fff;}
+.toggle-btn.answer-btn.active{background:var(--green);border-color:var(--green);color:#fff;}
+.toggle-icon{display:inline-block;transition:transform .25s ease;font-size:12px;line-height:1;}
+.toggle-btn.active .toggle-icon{transform:rotate(180deg);}
+
+/* ── MARK STUDIED BUTTON ── */
+.studied-btn{-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;display:inline-flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:3px;border:1.5px solid var(--border);background:transparent;color:rgba(14,16,20,.4);cursor:pointer;transition:all .18s ease;margin-top:4px;margin-right:8px;}
+.studied-btn:hover{border-color:var(--green);color:var(--green);}
+.studied-btn.done{background:var(--green-pale);border-color:var(--green);color:var(--green);font-weight:500;}
+.studied-btn.done::before{content:'✓ ';}
+.card.studied{border-color:rgba(26,92,56,.3);}
+.card.studied .card-stripe{opacity:.5;}
+
+/* ── DRAWERS ── */
+.questions-drawer{grid-column:1/-1;max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.4,0,.2,1),opacity .3s ease;opacity:0;}
+.questions-drawer.open{max-height:1200px;opacity:1;}
+.questions-inner{border-top:1px solid var(--border);background:#fafaf8;padding:18px 24px 20px 36px;}
+.questions-heading{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(14,16,20,.4);margin-bottom:14px;}
+.question-item{display:grid;grid-template-columns:90px 1fr;gap:0;margin-bottom:10px;border:1px solid var(--border);border-radius:3px;overflow:hidden;background:#fff;}
+.question-item:last-child{margin-bottom:0;}
+.q-year{padding:12px 10px;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;border-right:1px solid var(--border);gap:5px;padding-top:14px;}
+.q-year-tag{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;padding:2px 7px;border-radius:2px;letter-spacing:.04em;}
+.q-qnum{font-family:'DM Mono',monospace;font-size:10px;color:rgba(14,16,20,.4);letter-spacing:.05em;}
+.q-text{padding:12px 16px;font-size:13px;line-height:1.65;color:rgba(14,16,20,.82);font-style:italic;}
+.q-marks{display:inline-block;font-family:'DM Mono',monospace;font-size:10px;font-weight:500;margin-top:6px;padding:1px 8px;background:var(--cream);border-radius:2px;color:rgba(14,16,20,.55);letter-spacing:.05em;font-style:normal;}
+
+/* ── ANSWER DRAWER ── */
+.answer-drawer{grid-column:1/-1;max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1),opacity .3s ease;opacity:0;}
+.answer-drawer.open{max-height:9000px;opacity:1;}
+.answer-inner{border-top:2px solid var(--green);background:var(--green-pale);padding:24px 32px 28px 36px;}
+.answer-meta{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap;}
+.answer-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-weight:500;}
+.answer-marks-tag{font-family:'DM Mono',monospace;font-size:10px;padding:2px 10px;background:var(--green);color:#fff;border-radius:2px;letter-spacing:.05em;}
+.answer-body h4{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--green);margin:18px 0 7px;}
+.answer-body h4:first-child{margin-top:0;}
+.answer-body p{font-size:14px;line-height:1.75;color:rgba(14,16,20,.85);margin-bottom:10px;}
+.answer-body ul,.answer-body ol{padding-left:20px;margin-bottom:10px;}
+.answer-body li{font-size:14px;line-height:1.7;color:rgba(14,16,20,.82);margin-bottom:4px;}
+.answer-body strong{font-weight:500;color:var(--ink);}
+.answer-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;}
+.answer-table th{background:var(--green);color:#fff;padding:8px 12px;text-align:left;font-weight:500;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.05em;}
+.answer-table td{padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.55;}
+.answer-table tr:last-child td{border-bottom:none;}
+.answer-table tr:nth-child(even) td{background:rgba(26,92,56,.04);}
+
+/* ── MEMORY BOX ── */
+.memory-box{margin-top:20px;background:var(--purple-pale);border:1px solid rgba(74,29,124,.2);border-left:4px solid var(--purple);border-radius:0 4px 4px 0;padding:14px 18px;}
+.memory-box-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--purple);font-weight:500;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.memory-box p,.memory-box li{font-size:13px;line-height:1.65;color:rgba(74,29,124,.85);}
+.memory-box ul{padding-left:18px;}
+.memory-box strong{color:var(--purple);font-weight:500;}
+.memory-acro{font-family:'DM Mono',monospace;font-size:15px;font-weight:500;color:var(--purple);letter-spacing:.08em;display:block;margin:6px 0 4px;}
+
+/* ── PATTERN BOX ── */
+.divider{margin:40px 0;border:none;border-top:1px solid var(--border);position:relative;}
+.divider::after{content:'✦';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);padding:0 12px;font-size:10px;color:var(--gold);letter-spacing:.3em;}
+.pattern-box{background:var(--navy);color:var(--paper);border-radius:4px;padding:28px 32px;margin-top:48px;position:relative;overflow:hidden;}
+.pattern-box::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;border:30px solid rgba(184,134,11,.1);}
+.pattern-box::after{content:'';position:absolute;bottom:-60px;right:80px;width:140px;height:140px;border-radius:50%;border:20px solid rgba(29,107,107,.15);}
+.pattern-box-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light);margin-bottom:10px;}
+.pattern-box h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:16px;color:var(--paper);}
+.pattern-items{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:1;}
+.pattern-item{display:flex;gap:10px;align-items:flex-start;}
+.pattern-num{font-family:'DM Mono',monospace;font-size:18px;font-weight:500;color:var(--gold-light);line-height:1;min-width:28px;margin-top:2px;}
+.pattern-text{font-size:13px;color:rgba(245,240,232,.75);line-height:1.55;}
+.pattern-text strong{color:var(--paper);font-weight:500;}
+
+.footer{border-top:2px solid var(--ink);padding:20px 40px;max-width:900px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.footer-right{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:rgba(14,16,20,.35);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+@media(max-width:680px){
+  .masthead-inner{padding:36px 20px 32px;}.main{padding:32px 20px 60px;}
+  .controls-bar{padding:12px 20px;}.progress-bar-wrap{padding:14px 20px;}
+  .card-body{grid-template-columns:1fr;}
+  .card-left{border-right:none;padding-right:0;border-bottom:1px solid var(--border);padding-bottom:16px;}
+  .card-right{padding-left:0;}.pattern-items{grid-template-columns:1fr;}
+  .footer{padding:16px 20px;}.question-item{grid-template-columns:70px 1fr;}
+  .questions-inner,.answer-inner{padding:16px;}
+  body.compact-view .card-left{border-bottom:none;}
+  .view-toggle,.expand-all-btn{font-size:9px;}
+}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-bg"></div>
+  <svg class="globe-lines" viewBox="0 0 420 420" fill="none">
+    <circle cx="210" cy="210" r="200" stroke="white" stroke-width="1"/>
+    <ellipse cx="210" cy="210" rx="200" ry="80" stroke="white" stroke-width="1"/>
+    <ellipse cx="210" cy="210" rx="200" ry="140" stroke="white" stroke-width="1"/>
+    <ellipse cx="210" cy="210" rx="80" ry="200" stroke="white" stroke-width="1"/>
+    <ellipse cx="210" cy="210" rx="140" ry="200" stroke="white" stroke-width="1"/>
+    <line x1="10" y1="210" x2="410" y2="210" stroke="white" stroke-width="1"/>
+    <line x1="210" y1="10" x2="210" y2="410" stroke="white" stroke-width="1"/>
+    <line x1="10" y1="130" x2="410" y2="130" stroke="white" stroke-width="0.5" opacity="0.5"/>
+    <line x1="10" y1="290" x2="410" y2="290" stroke="white" stroke-width="0.5" opacity="0.5"/>
+  </svg>
+  <div class="masthead-inner">
+    <h1>Exam <em>Intelligence</em><br>Report</h1>
+    <p class="masthead-sub">Cross-paper analysis of repeated themes in Marketing Strategy (17P2335), with model MBA answers, memory tricks, and exam pattern insights.</p>
+    <div class="masthead-meta">
+      <div class="meta-chip">Papers analysed: <strong>2 (2024–2025)</strong></div>
+      <div class="meta-chip">Sessions covered: <strong>15</strong></div>
+      <div class="meta-chip">Course: <strong>MBA Marketing · Sem IV</strong></div>
+    </div>
+  </div>
+</header>
+
+<!-- PROGRESS TRACKER -->
+<div class="progress-bar-wrap">
+  <div class="progress-inner">
+    <div class="progress-top">
+      <span class="progress-label">Study Progress</span>
+      <span class="progress-count" id="prog-count">0 / 6 topics studied</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="progress-topics" id="prog-topics">
+      <span class="prog-chip" data-id="c1" onclick="toggleStudied('c1',this)">BCG Matrix</span>
+      <span class="prog-chip" data-id="c2" onclick="toggleStudied('c2',this)">Blue Ocean</span>
+      <span class="prog-chip" data-id="c3" onclick="toggleStudied('c3',this)">Warfare Strategy</span>
+      <span class="prog-chip" data-id="c4" onclick="toggleStudied('c4',this)">Product Life Cycle</span>
+      <span class="prog-chip" data-id="c5" onclick="toggleStudied('c5',this)">STP + 4Ps</span>
+      <span class="prog-chip" data-id="c6" onclick="toggleStudied('c6',this)">Market Entry</span>
+    </div>
+  </div>
+</div>
+
+<!-- CONTROLS BAR -->
+<div class="controls-bar">
+  <div class="controls-left">
+    <span class="legend-strip-label">Priority</span>
+    <div class="legend-items">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div>Both Papers (High)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div>Theme Repeated</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--navy-mid)"></div>Once — Watch</div>
+    </div>
+  </div>
+  <div class="view-toggle">
+    <button class="view-btn active" id="btn-expanded" onclick="setView('expanded')">
+      <span>▤</span> Expanded
+    </button>
+    <button class="view-btn" id="btn-compact" onclick="setView('compact')">
+      <span>≡</span> Compact
+    </button>
+  </div>
+  <button class="expand-all-btn" id="expand-all-btn" onclick="expandAll()">Expand All</button>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+
+  <div class="section-header">
+    <h2>High-Frequency Topics</h2>
+    <span class="section-badge badge-hot">Both Papers</span>
+  </div>
+
+  <div class="cards-grid">
+
+    <!-- CARD 1: BCG Matrix -->
+    <div class="card" id="c1">
+      <div class="card-stripe stripe-red"></div>
+      <div class="card-body">
+        <div class="card-left">
+          <div class="card-topic">BCG Matrix &amp; Portfolio Strategy</div>
+          <div class="card-session">Sessions 6–7 · CO1, CO4</div>
+          <div class="card-tags">
+            <span class="tag tag-session">Session 6–7</span>
+            <span class="tag tag-hot">Both Papers</span>
+          </div>
+          <div class="freq-label">Frequency</div>
+          <div class="freq-track"><div class="freq-fill fill-red" style="width:100%"></div></div>
+          <div class="freq-count">2 / 2 papers</div>
+        </div>
+        <div class="card-right">
+          <div class="paper-chips">
+            <span class="paper-chip chip-2024a">2024 Paper</span>
+            <span class="paper-chip chip-2025">2025 Paper</span>
+          </div>
+          <p class="card-how">Forest Essentials case (2024) — BCG classification of SBUs + growth recommendations. Market Leader analysis + competitive positioning.</p>
+          <div class="card-note">Compulsory Q1 in 2024 paper — 30 marks total. BCG grid classification appeared every year. Always link quadrant → strategy recommendation.</div>
+          <button type="button" class="toggle-btn" onclick="toggleQ(this,'qd1')"><span class="toggle-icon">▾</span>&nbsp;View Exact Questions</button>
+          <button type="button" class="toggle-btn answer-btn" onclick="toggleQ(this,'ad1')"><span class="toggle-icon">▾</span>&nbsp;Model Answer</button>
+          <button type="button" class="studied-btn" id="sb-c1" onclick="markStudied('c1')">Mark as Studied</button>
+        </div>
+      </div>
+      <div class="questions-drawer" id="qd1">
+        <div class="questions-inner">
+          <div class="questions-heading">Exact questions from past papers</div>
+          <div class="question-item">
+            <div class="q-year"><span class="q-year-tag chip-2024a">2024</span><span class="q-qnum">Q1(c)</span></div>
+            <div class="q-text">Using the Growth-Share Matrix, which option(s) would you recommend Kulkarni and Bedi as they chart the next growth phase for Forest Essentials? Why?<br><span class="q-marks">10 marks</span></div>
+          </div>
+          <div class="question-item">
+            <div class="q-year"><span class="q-year-tag chip-2024a">2024</span><span class="q-qnum">Q1(a)</span></div>
+            <div class="q-text">What challenges must Forest Essentials overcome to establish itself in the Indian Market?<br><span class="q-marks">10 marks</span></div>
+          </div>
+          <div class="question-item">
+            <div class="q-year"><span class="q-year-tag chip-2024a">2024</span><span class="q-qnum">Q1(b)</span></div>
+            <div class="q-text">Do you think Forest Essentials is a Market Leader? Discuss it on the line of competition.<br><span class="q-marks">10 marks</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="answer-drawer" id="ad1">
+        <div class="answer-inner">
+          <div class="answer-meta">
+            <span class="answer-label">✦ Model MBA Answer</span>
+            <span class="answer-marks-tag">10–30 marks</span>
+          </div>
+          <div class="answer-body">
+            <h4>Part A — Challenges in the Indian Market</h4>
+            <p>Forest Essentials, founded in 2000 by Mira Kulkarni, commands 25–30% of India's Luxury Ayurveda segment in a market valued at ₹54.56 billion (CAGR 11% through 2027). Despite this dominance, it faces five structural challenges:</p>
+            <p><strong>1. Price Sensitivity:</strong> Premium pricing (₹4,800 for 50g cream) alienates aspirational buyers. Shoppers like Falguni Agarwal switched to Kama Ayurveda citing insufficient value. With HUL/P&G entering prestige beauty, the brand faces squeeze from both ends of the market.</p>
+            <p><strong>2. Gen Z & Millennial Behavioural Shifts:</strong> These cohorts shop digitally and prefer influencer discovery over in-store experience — yet Forest Essentials' brand equity rests on tactile, sensory retail. Its core advantage erodes in an online-first world.</p>
+            <p><strong>3. New-Age Competitive Clutter:</strong> Brands like Juicy Chemistry, Earth Rhythm, and Ohria Ayurveda entered during COVID at lower price points with stronger social media presence, directly cannibalising the "natural luxury" narrative.</p>
+            <p><strong>4. Supply Chain Constraints:</strong> Authentic sourcing — saffron from Kashmir, jasmine from Madurai — creates procurement bottlenecks. Scaling without compromising distinctiveness is the central strategic dilemma.</p>
+            <p><strong>5. Governance Tensions:</strong> Estée Lauder's 40% stake creates friction over brand identity and modernisation pace — as seen in the early conflict over Indian vs. contemporary packaging style.</p>
+
+            <h4>Part B — Is Forest Essentials a Market Leader?</h4>
+            <p>Using Kotler's Competitive Roles Framework (Leader / Challenger / Follower / Nicher): In the narrowly defined <strong>Luxury Ayurveda personal care segment</strong>, Forest Essentials is unambiguously the Market Leader — 25–30% share, 100 stores in 29 cities, only beauty brand on ET's 150 Fastest-Growing list (2020), largest luxury hotel amenities supplier (500+ chains). However, in the broader Indian beauty market, it is a high-performing nicher. Leadership is therefore <strong>category-specific</strong>. The firm deploys classic leader strategies: expanding total market demand (converting Ayurveda-curious consumers), protecting share through continuous innovation, and expanding internationally.</p>
+
+            <h4>Part C — BCG Matrix Recommendations</h4>
+            <table class="answer-table">
+              <tr><th>SBU / Product Line</th><th>BCG Quadrant</th><th>Strategic Rationale</th></tr>
+              <tr><td>Skincare (core portfolio)</td><td>⭐ Star</td><td>High share in fast-growing luxury skincare. Best-sellers (Soundarya Gold, date &amp; litchi cream). Invest aggressively to maintain and grow.</td></tr>
+              <tr><td>Hotel Amenities (B2B)</td><td>💰 Cash Cow</td><td>Dominant share in 500+ hospitality chains. Stable, slower-growth segment. Harvest to fund Stars and Question Marks.</td></tr>
+              <tr><td>Makeup (launched 2020)</td><td>❓ Question Mark</td><td>Low current share, high category growth. Push through influencer marketing to convert into a Star.</td></tr>
+              <tr><td>International (UK, ME, US)</td><td>❓ Question Mark</td><td>High growth potential globally; low current share. UK most promising — e-commerce already 30% of overseas revenue. Prioritise.</td></tr>
+            </table>
+            <p><strong>Recommendation:</strong> Invest in Skincare Star; milk the B2B Cash Cow; selectively fund UK international expansion; under no circumstances enter mass-market or discount positioning — brand equity is the firm's primary asset and is irreplaceable.</p>
+          </div>
+          <div class="memory-box">
+            <div class="memory-box-label">🧠 Memory Trick</div>
+            <p>BCG quadrants → <span class="memory-acro">SCQD = "Stars Create Quick Dividends"</span></p>
+            <ul>
+              <li><strong>S</strong>tar (high share, high growth) · <strong>C</strong>ash Cow (high share, low growth) · <strong>Q</strong>uestion Mark (low share, high growth) · <strong>D</strong>og (low share, low growth)</li>
+            </ul>
+            <p style="margin-top:8px;">For Forest Essentials: <strong>SCQQ</strong> — Skincare=Star, Corporate B2B=Cash cow, makeup=Question mark, international=Question mark. For challenges: <strong>PGSBC</strong> — Price sensitivity, Gen Z shift, Startups competing, Backward supply chain, Corporate tensions. The key examiner point: always map BCG quadrant → investment strategy explicitly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2: Blue Ocean -->
+    <div class="card" id="c2">
+      <div class="card-stripe stripe-red"></div>
+      <div class="card-body">
+        <div class="card-left">
+          <div class="card-topic">Blue Ocean Strategy</div>
+          <div class="card-session">Session 13 · CO1</div>
+          <div class="card-tags">
+            <span class="tag tag-session">Session 13</span>
+            <span class="tag tag-hot">Both Papers</span>
+          </div>
+          <div class="freq-label">Frequency</div>
+          <div class="freq-track"><div class="freq-fill fill-red" style="width:100%"></div></div>
+          <div class="freq-count">2 / 2 papers</div>
+        </div>
+        <div class="card-right">
+          <div class="paper-chips">
+            <span class="paper-chip chip-2024a">2024 Paper Q4</span>
+            <span class="paper-chip chip-2025">2025 Paper Q5</span>
+          </div>
+          <p class="card-how">Barista café chain BOS (2024) · Bliss Club activewear BOS (2025). Different industries, identical framework — ERRC Grid is the constant.</p>
+          <div class="card-note">The structure is always the same: Red Ocean diagnosis → ERRC Grid → new value proposition → non-customer targeting. Master the template, not just the theory.</div>
+          <button type="button" class="toggle-btn" onclick="toggleQ(this,'qd2')"><span class="toggle-icon">▾</span>&nbsp;View Exact Questions</button>
+          <button type="button" class="toggle-btn answer-btn" onclick="toggleQ(this,'ad2')"><span class="toggle-icon">▾</span>&nbsp;Model Answer</button>
+          <button type="button" class="studied-btn" id="sb-c2" onclick="markStudied('c2')">Mark as Studied</button>
+        </div>
+      </div>
+      <div class="questions-drawer" id="qd2">
+        <div class="questions-inner">
+          <div class="questions-heading">Exact questions from past papers</div>
+          <div class="question-item">
+            <div class="q-year"><span class="q-year-tag chip-2024a">2024</span><span class="q-qnum">Q4</span></div>
+            <div class="q-text">Devise a Blue Ocean Strategy for Barista to become the leading café chain in India. (Barista est. 2000, struggling vs CCD, Starbucks, Costa Coffee.)<br><span class="q-marks">10 marks</span></div>
+          </div>
+          <div class="question-item">
+            <div class="q-year"><span class="q-year-tag chip-2025">2025</span><span class="q-qnum">Q5</span></div>
+            <div class="q-text">How can 'Bliss Club', a new entrant in the activewear market in India, apply the Blue Ocean Strategy to differentiate itself from Nike, Adidas, and H&amp;M? Propose a unique value proposition to create uncontested market space.<br><span class="q-marks">10 marks</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="answer-drawer" id="ad2">
+        <div class="answer-inner">
+          <div class="answer-meta">
+            <span class="answer-label">✦ Model MBA Answer</span>
+            <span class="answer-marks-tag">10 marks</span>
+          </div>
+          <div class="answer-body">
+            <h4>Blue Ocean Strategy Framework</h4>
+            <p>Proposed by Kim &amp; Mauborgne (2005), BOS argues that lasting competitive advantage comes not from beating rivals in existing market space (Red Ocean) but from creating uncontested new market space (Blue Ocean) through <strong>Value Innovation</strong> — simultaneously pursuing differentiation AND cost reduction. The core tool is the <strong>ERRC Framework</strong> (Eliminate–Reduce–Raise–Create) visualised on a Strategy Canvas.</p>
+
+            <h4>Application 1: Barista — BOS in Indian Café Market</h4>
+            <p><strong>Red Ocean Diagnosis:</strong> CCD, Starbucks, and Costa all compete on the same factors — ambience, coffee variety, premium pricing, location density. Barista has no authentic differentiation in this battlefield.</p>
+            <table class="answer-table">
+              <tr><th>ERRC Action</th><th>Factor</th><th>Strategic Logic</th></tr>
+              <tr><td><strong>Eliminate</strong></td><td>Generic Italian espresso positioning</td><td>Zero resonance with modern Indian consumers — creates authenticity gap</td></tr>
+              <tr><td><strong>Eliminate</strong></td><td>Passive WiFi-café formula</td><td>Overcrowded positioning, zero differentiation from competitors</td></tr>
+              <tr><td><strong>Reduce</strong></td><td>Menu complexity</td><td>Curate to a signature range; reduce cost, increase quality perception</td></tr>
+              <tr><td><strong>Raise</strong></td><td>Indian coffee origin storytelling</td><td>Coorg, Chikmagalur, Araku heritage — emotional resonance no international chain can authentically own</td></tr>
+              <tr><td><strong>Create</strong></td><td>India's Coffee Culture Hub</td><td>Single-origin bean retail + community programming + farmer supply chain partnerships</td></tr>
+              <tr><td><strong>Create</strong></td><td>Community subscription membership</td><td>Monthly membership for events, early access — loyalty far beyond a stamp card</td></tr>
+            </table>
+            <p><strong>New Value Proposition:</strong> "Barista — Where India's Coffee Story Lives." Repositioned as the custodian of Indian coffee heritage — a space CCD (mass-market) and Starbucks (American premium) can never authentically occupy.</p>
+
+            <h4>Application 2: Bliss Club — BOS in Indian Activewear</h4>
+            <p><strong>Gap Identified:</strong> Nike, Adidas, and H&amp;M design for Western body standards and temperate climates. No major player offers activewear built specifically for Indian body types, India's tropical humidity, and inclusive sizing rooted in local reality.</p>
+            <table class="answer-table">
+              <tr><th>ERRC</th><th>Action &amp; Impact</th></tr>
+              <tr><td><strong>Eliminate</strong></td><td>Western sizing standards → replace with India-specific full-range sizing</td></tr>
+              <tr><td><strong>Reduce</strong></td><td>Aspirational international athlete imagery → use real Indian women of diverse body types</td></tr>
+              <tr><td><strong>Raise</strong></td><td>Climate-functional fabric technology → sweat-wicking, humidity-resistant, monsoon-proof construction</td></tr>
+              <tr><td><strong>Create</strong></td><td>Wellness community ecosystem → app + offline wellness circles + nutritionist/yoga collaborations bundled with purchase</td></tr>
+            </table>
+            <p><strong>Positioning Statement:</strong> "For the Indian woman who moves on her own terms, Bliss Club offers activewear designed for her body, her climate, and her journey — because fitness is not one-size-fits-all."</p>
+          </div>
+          <div class="memory-box">
+            <div class="memory-box-label">🧠 Memory Trick</div>
+            <p>ERRC → <span class="memory-acro">"Every Red-ocean Requires Change"</span></p>
+            <ul>
+              <li><strong>E</strong>liminate · <strong>R</strong>educe · <strong>R</strong>aise · <strong>C</strong>reate</li>
+            </ul>
+            <p style="margin-top:8px;">The non-negotiable formula for any BOS answer: <strong>(1) Red Ocean diagnosis → (2) ERRC Grid → (3) New Value Curve → (4) Non-customer targeting → (5) Positioning Statement.</strong> This 5-step flow earns full marks regardless of the industry in the case. The core insight examiners want: <em>Value Innovation = Differentiation + Low Cost simultaneously</em> — write this exact phrase.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3: Warfare Strategy -->
+    <div class="card" id="c3">
+      <div class="card-stripe stripe-red"></div>
+      <div class="card-body">
+        <div class="card-left">
+          <div class="card-topic">Competitive &amp; Warfare Strategies</div>
+          <div class="card-session">Sessions 10–11 · CO3</div>
+          <div class="card-tags">
+            <span class="tag tag-session">Session 10–11</span>
+            <span class="tag tag-hot">Both Papers</span>
+          </div>
+          <div class="freq-label">Frequency</div>
+          <div class="freq-track"><div class="freq-fill fill-red" style="width:100%"></div></div>
+          <div class="freq-count">2 / 2 papers</div>
+        </div>
+        <div class="card-right">
+          <div class="paper-chips">
+            <span class="paper-chip chip-2024a">2024 Paper Q2</span>
+            <span class="paper-chip chip-2025">2025 Paper Q4</span>
+          </div>
+          <p class="card-how">Tata Motors defending against Korean/Japanese automakers (2024) · NovaTech challenger campaign vs TechSphere (2025).</p>
+          <div class="card-note">Always identify market position first (Leader/Challenger/Follower/Nicher) before prescribing strategy. This framing earns structured marks even before the content begins.</div>
+          <button type="button" class="toggle-btn" onclick="toggleQ(this,'qd3')"><span class="toggle-icon">▾</span>&nbsp;View Exact Questions</button>
+          <button type="button" class="toggle-btn answer-btn" onclick="toggleQ(this,'ad3')"><span class="toggle-icon">▾</span>&nbsp;Model Answer</button>
+          <button type="button" class="studied-btn" id="sb-c3" onclick="markStudied('c3')">Mark as Studied</button>
+        </div>
+      </div>
+      <div class="questions-drawer" id="qd3">
+        <div class="questions-inner">
+          <div class="questions-heading">Exact questions from past papers</div>
+          <div class="question-item">
+            <div class="q-year"><span class="q-year-tag chip-2024a">2024</span><span class="q-qnum">Q2</span></div>
+            <div class="q-text">Suppose you were the top marketing executive at Tata Motors. What strategy would you recommend to defend your firm's market share against the competitive threat from South Korean or Japanese automakers?<br><span class="q-marks">10 marks</span></div>
+          </div>
+          <div class="question-item">
+            <div class="q-year"><span class="q-year-tag chip-2025">2025</span><span class="q-qnum">Q4</span></div>
+            <div class="q-text">Imagine you are the marketing head at NovaTech. Design a campaign to counter TechSphere's defensive moves while maintaining your brand's positioning. (NovaTech = challenger brand; tagline "Flagship Features for All"; guerrilla marketing vs premium TechSphere.)<br><span class="q-marks">10 marks</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="answer-drawer" id="ad3">
+        <div class="answer-inner">
+          <div class="answer-meta">
+            <span class="answer-label">✦ Model MBA Answer</span>
+            <span class="answer-marks-tag">10 marks</span>
+          </div>
+          <div class="answer-body">
+            <h4>Marketing Warfare Framework — Kotler &amp; Singh (1981)</h4>
+            <p>Drawing from Sun Tzu's Art of War, Kotler classifies competitive strategies by market position: <strong>Leaders use Defensive strategies</strong>; <strong>Challengers use Offensive strategies</strong>; Followers imitate; Nichers specialise. The first step in any warfare answer is identifying which role the company occupies.</p>
+
+            <h4>Part A — Tata Motors: Market Leader · Defensive Strategy</h4>
+            <table class="answer-table">
+              <tr><th>Defensive Strategy</th><th>Application to Tata Motors</th></tr>
+              <tr><td><strong>Position Defence</strong></td><td>Fortify EV leadership (Nexon EV, Punch EV). Continuous innovation within this fortress before Hyundai Ioniq/Kia EV encroach.</td></tr>
+              <tr><td><strong>Flank Defence</strong></td><td>Launch compact UV at ₹8–10L to guard periphery against Hyundai Exter/Kia Sonet. Protect vulnerable price segments.</td></tr>
+              <tr><td><strong>Pre-emptive Defence</strong></td><td>Strike before competitor establishes. Tata Curvv concept pre-empts the coupe-SUV space ahead of Korean arrivals.</td></tr>
+              <tr><td><strong>Counter-offensive</strong></td><td>When Breza regained share via facelift, Tata responded with Nexon facelift at same price. Counter-attack in challenger's profit territory.</td></tr>
+              <tr><td><strong>Mobile Defence</strong></td><td>Broaden from "Indian brand" to "sustainable mobility partner" — EVs, SUVs, CNG. Enables strategic pivoting as market evolves.</td></tr>
+              <tr><td><strong>Contraction Defence</strong></td><td>Withdraw from unwinnable sedan segment; concentrate resources on high-growth SUVs and EVs where Tata leads.</td></tr>
+            </table>
+            <p><strong>Primary Recommendation:</strong> Position Defence + Pre-emptive Defence. EV leadership is Tata's greatest competitive moat. Augment with "Made in India" emotional positioning — authenticity no Korean or Japanese brand can claim.</p>
+
+            <h4>Part B — NovaTech: Market Challenger · Offensive Strategy</h4>
+            <p>NovaTech is a Market Challenger. TechSphere (Leader) is deploying counter-moves. NovaTech must use Challenger Offensive strategies without straying from its "Flagship Features for All" positioning anchor.</p>
+            <ul>
+              <li><strong>Selective Frontal Attack:</strong> Do not match TechSphere feature-for-feature (too expensive). Instead, attack TechSphere's most publicised premium claim (camera/battery life) by demonstrating equivalent performance at 60% of the price through side-by-side UGC tests.</li>
+              <li><strong>Flank Attack:</strong> Target Tier 2/3 cities where TechSphere is structurally absent. Own the first-time smartphone upgrader segment before TechSphere can respond.</li>
+              <li><strong>Bypass Attack:</strong> Attack on a new dimension TechSphere hasn't claimed — sustainability (eco-packaging, recycled components). Opens a second front that plays to NovaTech's agility advantage.</li>
+            </ul>
+            <p><strong>Campaign "Worth Every Rupee":</strong> UGC camera challenge comparing NovaTech to TechSphere. Partner with micro-influencers in Tier 2 cities (10K–100K followers) — higher ROI and authenticity than celebrity endorsement. Flash sale drops on Flipkart create urgency. Every touchpoint returns to "Flagship Features for All" — never drift into a pure price-war narrative that devalues the brand.</p>
+          </div>
+          <div class="memory-box">
+            <div class="memory-box-label">🧠 Memory Trick</div>
+            <p>Defensive strategies (Leaders) → <span class="memory-acro">"Pretty Fools Prefer Comfortable Mobile Chairs"</span></p>
+            <ul><li><strong>P</strong>osition · <strong>F</strong>lank · <strong>P</strong>re-emptive · <strong>C</strong>ounter-offensive · <strong>M</strong>obile · <strong>C</strong>ontraction</li></ul>
+            <p style="margin-top:8px;">Offensive strategies (Challengers) → <span class="memory-acro">"Five Fighting Badgers Eventually Go"</span></p>
+            <ul><li><strong>F</strong>rontal · <strong>F</strong>lank · <strong>B</strong>ypass · <strong>E</strong>ncircle · <strong>G</strong>uerrilla</li></ul>
+            <p style="margin-top:6px;">Critical exam tip: <em>always state the firm's market position in sentence one</em> — "Tata Motors, as market leader in the Indian EV segment, should adopt defensive strategies..." This signals structured thinking before a single strategy is named.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4: PLC -->
+    <div class="card" id="c4">
+      <div class="card-stripe stripe-red"></div>
+      <div class="card-body">
+        <div class="card-left">
+          <div class="card-topic">Product Life Cycle — Stage &amp; Strategy</div>
+          <div class="card-session">Sessions 8–9 · CO3</div>
+          <div class="card-tags">
+            <span class="tag tag-session">Session 8–9</span>
+            <span class="tag tag-hot">Both Papers</span>
+          </div>
+          <div class="freq-label">Frequency</div>
+          <div class="freq-track"><div class="freq-fill fill-red" style="width:100%"></div></div>
+          <div class="freq-count">2 / 2 papers</div>
+        </div>
+        <div class="card-right">
+          <div class="paper-chips">
+            <span class="paper-chip chip-2024a">2024 Paper Q3</span>
+            <span class="paper-chip chip-2025">2025 Paper Q3</span>
+          </div>
+          <p class="card-how">Nykaa &amp; Adidas PLC stage identification (2024) · NaturaBites Growth stage strategies vs FitSnack leader (2025).</p>
+          <div class="card-note">Identify stage first with 3-signal test (sales trajectory + competitor count + margin trend), then prescribe strategies. Two of three signals confirm the stage. Always use real brand examples.</div>
+          <button type="button" class="toggle-btn" onclick="toggleQ(this,'qd4')"><span class="toggle-icon">▾</span>&nbsp;View Exact Questions</button>
+          <button type="button" class="toggle-btn answer-btn" onclick="toggleQ(this,'ad4')"><span class="toggle-icon">▾</span>&nbsp;Model Answer</button>
+          <button type="button" class="studied-btn" id="sb-c4" onclick="markStudied('c4')">Mark as Studied</button>
+        </div>
+      </div>
+      <div class="questions-drawer" id="qd4">
+        <div class="questions-inner">
+          <div class="questions-heading">Exact questions from past papers</div>
+          <div class="question-item">
+            <div class="q-year"><span class="q-year-tag chip-2024a">2024</span><span class="q-qnum">Q3</span></div>
+            <div class="q-text">Identify which stage in the Product Life Cycle are the following brands in India. Elaborate on strategies as leader/follower: 1. Nykaa (Online Beauty Retailer) 2. Adidas<br><span class="q-marks">10 marks</span></div>
+          </div>
+          <div class="question-item">
+            <div class="q-year"><span class="q-year-tag chip-2025">2025</span><span class="q-qnum">Q3</span></div>
+            <div class="q-text">NaturaBites is in the Growth stage of the PLC. Discuss strategies to strengthen its position, targeting both loyal customers of FitSnack and untapped consumer segments.<br><span class="q-marks">10 marks</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="answer-drawer" id="ad4">
+        <div class="answer-inner">
+          <div class="answer-meta">
+            <span class="answer-label">✦ Model MBA Answer</span>
+            <span class="answer-marks-tag">10 marks</span>
+          </div>
+          <div class="answer-body">
+            <h4>PLC Framework</h4>
+            <table class="answer-table">
+              <tr><th>Stage</th><th>Sales</th><th>Profit</th><th>Competition</th><th>Strategic Priority</th></tr>
+              <tr><td>Introduction</td><td>Low, slow</td><td>Negative/Low</td><td>Few/None</td><td>Awareness &amp; trial generation</td></tr>
+              <tr><td><strong>Growth</strong></td><td>Rapid rise</td><td>Rising</td><td>Growing</td><td>Market share capture</td></tr>
+              <tr><td><strong>Maturity</strong></td><td>Peak, then slow</td><td>High → declining</td><td>Many, stable</td><td>Differentiation &amp; loyalty</td></tr>
+              <tr><td>Decline</td><td>Falling</td><td>Low/negative</td><td>Reducing</td><td>Harvest, revive, or exit</td></tr>
+            </table>
+
+            <h4>Nykaa — Growth/Early Maturity Transition</h4>
+            <p><strong>Diagnosis:</strong> Nykaa (launched 2012, IPO 2021) shows decelerating growth with intensifying competition from Purplle, Meesho Beauty, Amazon Beauty. Classic Growth-to-Maturity cusp — rapid market penetration achieved, but now facing the margin pressures of an increasingly crowded battlefield.</p>
+            <p><strong>Leader Strategies:</strong> Tier 2/3 market expansion via offline Nykaa stores (market modification). Product diversification — Nykaa Man, Nykaa Fashion, Nykaa Naturals increase revenue per customer. Content-led commerce (Nykaa Network, Nykaa TV) creates an ecosystem moat competitors cannot easily replicate. Nykaa Prive loyalty programme converts casual buyers into habitual repeat customers.</p>
+
+            <h4>Adidas — Maturity Stage</h4>
+            <p><strong>Diagnosis:</strong> Adidas has operated in India for decades, competing on a crowded sportswear battlefield alongside Nike, Puma, and New Balance. Stable but non-accelerating sales, high competitive intensity, and margin compression from challenger brands — textbook Maturity.</p>
+            <p><strong>Leader Strategies:</strong> Market Modification — target athleisure consumers (non-athletes wearing sportswear casually) to expand the defined addressable market. Product Revival — Adidas Originals (Stan Smith, Samba) repositions heritage SKUs as fashion statements, attracting younger buyers without new category investment. Sustainability positioning (Parley ocean plastic collections) resonates with Gen Z when functional product differentiation is exhausted.</p>
+
+            <h4>NaturaBites — Growth Stage Challenger Strategies</h4>
+            <p>In the Growth stage, product-market fit is validated but market share is still fluid. The priority is to maximise capture before maturity compresses margins. Against FitSnack (the established Leader):</p>
+            <ul>
+              <li><strong>Distribution expansion:</strong> Quick commerce (Blinkit, Zepto), gyms, corporate wellness kits, modern trade. Own every channel before FitSnack locks them up.</li>
+              <li><strong>Flank targeting:</strong> Attack segments FitSnack ignores — working mothers, senior health-conscious buyers, school tiffin substitutes. FitSnack owns fitness enthusiasts; NaturaBites flanks through adjacent segments.</li>
+              <li><strong>Community building:</strong> Subscription boxes, Instagram nutrition challenges, certified dietician partnerships. Creates switching costs that pure product quality cannot.</li>
+              <li><strong>Premium value framing:</strong> Never compete on price alone — devalues the "organic" positioning. Offer larger packs or bundles that improve perceived value without eroding premium equity.</li>
+            </ul>
+          </div>
+          <div class="memory-box">
+            <div class="memory-box-label">🧠 Memory Trick</div>
+            <p>PLC stages → <span class="memory-acro">"I Got More Damaged" = Introduction · Growth · Maturity · Decline</span></p>
+            <p style="margin-top:8px;"><strong>3-signal diagnostic test for any brand:</strong> (1) Is revenue growing, peaking, or falling? (2) How many direct competitors exist? (3) Are margins expanding or compressing? Two of three signals confirms the stage. In the exam, always state your diagnosis explicitly: "Nykaa exhibits decelerating growth, rising competition, and margin pressure — consistent with the Growth-to-Maturity transition." This earns the identification marks before any strategy is discussed.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-header">
+    <h2>Medium-Frequency Topics</h2>
+    <span class="section-badge badge-warm">Theme Repeated</span>
+  </div>
+
+  <div class="cards-grid">
+
+    <!-- CARD 5: STP + 4Ps -->
+    <div class="card" id="c5">
+      <div class="card-stripe stripe-gold"></div>
+      <div class="card-body">
+        <div class="card-left">
+          <div class="card-topic">STP + Full Marketing Mix (4Ps)</div>
+          <div class="card-session">Sessions 1–2, 8–9 · CO3, CO4</div>
+          <div class="card-tags">
+            <span class="tag tag-session">Session 1–2, 8–9</span>
+            <span class="tag tag-med">Compulsory · 30 marks</span>
+          </div>
+          <div class="freq-label">Frequency</div>
+          <div class="freq-track"><div class="freq-fill fill-gold" style="width:100%"></div></div>
+          <div class="freq-count">2025 Compulsory Q1</div>
+        </div>
+        <div class="card-right">
+          <div class="paper-chips">
+            <span class="paper-chip chip-2025">2025 Paper Q1 · 30 marks</span>
+          </div>
+          <p class="card-how">PureNest eco-friendly FMCG launch — segmentation variables, targeting analysis, positioning statement template, two consumer personas, full 4Ps mix design.</p>
+          <div class="card-note">This was the compulsory 30-mark question. Expect an STP + 4Ps case in any paper. The positioning statement template must be written exactly as given: "For [target], [brand] offers [value] because [RTB]."</div>
+          <button type="button" class="toggle-btn" onclick="toggleQ(this,'qd5')"><span class="toggle-icon">▾</span>&nbsp;View Exact Questions</button>
+          <button type="button" class="toggle-btn answer-btn" onclick="toggleQ(this,'ad5')"><span class="toggle-icon">▾</span>&nbsp;Model Answer</button>
+          <button type="button" class="studied-btn" id="sb-c5" onclick="markStudied('c5')">Mark as Studied</button>
+        </div>
+      </div>
+      <div class="questions-drawer" id="qd5">
+        <div class="questions-inner">
+          <div class="questions-heading">Exact questions from past papers</div>
+          <div class="question-item">
+            <div class="q-year"><span class="q-year-tag chip-2025">2025</span><span class="q-qnum">Q1 (Compulsory)</span></div>
+            <div class="q-text">Case: "PureNest" — eco-friendly FMCG household cleaners. USP: 100% biodegradable packaging, plant-based formulations, cruelty-free certifications. Entering Delhi-NCR, Mumbai, Pune, and semi-urban Gujarat. (A) Identify segmentation variables; segment the customer base; targeting analysis; positioning statement. (B) Create two detailed consumer personas with demographics, lifestyle, pain points, and motivations. (C) Design the full 4Ps marketing mix.<br><span class="q-marks">30 marks total</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="answer-drawer" id="ad5">
+        <div class="answer-inner">
+          <div class="answer-meta">
+            <span class="answer-label">✦ Model MBA Answer</span>
+            <span class="answer-marks-tag">30 marks</span>
+          </div>
+          <div class="answer-body">
+            <h4>Part A — Segmentation Variables &amp; Targeting</h4>
+            <table class="answer-table">
+              <tr><th>Variable</th><th>Key Segments</th><th>Relevance to PureNest</th></tr>
+              <tr><td>Geographic</td><td>Urban metros (Delhi-NCR, Mumbai, Pune) vs semi-urban Gujarat</td><td>Higher eco-awareness and purchasing power in metros; eco-conscious merchant-class in Gujarat</td></tr>
+              <tr><td>Demographic</td><td>Age 25–45, HHI ₹60K+/month, educated, nuclear families</td><td>Primary household purchase decision-makers; education correlates with eco-consciousness</td></tr>
+              <tr><td>Psychographic</td><td>VALS: Achievers &amp; Experiencers; health-aware conscious consumers</td><td>Values alignment drives premium willingness — they pay more for purpose</td></tr>
+              <tr><td>Behavioural</td><td>Online grocery buyers, early adopters, benefit-seekers (eco + safety)</td><td>Reachable via D2C/quick-commerce; loyalty buildable through subscription models</td></tr>
+            </table>
+            <p><strong>Primary Target:</strong> Urban metro millennials (25–38) in Delhi-NCR/Mumbai/Pune — high awareness, premium-willing, social-media influenced. Concentrated targeting strategy given limited launch resources.</p>
+            <p><strong>Secondary Target:</strong> Semi-urban Gujarat — deep cultural alignment with eco-values (Gandhian/Jain ethics). Different activation: community/WhatsApp networks, smaller SKUs, competitive pricing.</p>
+            <p><strong>Positioning Statement:</strong> "For environmentally conscious Indian households, PureNest offers the most effective eco-friendly cleaning solution because it combines 100% biodegradable formulations with the cleaning power you demand — so you never have to choose between a clean home and a clean conscience."</p>
+
+            <h4>Part B — Consumer Personas</h4>
+            <p><strong>Persona 1 — Priya Mehta:</strong> Age 32, Marketing Manager, Mumbai, HHI ₹1.4L/month. Discovered PureNest via a zero-waste influencer's Instagram reel. Motivated by child safety — chemical residues on kitchen surfaces concern her deeply. Shops on Blinkit for speed. Pain point: previous eco-products underperformed. Will pay 30% premium if convinced by efficacy. Becomes an organic brand ambassador via Instagram Stories.</p>
+            <p><strong>Persona 2 — Ramesh &amp; Kavita Patel:</strong> Age 45, textile business owner, Surat. Jain household — ahimsa principles align authentically with cruelty-free claims. Community-driven purchase decisions via WhatsApp recommendations. Price-sensitive but quality-motivated. Needs family-size packs, local kirana availability. Refillable pouches resonate deeply with their "waste-not" cultural values.</p>
+
+            <h4>Part C — 4Ps Marketing Mix</h4>
+            <p><strong>Product:</strong> 4 core SKUs — surface cleaner, dishwash liquid, laundry liquid, bathroom cleaner. All plant-based with biodegradable packaging. Refill pouch system (80% less plastic vs single-use). Child-safe, clinically tested. Indian botanical fragrances (neem, tulsi, lemon). Recyclable paper carton packaging with seed-paper inserts.</p>
+            <p><strong>Price:</strong> Penetration-premium hybrid. Metro: 15–20% premium over HUL/Godrej equivalents (justified by eco-credentials and certifications). Gujarat: competitive pricing with refill packs offering 30% repurchase savings. Psychological anchor: "Pay ₹80 more; keep 5 plastic bottles out of the ocean." 10% subscription discount to build habitual purchase behaviour.</p>
+            <p><strong>Place:</strong> Urban: D2C website + quick commerce (Blinkit, Zepto, Swiggy Instamart) + premium modern trade (Nature's Basket, Foodhall). Semi-urban Gujarat: regional kirana distributor network + WhatsApp commerce. Logistics: Delhivery for metro last-mile; Ahmedabad regional warehouse for Gujarat coverage.</p>
+            <p><strong>Promotion:</strong> Eco-lifestyle micro-influencers (50K–500K followers) for high authenticity ROI. Campaign "The Switch" — 30-day household transformation documented as UGC. PR: Femina, Vogue India, YourStory (startup angle). WhatsApp education series on chemical harm targeting Gujarat communities. In-store sampling at premium supermarkets in launch month.</p>
+          </div>
+          <div class="memory-box">
+            <div class="memory-box-label">🧠 Memory Trick</div>
+            <p>STP flow → <span class="memory-acro">"Select The People"</span> = Segment → Target → Position</p>
+            <p style="margin-top:8px;">4Ps linkage rule: <em>always connect each P back to your named persona</em>. E.g. "Since Priya shops on Blinkit for speed, our Place strategy must prioritise quick commerce over traditional retail." This explicit persona-to-P linkage earns the highest application marks in a 30-mark answer. Examiners reward you for demonstrating that your mix is built from the customer up — not from theory down.</p>
+            <p style="margin-top:8px;">Segmentation sequence: <strong>GDPB</strong> = Geographic → Demographic → Psychographic → Behavioural. Always do all four even if briefly — shows systematic thinking.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 6: Market Entry / Niche -->
+    <div class="card" id="c6">
+      <div class="card-stripe stripe-gold"></div>
+      <div class="card-body">
+        <div class="card-left">
+          <div class="card-topic">Market Entry &amp; Niche Strategy</div>
+          <div class="card-session">Session 12 · CO2, CO3</div>
+          <div class="card-tags">
+            <span class="tag tag-session">Session 12</span>
+            <span class="tag tag-med">Both Papers</span>
+          </div>
+          <div class="freq-label">Frequency</div>
+          <div class="freq-track"><div class="freq-fill fill-gold" style="width:75%"></div></div>
+          <div class="freq-count">Theme in both papers</div>
+        </div>
+        <div class="card-right">
+          <div class="paper-chips">
+            <span class="paper-chip chip-2024a">2024 Paper Q5</span>
+            <span class="paper-chip chip-2025">2025 Paper Q2</span>
+          </div>
+          <p class="card-how">Nutraceuticals niche strategy for male &amp; female segments (2024) · Heritage Looms market entry in declining handloom industry (2025).</p>
+          <div class="card-note">Pioneer niche strategy always requires: educate before selling. For declining market questions: Ansoff Market Development + Blue Ocean product modernisation is the standard combination.</div>
+          <button type="button" class="toggle-btn" onclick="toggleQ(this,'qd6')"><span class="toggle-icon">▾</span>&nbsp;View Exact Questions</button>
+          <button type="button" class="toggle-btn answer-btn" onclick="toggleQ(this,'ad6')"><span class="toggle-icon">▾</span>&nbsp;Model Answer</button>
+          <button type="button" class="studied-btn" id="sb-c6" onclick="markStudied('c6')">Mark as Studied</button>
+        </div>
+      </div>
+      <div class="questions-drawer" id="qd6">
+        <div class="questions-inner">
+          <div class="questions-heading">Exact questions from past papers</div>
+          <div class="question-item">
+            <div class="q-year"><span class="q-year-tag chip-2024a">2024</span><span class="q-qnum">Q5</span></div>
+            <div class="q-text">Assume you are a Marketing Consultant with a leading Pharma Company entering the Nutraceuticals category. Suggest a suitable niche marketing strategy for pioneers entering both male and female segments.<br><span class="q-marks">10 marks</span></div>
+          </div>
+          <div class="question-item">
+            <div class="q-year"><span class="q-year-tag chip-2025">2025</span><span class="q-qnum">Q2</span></div>
+            <div class="q-text">The handloom industry in Bhavani faces sharp decline due to competition from mechanised factories and dwindling youth interest. Discuss emerging market entry strategies for Heritage Looms to overcome challenges and succeed in the marketplace.<br><span class="q-marks">10 marks</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="answer-drawer" id="ad6">
+        <div class="answer-inner">
+          <div class="answer-meta">
+            <span class="answer-label">✦ Model MBA Answer</span>
+            <span class="answer-marks-tag">10 marks</span>
+          </div>
+          <div class="answer-body">
+            <h4>Part A — Nutraceuticals: Pioneer Niche Strategy</h4>
+            <p>Niche marketing targets a narrowly defined customer group with a specialised offering that mainstream competitors ignore or underserve. India's nutraceuticals market (~$4B, CAGR 21%) is nascent — a pioneer can define category norms and build brand authority before FMCG giants enter at scale.</p>
+            <p><strong>Male Segment Niche:</strong> Urban professionals (28–45) experiencing lifestyle diseases (pre-diabetes, stress, hypertension) — fitness-aware but time-constrained. Position as "Performance Nutrition for the Working Man" — Ashwagandha for stress resilience, Berberine for metabolic health, CoQ10 for sustained energy. Channel: corporate wellness programmes, diagnostic clinic tie-ups (prescribe-as-you-diagnose), Apollo and Wellness Forever pharmacies.</p>
+            <p><strong>Female Segment Niche:</strong> Urban women (25–45) with hormonal health concerns — 1 in 5 Indian women has PCOS, yet it is structurally underserved by existing pharma. Position as "Her Wellness, Her Way" — PCOS management supplements, plant-based iron for anaemia, beauty-from-within collagen. Channel: OBGYN clinic tie-ins, women's health apps (Nua, Mfine), D2C monthly wellness subscription kits.</p>
+            <p><strong>Pioneer Strategy Rule:</strong> Educate the market before selling to it. Invest in content marketing that builds the nutraceuticals category itself. Commission small-n clinical studies for credibility. FSSAI Novel Food compliance becomes a trust signal that unregulated Ayurvedic players cannot match.</p>
+
+            <h4>Part B — Heritage Looms: Declining Market Entry Strategy</h4>
+            <p>This is a classic Mature/Declining Market scenario. The craft asset (intricate weave, eco-friendly dyes) has deep untapped value — the challenge is reaching new markets where that value is recognised and priced appropriately. Tarun Khanna &amp; Palepu's "Emerging Giants" framework applies: leverage distinctive local capability to build global brand presence.</p>
+            <ul>
+              <li><strong>Domestic Premiumisation (Ansoff — Market Penetration):</strong> Partner with Indian designer labels (Sabyasachi, Raw Mango) — pricing transforms from ₹300/metre commodity to ₹3,000/metre luxury. Mirrors Forest Essentials' repositioning of Ayurveda from traditional remedy to luxury lifestyle.</li>
+              <li><strong>International Market Development (Ansoff):</strong> UK South Asian diaspora, US slow/sustainable fashion market, Japan's deep craft appreciation culture. E-commerce via Etsy, The Citizenry, or Wolf &amp; Badger.</li>
+              <li><strong>Digital Craft Storytelling:</strong> YouTube/Instagram documenting the weaving process — "Slow Fashion" content has a massive and growing global following. The craft itself becomes the content marketing strategy.</li>
+              <li><strong>B2B Corporate Sales:</strong> Hotel chains, government gifting programmes (GI tag), airline amenity kits — stable, high-volume buyers that de-risk the revenue base.</li>
+              <li><strong>Youth Re-engagement:</strong> NIFT/NID partnerships to train young designers who modernise patterns while preserving traditional technique — solves the talent pipeline problem.</li>
+            </ul>
+          </div>
+          <div class="memory-box">
+            <div class="memory-box-label">🧠 Memory Trick</div>
+            <p>Pioneer niche strategy → <span class="memory-acro">STEP = Segment · Target · Educate · Partner</span></p>
+            <p style="margin-top:8px;">The most commonly missed point in niche pioneer answers: <strong>EDUCATE before you sell.</strong> Category awareness must be built by the pioneer because no one else will. Write this explicitly and you differentiate from 80% of answers.</p>
+            <p style="margin-top:8px;">For declining market revival: combine <strong>Ansoff (existing product → new market = Market Development)</strong> with <strong>Blue Ocean (product modernisation for new segment)</strong>. Heritage Looms example: the handloom IS the product; the new market is global slow fashion. The Ansoff + BOS combination in a single answer signals integrative thinking — the highest order of MBA exam performance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- EXAM PATTERN BOX -->
+  <div class="pattern-box">
+    <div class="pattern-box-label">Structural Insight · Batch 2024–26</div>
+    <h3>The Marketing Strategy Exam Pattern</h3>
+    <div class="pattern-items">
+      <div class="pattern-item">
+        <div class="pattern-num">Q1</div>
+        <div class="pattern-text"><strong>Compulsory · 30 marks (2025)</strong><br>Case study requiring full STP analysis + 4Ps marketing mix design. Always scenario-based; always asks for a positioning statement using the template. Both parts of Q1 must be answered.</div>
+      </div>
+      <div class="pattern-item">
+        <div class="pattern-num">Q2–5</div>
+        <div class="pattern-text"><strong>Choose any 2–3 · 10 marks each</strong><br>Themed scenario questions cycling through: BCG/portfolio strategy, Blue Ocean, PLC stage identification, warfare strategies, market entry, niche marketing. Every question anchors to a named brand or case.</div>
+      </div>
+      <div class="pattern-item">
+        <div class="pattern-num">★</div>
+        <div class="pattern-text"><strong>The constant across both papers</strong><br>Every question pairs a theoretical framework with a specific company or case. Generic definitions alone will not score well — the examiner wants theory applied to the scenario with specific, named strategic recommendations.</div>
+      </div>
+      <div class="pattern-item">
+        <div class="pattern-num">⚡</div>
+        <div class="pattern-text"><strong>Memory trick for the exam room</strong><br>Open every answer by identifying the company's strategic position (Leader/Challenger/Star/Cash Cow) before recommending strategy. This framing earns the first marks and structures everything that follows.</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div></div>
+  <div class="footer-right">Batch 2024–26 · Sem IV · Marketing Strategy 17P2335</div>
+</footer>
+
+<script>
+/* ── DRAWER LOGIC ── */
+function setDrawerState(drawer, isOpen) {
+  drawer.classList.toggle('open', isOpen);
+  drawer.style.maxHeight = isOpen ? drawer.scrollHeight + 2000 + 'px' : '0px';
+  drawer.style.opacity = isOpen ? '1' : '0';
+}
+function toggleQ(btn, id) {
+  const drawer = document.getElementById(id);
+  if (!drawer) return false;
+  const opening = !drawer.classList.contains('open');
+  setDrawerState(drawer, opening);
+  btn.classList.toggle('active', opening);
+  btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+  const icon = btn.querySelector('.toggle-icon');
+  if (icon) icon.textContent = opening ? '▴' : '▾';
+  const textNode = Array.from(btn.childNodes).find(n => n.nodeType === Node.TEXT_NODE);
+  if (textNode) {
+    textNode.textContent = id.startsWith('ad')
+      ? (opening ? ' Hide Answer' : ' Model Answer')
+      : (opening ? ' Hide Questions' : ' View Exact Questions');
+  }
+  return false;
+}
+
+/* ── VIEW TOGGLE ── */
+function setView(mode) {
+  if (mode === 'compact') {
+    document.body.classList.add('compact-view');
+    document.getElementById('btn-compact').classList.add('active');
+    document.getElementById('btn-expanded').classList.remove('active');
+  } else {
+    document.body.classList.remove('compact-view');
+    document.getElementById('btn-expanded').classList.add('active');
+    document.getElementById('btn-compact').classList.remove('active');
+  }
+  // Recalc open drawer heights
+  document.querySelectorAll('.questions-drawer.open, .answer-drawer.open').forEach(d => {
+    d.style.maxHeight = d.scrollHeight + 2000 + 'px';
+  });
+}
+
+/* ── EXPAND ALL ── */
+let allExpanded = false;
+function expandAll() {
+  allExpanded = !allExpanded;
+  const btn = document.getElementById('expand-all-btn');
+  document.querySelectorAll('.questions-drawer, .answer-drawer').forEach(drawer => {
+    setDrawerState(drawer, allExpanded);
+  });
+  document.querySelectorAll('.toggle-btn').forEach(b => {
+    b.classList.toggle('active', allExpanded);
+    const icon = b.querySelector('.toggle-icon');
+    if (icon) icon.textContent = allExpanded ? '▴' : '▾';
+    const textNode = Array.from(b.childNodes).find(n => n.nodeType === Node.TEXT_NODE);
+    if (textNode) {
+      const isAns = b.getAttribute('onclick') && b.getAttribute('onclick').includes("'ad");
+      textNode.textContent = allExpanded
+        ? (isAns ? ' Hide Answer' : ' Hide Questions')
+        : (isAns ? ' Model Answer' : ' View Exact Questions');
+    }
+  });
+  btn.textContent = allExpanded ? 'Collapse All' : 'Expand All';
+}
+
+/* ── PROGRESS TRACKER ── */
+const studiedSet = new Set();
+const TOTAL = 6;
+
+function updateProgress() {
+  const n = studiedSet.size;
+  document.getElementById('prog-count').textContent = n + ' / ' + TOTAL + ' topics studied';
+  document.getElementById('prog-fill').style.width = (n / TOTAL * 100) + '%';
+}
+
+function markStudied(cardId) {
+  const card = document.getElementById(cardId);
+  const btn  = document.getElementById('sb-' + cardId);
+  const chip = document.querySelector('.prog-chip[data-id="' + cardId + '"]');
+  if (!studiedSet.has(cardId)) {
+    studiedSet.add(cardId);
+    card.classList.add('studied');
+    btn.classList.add('done');
+    btn.textContent = 'Studied ✓';
+    if (chip) chip.classList.add('done');
+  } else {
+    studiedSet.delete(cardId);
+    card.classList.remove('studied');
+    btn.classList.remove('done');
+    btn.textContent = 'Mark as Studied';
+    if (chip) chip.classList.remove('done');
+  }
+  updateProgress();
+}
+
+function toggleStudied(cardId, chip) {
+  markStudied(cardId);
+}
+
+/* ── INIT ── */
+window.addEventListener('load', () => {
+  document.querySelectorAll('.questions-drawer, .answer-drawer').forEach(d => {
+    d.style.maxHeight = '0px';
+    d.style.opacity = '0';
+  });
+  document.querySelectorAll('.toggle-btn[onclick]').forEach(btn => {
+    btn.addEventListener('touchend', e => { e.preventDefault(); btn.click(); }, { passive: false });
+  });
+  updateProgress();
+});
+
+window.addEventListener('resize', () => {
+  document.querySelectorAll('.questions-drawer.open, .answer-drawer.open').forEach(d => {
+    d.style.maxHeight = d.scrollHeight + 2000 + 'px';
+  });
+});
+</script>
+</body>
+</html>

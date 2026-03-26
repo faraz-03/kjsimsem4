@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ML Multivariate Data Analysis — Exam Prep Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2236;
+    --border: #1e2d45;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --warn: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --grid: rgba(0,212,255,0.04);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* HERO */
+  .hero {
+    position:relative;
+    padding: 80px 40px 60px;
+    text-align:center;
+    z-index:1;
+    overflow:hidden;
+  }
+  .hero::after {
+    content:'';
+    position:absolute;
+    top:-60px; left:50%;
+    transform:translateX(-50%);
+    width:700px; height:400px;
+    background: radial-gradient(ellipse, rgba(0,212,255,0.12) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-tag {
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color: var(--accent);
+    border:1px solid rgba(0,212,255,0.3);
+    padding:6px 16px;
+    border-radius:2px;
+    margin-bottom:24px;
+    background: rgba(0,212,255,0.05);
+  }
+  .hero h1 {
+    font-family:'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    font-weight:800;
+    line-height:1.1;
+    background: linear-gradient(135deg, #e2e8f0 0%, var(--accent) 50%, var(--accent2) 100%);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    margin-bottom:16px;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size:1rem;
+    font-weight:300;
+    max-width:600px;
+    margin:0 auto 40px;
+    line-height:1.7;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+    margin-bottom:12px;
+  }
+  .stat {
+    text-align:center;
+  }
+  .stat-num {
+    font-family:'Syne', sans-serif;
+    font-size:2rem;
+    font-weight:800;
+    color:var(--accent);
+    display:block;
+  }
+  .stat-label {
+    font-size:11px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--muted);
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  /* MAIN CONTAINER */
+  .container {
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 24px 80px;
+    position:relative;
+    z-index:1;
+  }
+
+  /* SECTION HEADERS */
+  .section-header {
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin: 52px 0 28px;
+  }
+  .section-icon {
+    width:44px; height:44px;
+    border-radius:10px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:20px;
+    flex-shrink:0;
+  }
+  .section-title {
+    font-family:'Syne', sans-serif;
+    font-size:1.5rem;
+    font-weight:800;
+    color:var(--text);
+  }
+  .section-subtitle {
+    font-size:12px;
+    color:var(--muted);
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:1px;
+  }
+
+  /* TOPIC MAP TABLE */
+  .topic-map {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+    overflow:hidden;
+  }
+  .topic-map table {
+    width:100%;
+    border-collapse:collapse;
+  }
+  .topic-map thead tr {
+    background: linear-gradient(90deg, rgba(0,212,255,0.1), rgba(124,58,237,0.1));
+    border-bottom:1px solid var(--border);
+  }
+  .topic-map th {
+    padding:14px 18px;
+    text-align:left;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--accent);
+  }
+  .topic-map td {
+    padding:13px 18px;
+    font-size:0.88rem;
+    border-bottom:1px solid var(--border);
+    vertical-align:middle;
+    line-height:1.5;
+  }
+  .topic-map tr:last-child td { border-bottom:none; }
+  .topic-map tr:hover td { background:rgba(255,255,255,0.02); }
+
+  .badge {
+    display:inline-block;
+    padding:3px 10px;
+    border-radius:20px;
+    font-size:11px;
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:500;
+    margin:2px;
+  }
+  .badge-blue { background:rgba(0,212,255,0.12); color:var(--accent); border:1px solid rgba(0,212,255,0.25); }
+  .badge-purple { background:rgba(124,58,237,0.12); color:#a78bfa; border:1px solid rgba(124,58,237,0.25); }
+  .badge-green { background:rgba(16,185,129,0.12); color:var(--accent3); border:1px solid rgba(16,185,129,0.25); }
+  .badge-warn { background:rgba(245,158,11,0.12); color:var(--warn); border:1px solid rgba(245,158,11,0.25); }
+
+  .freq-high { color:#ef4444; font-weight:700; font-family:'Syne', sans-serif; }
+  .freq-med { color:var(--warn); font-weight:600; }
+
+  /* QUESTION CARDS */
+  .q-card {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    margin-bottom:20px;
+    overflow:hidden;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .q-card:hover {
+    border-color: rgba(0,212,255,0.3);
+    box-shadow: 0 0 24px rgba(0,212,255,0.06);
+  }
+  .q-card.active {
+    border-color: rgba(0,212,255,0.5);
+  }
+
+  .q-header {
+    padding:22px 24px;
+    cursor:pointer;
+    display:flex;
+    align-items:flex-start;
+    gap:16px;
+    user-select:none;
+  }
+  .q-num {
+    flex-shrink:0;
+    width:38px; height:38px;
+    background: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(124,58,237,0.2));
+    border:1px solid rgba(0,212,255,0.3);
+    border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Syne', sans-serif;
+    font-weight:800;
+    font-size:0.9rem;
+    color:var(--accent);
+  }
+  .q-meta { flex:1; }
+  .q-title {
+    font-family:'Syne', sans-serif;
+    font-weight:700;
+    font-size:1rem;
+    color:var(--text);
+    margin-bottom:8px;
+    line-height:1.4;
+  }
+  .q-tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px; }
+  .q-text {
+    margin-top:10px;
+    font-size:0.875rem;
+    color: var(--muted);
+    line-height:1.65;
+    font-style:italic;
+  }
+  .q-toggle {
+    flex-shrink:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    padding-top:4px;
+  }
+  .toggle-btn {
+    background: rgba(0,212,255,0.08);
+    border:1px solid rgba(0,212,255,0.2);
+    border-radius:6px;
+    color:var(--accent);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    padding:5px 10px;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:all 0.2s;
+  }
+  .toggle-btn:hover {
+    background: rgba(0,212,255,0.18);
+  }
+  .toggle-icon {
+    font-size:1.2rem;
+    color:var(--muted);
+    transition:transform 0.3s;
+  }
+  .q-card.active .toggle-icon { transform:rotate(180deg); }
+
+  /* QUESTION BODY */
+  .q-body {
+    display:none;
+    border-top:1px solid var(--border);
+  }
+  .q-card.active .q-body { display:block; }
+
+  .q-section {
+    padding:24px;
+    border-bottom:1px solid var(--border);
+  }
+  .q-section:last-child { border-bottom:none; }
+
+  .section-label {
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .section-label::before {
+    content:'';
+    display:inline-block;
+    width:20px; height:1px;
+    background:var(--accent);
+  }
+
+  /* ANSWER AREA */
+  .answer-body {
+    font-size:0.9rem;
+    line-height:1.8;
+    color: #cbd5e1;
+  }
+  .answer-body h4 {
+    font-family:'Syne', sans-serif;
+    font-size:1rem;
+    font-weight:700;
+    color: var(--accent);
+    margin: 20px 0 8px;
+    padding-bottom:6px;
+    border-bottom:1px solid rgba(0,212,255,0.15);
+  }
+  .answer-body h4:first-child { margin-top:0; }
+  .answer-body p { margin-bottom:12px; }
+  .answer-body ul, .answer-body ol {
+    margin: 8px 0 14px 20px;
+  }
+  .answer-body li { margin-bottom:6px; }
+  .answer-body strong { color:var(--text); }
+  .answer-body em { color:var(--accent3); font-style:normal; font-weight:500; }
+
+  /* DATA TABLE IN ANSWERS */
+  .ans-table {
+    width:100%;
+    border-collapse:collapse;
+    margin:14px 0;
+    font-size:0.82rem;
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .ans-table th {
+    background:rgba(0,212,255,0.1);
+    color:var(--accent);
+    padding:8px 12px;
+    text-align:left;
+    border:1px solid var(--border);
+  }
+  .ans-table td {
+    padding:7px 12px;
+    border:1px solid var(--border);
+    color:var(--text);
+  }
+  .ans-table tr:nth-child(even) td { background:rgba(255,255,255,0.02); }
+
+  /* MEMORY TRICK BOX */
+  .memory-box {
+    background: linear-gradient(135deg, rgba(245,158,11,0.08), rgba(245,158,11,0.03));
+    border:1px solid rgba(245,158,11,0.3);
+    border-radius:10px;
+    padding:16px 20px;
+    margin-top:20px;
+  }
+  .memory-box-title {
+    font-family:'Syne', sans-serif;
+    font-size:0.82rem;
+    font-weight:700;
+    color:var(--warn);
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:10px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .memory-box p, .memory-box ul {
+    font-size:0.855rem;
+    color:#fde68a;
+    line-height:1.7;
+  }
+  .memory-box ul { margin-left:16px; }
+  .memory-box li { margin-bottom:4px; }
+
+  /* FORMULA BOX */
+  .formula-box {
+    background: rgba(124,58,237,0.08);
+    border:1px solid rgba(124,58,237,0.25);
+    border-radius:8px;
+    padding:14px 18px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.82rem;
+    color:#c4b5fd;
+    margin:12px 0;
+    line-height:1.9;
+  }
+
+  /* INSIGHT BOX */
+  .insight-box {
+    background:rgba(16,185,129,0.06);
+    border-left:3px solid var(--accent3);
+    padding:12px 16px;
+    margin:12px 0;
+    border-radius:0 6px 6px 0;
+    font-size:0.875rem;
+    color:#6ee7b7;
+    line-height:1.7;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align:center;
+    padding:40px;
+    color:var(--muted);
+    font-size:12px;
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:1px;
+    border-top:1px solid var(--border);
+    position:relative;
+    z-index:1;
+  }
+
+  /* SCROLL ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(20px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  .q-card { animation: fadeUp 0.4s ease both; }
+  .q-card:nth-child(1) { animation-delay:0.05s; }
+  .q-card:nth-child(2) { animation-delay:0.1s; }
+  .q-card:nth-child(3) { animation-delay:0.15s; }
+  .q-card:nth-child(4) { animation-delay:0.2s; }
+  .q-card:nth-child(5) { animation-delay:0.25s; }
+
+  @media(max-width:600px){
+    .hero { padding:50px 20px 40px; }
+    .container { padding:0 16px 60px; }
+    .q-header { padding:16px; gap:12px; }
+    .stats-bar { gap:20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">MBA Batch 2024–26</div>
+  <h1>Machine Learning for<br>Multivariate Data Analysis</h1>
+  <p>End-Term Exam Prep · Repeated Questions Mapped · Model Answers + Memory Tricks</p>
+  <div class="stats-bar">
+    <div class="stat"><span class="stat-num">5</span><span class="stat-label">Core Topics</span></div>
+    <div class="stat"><span class="stat-num">6</span><span class="stat-label">Past Questions</span></div>
+    <div class="stat"><span class="stat-num">3</span><span class="stat-label">High Freq Topics</span></div>
+    <div class="stat"><span class="stat-num">50</span><span class="stat-label">Max Marks</span></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- SECTION 1: TOPIC MAP -->
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.2);">🗺️</div>
+    <div>
+      <div class="section-title">Repeated Question — Topic Map</div>
+      <div class="section-subtitle">Questions from past paper mapped to session plan chapters</div>
+    </div>
+  </div>
+
+  <div class="topic-map">
+    <table>
+      <thead>
+        <tr>
+          <th>Q No.</th>
+          <th>Question Topic</th>
+          <th>Session Plan Chapter</th>
+          <th>Sessions</th>
+          <th>Frequency</th>
+          <th>CO Mapped</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Q1</strong></td>
+          <td>Logistic Regression — Odds Ratio & Hypothesis Testing</td>
+          <td><span class="badge badge-blue">Discriminant Analysis</span><span class="badge badge-blue">MANOVA</span></td>
+          <td>1–4, 7–9</td>
+          <td><span class="freq-high">★★★ HIGH</span></td>
+          <td>CO1, CO2, CO3, CO4</td>
+        </tr>
+        <tr>
+          <td><strong>Q2</strong></td>
+          <td>Two-Way ANOVA — Degrees of Freedom &amp; Conclusion</td>
+          <td><span class="badge badge-purple">MANOVA</span></td>
+          <td>1–4</td>
+          <td><span class="freq-high">★★★ HIGH</span></td>
+          <td>CO1, CO2, CO3, CO4</td>
+        </tr>
+        <tr>
+          <td><strong>Q3</strong></td>
+          <td>Canonical Correlation Analysis — Output Interpretation</td>
+          <td><span class="badge badge-green">Discriminant Analysis</span></td>
+          <td>7–9</td>
+          <td><span class="freq-med">★★ MED</span></td>
+          <td>CO1, CO2, CO3, CO4</td>
+        </tr>
+        <tr>
+          <td><strong>Q4</strong></td>
+          <td>Discriminant Analysis — Wilks' Lambda, Eigenvalue, SCDF Coefficients</td>
+          <td><span class="badge badge-blue">Discriminant Analysis</span></td>
+          <td>7–9</td>
+          <td><span class="freq-high">★★★ HIGH</span></td>
+          <td>CO1, CO2, CO3, CO4</td>
+        </tr>
+        <tr>
+          <td><strong>Q5</strong></td>
+          <td>Conjoint Analysis — Utility Estimates, Importance Values, Product Design</td>
+          <td><span class="badge badge-warn">Conjoint Analysis</span></td>
+          <td>5–6</td>
+          <td><span class="freq-high">★★★ HIGH</span></td>
+          <td>CO1, CO3, CO4</td>
+        </tr>
+        <tr>
+          <td><strong>Q6</strong></td>
+          <td>Decision Tree — Entropy, Information Gain, Overfitting, Bias-Variance</td>
+          <td><span class="badge badge-purple">Ensemble Models</span><span class="badge badge-purple">Deep Learning</span></td>
+          <td>10–17</td>
+          <td><span class="freq-med">★★ MED</span></td>
+          <td>CO1, CO2, CO3, CO4</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 2: QUESTIONS + ANSWERS -->
+  <div class="section-header" style="margin-top:60px;">
+    <div class="section-icon" style="background:rgba(124,58,237,0.1); border:1px solid rgba(124,58,237,0.2);">📋</div>
+    <div>
+      <div class="section-title">Questions & Model Answers</div>
+      <div class="section-subtitle">Click any card to reveal the full question + MBA-style answer + memory tricks</div>
+    </div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="q-card" id="q1">
+    <div class="q-header" onclick="toggle('q1')">
+      <div class="q-num">Q1</div>
+      <div class="q-meta">
+        <div class="q-title">Logistic Regression — Odds Ratio Interpretation & Hypothesis Testing</div>
+        <div class="q-tags">
+          <span class="badge badge-blue">Logistic Regression</span>
+          <span class="badge badge-purple">Hypothesis Testing</span>
+          <span class="badge badge-warn">Compulsory Q</span>
+        </div>
+        <div class="q-text">A researcher studied impulsive buying behaviour using logistic regression with DV: Impulsive buyer (0/1) and IVs: Gender, Age, Marital Status, Income, Frequency of buying, Preferred mode of payment. Interpret odds ratios and test hypotheses at 5% level.</div>
+      </div>
+      <div class="q-toggle">
+        <button class="toggle-btn">Show Q + Answer</button>
+        <div class="toggle-icon">▼</div>
+      </div>
+    </div>
+    <div class="q-body">
+      <div class="q-section">
+        <div class="section-label">Exact Question (From Paper)</div>
+        <div class="answer-body">
+          <p><strong>a)</strong> Interpret the odds ratios from the Variables in the Equation table.</p>
+          <p><strong>b)</strong> Construct null and alternative hypothesis for each variable and conclude the result at 5% level of significance.</p>
+          <table class="ans-table">
+            <tr><th>Variable</th><th>B</th><th>Wald</th><th>Sig.</th><th>Exp(B) / Odds Ratio</th></tr>
+            <tr><td>Female (vs Male®)</td><td>0.515</td><td>3.884</td><td>0.049</td><td>1.674</td></tr>
+            <tr><td>Age</td><td>-0.127</td><td>7.313</td><td>0.007</td><td>0.881</td></tr>
+            <tr><td>Married (vs Single®)</td><td>0.254</td><td>4.454</td><td>0.035</td><td>1.289</td></tr>
+            <tr><td>Income 1–1.5L (vs 50K–1L®)</td><td>0.842</td><td>0.730</td><td>0.393</td><td>2.321</td></tr>
+            <tr><td>Income 1.5L+ (vs 50K–1L®)</td><td>1.091</td><td>39.315</td><td>0.000</td><td>2.978</td></tr>
+            <tr><td>Frequency of Buying</td><td>-0.025</td><td>1.636</td><td>0.201</td><td>0.975</td></tr>
+            <tr><td>Credit Card (vs UPI®)</td><td>1.788</td><td>3.942</td><td>0.047</td><td>5.980</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="q-section">
+        <div class="section-label">Model Answer</div>
+        <div class="answer-body">
+          <h4>Part A — Interpretation of Odds Ratios [Exp(B)]</h4>
+          <p>The odds ratio (Exp(B)) tells us how the odds of being an impulsive buyer change for every one-unit increase in a predictor (or compared to the reference category for categorical variables).</p>
+
+          <p><strong>1. Gender (Female vs. Male — reference):</strong><br>
+          The odds ratio is <em>1.674</em>. This means females are 1.674 times more likely to be impulsive buyers compared to males. In other words, the odds of being an impulsive buyer increase by approximately <em>67.4%</em> for females compared to males, holding other variables constant.</p>
+
+          <p><strong>2. Age:</strong><br>
+          The odds ratio is <em>0.881</em>. Since this is less than 1, it indicates a negative relationship. For every one-year increase in age, the odds of being an impulsive buyer decrease by approximately <em>11.9%</em> (i.e., 1 − 0.881 = 0.119). Younger customers are therefore more likely to exhibit impulsive buying behaviour.</p>
+
+          <p><strong>3. Marital Status (Married vs. Single — reference):</strong><br>
+          The odds ratio is <em>1.289</em>, meaning married individuals are 1.289 times more likely to be impulsive buyers than single individuals — a 28.9% higher likelihood.</p>
+
+          <p><strong>4. Income — ₹1L–1.5L vs. ₹50K–1L (reference):</strong><br>
+          The odds ratio is <em>2.321</em>. However, the p-value is 0.393, which is greater than 0.05, so this result is <em>not statistically significant</em>. We cannot conclude a meaningful difference in impulsive buying between these two income groups.</p>
+
+          <p><strong>5. Income — ₹1.5L+ vs. ₹50K–1L (reference):</strong><br>
+          The odds ratio is <em>2.978</em> with p = 0.000. This is highly significant. Individuals earning above ₹1.5 lakh are nearly <em>3 times more likely</em> to be impulsive buyers compared to those earning ₹50K–1L. Higher income clearly fuels impulsive buying.</p>
+
+          <p><strong>6. Frequency of Buying:</strong><br>
+          The odds ratio is <em>0.975</em>. For each additional unit increase in buying frequency, the odds of being an impulsive buyer decrease by <em>2.5%</em>. The p-value is 0.201, so this is <em>not statistically significant</em>. Frequency of buying does not significantly distinguish impulsive from non-impulsive buyers.</p>
+
+          <p><strong>7. Preferred Mode of Payment — Credit Card vs. UPI (reference):</strong><br>
+          The odds ratio is <em>5.980</em> (p = 0.047). Credit card users are approximately <em>5.98 times more likely</em> to be impulsive buyers than UPI users. This is the strongest predictor among the categorical variables, suggesting that easy credit access significantly enables impulsive buying.</p>
+
+          <h4>Part B — Hypothesis Construction & Conclusions</h4>
+          <p>For each predictor, the hypotheses in logistic regression are structured around the regression coefficient (B):</p>
+          <p><strong>General Hypothesis Structure:</strong><br>
+          H₀: The variable has no significant effect on impulsive buying behaviour (B = 0)<br>
+          H₁: The variable has a significant effect on impulsive buying behaviour (B ≠ 0)</p>
+
+          <p>Decision Rule: If Sig. (p-value) ≤ 0.05, we <em>reject H₀</em> and conclude the variable is a significant predictor.</p>
+
+          <table class="ans-table">
+            <tr><th>Variable</th><th>H₀</th><th>p-value</th><th>Decision</th><th>Conclusion</th></tr>
+            <tr><td>Gender</td><td>Gender has no effect</td><td>0.049</td><td>Reject H₀</td><td>Significant predictor ✓</td></tr>
+            <tr><td>Age</td><td>Age has no effect</td><td>0.007</td><td>Reject H₀</td><td>Significant predictor ✓</td></tr>
+            <tr><td>Marital Status</td><td>Marital status has no effect</td><td>0.035</td><td>Reject H₀</td><td>Significant predictor ✓</td></tr>
+            <tr><td>Income (1L–1.5L)</td><td>Income (mid) has no effect</td><td>0.393</td><td>Fail to Reject H₀</td><td>Not significant ✗</td></tr>
+            <tr><td>Income (1.5L+)</td><td>Income (high) has no effect</td><td>0.000</td><td>Reject H₀</td><td>Highly significant ✓</td></tr>
+            <tr><td>Frequency</td><td>Frequency has no effect</td><td>0.201</td><td>Fail to Reject H₀</td><td>Not significant ✗</td></tr>
+            <tr><td>Credit Card</td><td>Payment mode has no effect</td><td>0.047</td><td>Reject H₀</td><td>Significant predictor ✓</td></tr>
+          </table>
+
+          <p><strong>Overall conclusion:</strong> Gender, Age, Marital Status, High Income (₹1.5L+), and Credit Card usage are the significant factors influencing impulsive buying behaviour at the 5% level of significance. Income in the mid-range and frequency of buying are not significant predictors.</p>
+
+          <div class="insight-box">
+            <strong>Managerial Implication:</strong> Retailers should target young, married, high-income female customers who prefer credit cards — through limited-time offers and EMI deals — to maximise impulsive purchase conversions.
+          </div>
+        </div>
+        <div class="memory-box">
+          <div class="memory-box-title">🧠 Memory Tricks</div>
+          <ul>
+            <li><strong>Odds Ratio Rule:</strong> OR > 1 = more likely | OR < 1 = less likely. Think "Greater than 1 = Goes Up."</li>
+            <li><strong>p-value rule:</strong> "p is low, H₀ must go" — if p ≤ 0.05, reject null.</li>
+            <li><strong>% change formula:</strong> (OR − 1) × 100 = % change in odds. E.g., 1.674 → (1.674−1)×100 = 67.4% increase.</li>
+            <li><strong>For negative B:</strong> OR < 1. E.g., Age has B = −0.127 → OR = 0.881 → odds reduce as age increases.</li>
+            <li><strong>Acronym for significant variables:</strong> <em>GAMICH</em> — Gender, Age, Marital, Income(high), Credit Card.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card" id="q2">
+    <div class="q-header" onclick="toggle('q2')">
+      <div class="q-num">Q2</div>
+      <div class="q-meta">
+        <div class="q-title">Two-Way ANOVA — Degrees of Freedom & Significance Testing</div>
+        <div class="q-tags">
+          <span class="badge badge-purple">MANOVA / ANOVA</span>
+          <span class="badge badge-blue">Degrees of Freedom</span>
+          <span class="badge badge-green">Sessions 1–4</span>
+        </div>
+        <div class="q-text">A company tested a new low-calorie sweetener detection method across 4 labs and 4 food samples. Two-Way ANOVA without replication was applied. Interpret rows, columns, degrees of freedom, and conclude at 5% significance.</div>
+      </div>
+      <div class="q-toggle">
+        <button class="toggle-btn">Show Q + Answer</button>
+        <div class="toggle-icon">▼</div>
+      </div>
+    </div>
+    <div class="q-body">
+      <div class="q-section">
+        <div class="section-label">ANOVA Table (Given)</div>
+        <div class="answer-body">
+          <table class="ans-table">
+            <tr><th>Source</th><th>SS</th><th>df</th><th>MS</th><th>F</th><th>P-value</th><th>F crit</th></tr>
+            <tr><td>Rows (Labs)</td><td>1201.723</td><td>3</td><td>400.574</td><td>11.913</td><td>0.002</td><td>3.863</td></tr>
+            <tr><td>Columns (Food Samples)</td><td>247.408</td><td>3</td><td>82.469</td><td>2.453</td><td>0.130</td><td>3.863</td></tr>
+            <tr><td>Error</td><td>302.628</td><td>9</td><td>33.625</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>Total</td><td>1751.758</td><td>15</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="q-section">
+        <div class="section-label">Model Answer</div>
+        <div class="answer-body">
+          <h4>i) Null and Alternative Hypotheses</h4>
+          <p><strong>For Rows (Labs):</strong><br>
+          H₀: There is no significant difference in mean recovery percentages across the four labs.<br>
+          H₁: There is a significant difference in mean recovery percentages across the four labs.</p>
+          <p><strong>For Columns (Food Samples):</strong><br>
+          H₀: There is no significant difference in mean recovery percentages across the four food samples.<br>
+          H₁: There is a significant difference in mean recovery percentages across the four food samples.</p>
+
+          <h4>ii) Degrees of Freedom for Rows</h4>
+          <p>In Two-Way ANOVA, the degrees of freedom for Rows = <em>Number of rows − 1</em>.</p>
+          <div class="formula-box">df (Rows) = r − 1 = 4 − 1 = 3</div>
+          <p>Here, there are 4 labs (rows), so df = 3. This represents the variability explained by differences between the labs.</p>
+
+          <h4>iii) Degrees of Freedom for Columns</h4>
+          <p>Similarly, df for Columns = <em>Number of columns − 1</em>.</p>
+          <div class="formula-box">df (Columns) = c − 1 = 4 − 1 = 3</div>
+          <p>There are 4 food samples (columns), so df = 3.</p>
+
+          <h4>iv) Degrees of Freedom for Total</h4>
+          <p>The total df accounts for all observations minus one:</p>
+          <div class="formula-box">df (Total) = N − 1 = (r × c) − 1 = (4 × 4) − 1 = 16 − 1 = 15</div>
+          <p>Note: df Error = df Total − df Rows − df Columns = 15 − 3 − 3 = 9 ✓</p>
+
+          <h4>v) Conclusion at 5% Level of Significance</h4>
+          <p><strong>For Rows (Labs) — Is there a difference between labs?</strong><br>
+          F-calculated = 11.913 | F-critical = 3.863 | p-value = 0.002</p>
+          <p>Since F-calculated (11.913) > F-critical (3.863) AND p-value (0.002) < 0.05, we <em>reject H₀ for rows</em>.</p>
+          <p><strong>Conclusion:</strong> There is a statistically significant difference in the mean recovery percentages across the four laboratories. This means the lab performing the test significantly affects the results, indicating that lab-to-lab variability is a real concern. Lab 2 shows the highest average recovery (105.625%), while Lab 4 shows the lowest (82.325%).</p>
+
+          <p><strong>For Columns (Food Samples) — Is there a difference between food samples?</strong><br>
+          F-calculated = 2.453 | F-critical = 3.863 | p-value = 0.130</p>
+          <p>Since F-calculated (2.453) < F-critical (3.863) AND p-value (0.130) > 0.05, we <em>fail to reject H₀ for columns</em>.</p>
+          <p><strong>Conclusion:</strong> There is <em>no statistically significant difference</em> in the mean recovery percentages across the four food samples at the 5% level. The type of food sample does not significantly affect the detection rate of the low-calorie sweetener.</p>
+
+          <div class="insight-box">
+            <strong>Managerial Implication:</strong> The company should standardize procedures across labs (perhaps by training Lab 3 and Lab 4) to reduce inter-lab variability. The method itself appears consistent across different food types, which is a positive finding for the validity of the detection technique.
+          </div>
+        </div>
+        <div class="memory-box">
+          <div class="memory-box-title">🧠 Memory Tricks</div>
+          <ul>
+            <li><strong>df Formula Cheat Sheet:</strong> Rows = r−1 | Columns = c−1 | Total = N−1 | Error = Total−Rows−Cols</li>
+            <li><strong>Decision Rule (easy):</strong> "F big, p small = significant difference." If F > F-crit OR p < 0.05 → reject H₀.</li>
+            <li><strong>ANOVA mnemonic:</strong> <em>"Rows Rule, Columns Calm"</em> — In this problem, Rows (Labs) had significant variation, Columns (Food) did not.</li>
+            <li><strong>Two-Way ANOVA without replication</strong> = one observation per cell = no interaction term. Remember: "Without replication = Without interaction."</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card" id="q3">
+    <div class="q-header" onclick="toggle('q3')">
+      <div class="q-num">Q3</div>
+      <div class="q-meta">
+        <div class="q-title">Canonical Correlation Analysis — Output Interpretation</div>
+        <div class="q-tags">
+          <span class="badge badge-green">Canonical Correlation</span>
+          <span class="badge badge-blue">Wilks' Lambda</span>
+          <span class="badge badge-purple">Sessions 7–9</span>
+        </div>
+        <div class="q-text">A researcher studied physiological variables (weight, waist, pulse) vs. exercise variables (sit-ups, jumps) using canonical correlation. Interpret the canonical loadings, correlations, and variance explained.</div>
+      </div>
+      <div class="q-toggle">
+        <button class="toggle-btn">Show Q + Answer</button>
+        <div class="toggle-icon">▼</div>
+      </div>
+    </div>
+    <div class="q-body">
+      <div class="q-section">
+        <div class="section-label">Output Given</div>
+        <div class="answer-body">
+          <table class="ans-table">
+            <tr><th>Function</th><th>Correlation</th><th>Eigenvalue</th><th>Wilks' Statistic</th><th>F</th><th>Sig.</th></tr>
+            <tr><td>1</td><td>0.771</td><td>1.461</td><td>0.391</td><td>2.996</td><td>0.021</td></tr>
+            <tr><td>2</td><td>0.194</td><td>0.039</td><td>0.962</td><td>—</td><td>—</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="q-section">
+        <div class="section-label">Model Answer</div>
+        <div class="answer-body">
+          <h4>Part a) — Identifying Dependent and Independent Variable Sets</h4>
+          <p>In Canonical Correlation Analysis (CCA), there is no strict dependent/independent distinction — both sets are treated as multivariate. However, based on the research context:</p>
+          <ul>
+            <li><strong>Set 1 (Criterion/Dependent-like):</strong> Exercise variables — Sit-ups and Jumps. These represent the outcomes or fitness performance of individuals.</li>
+            <li><strong>Set 2 (Predictor/Independent-like):</strong> Physiological variables — Weight, Waist, and Pulse Rate. These represent the body composition and physical characteristics that may predict exercise capacity.</li>
+          </ul>
+          <p>The goal is to find the linear combination of physiological variables that best correlates with a linear combination of exercise variables.</p>
+
+          <h4>Part b) — Full Output Interpretation</h4>
+
+          <p><strong>1. Canonical Correlations:</strong></p>
+          <p>There are two canonical functions (equal to the number of variables in the smaller set — exercise variables = 2).</p>
+          <ul>
+            <li><strong>Function 1: r = 0.771</strong> → This is a strong positive canonical correlation. It means there is a substantial linear relationship between the first canonical variate of exercise variables and the first canonical variate of physiological variables. R² = 0.771² ≈ 0.595, meaning approximately 59.5% of variance in one variate is explained by the other.</li>
+            <li><strong>Function 2: r = 0.194</strong> → This is a very weak canonical correlation, suggesting the second pair of canonical variates shares little common variance.</li>
+          </ul>
+
+          <p><strong>2. Wilks' Lambda & Significance:</strong></p>
+          <ul>
+            <li><strong>Function 1:</strong> Wilks' λ = 0.391, F = 2.996, p = 0.021. Since p < 0.05, <em>Function 1 is statistically significant</em>. The correlation between the two variable sets is not due to chance.</li>
+            <li><strong>Function 2:</strong> Wilks' λ = 0.962, p is not reported as significant. Function 2 does not contribute meaningfully.</li>
+          </ul>
+
+          <p><strong>3. Canonical Loadings (Set 1 — Exercise):</strong></p>
+          <table class="ans-table">
+            <tr><th>Variable</th><th>Canonical 1</th><th>Canonical 2</th></tr>
+            <tr><td>Sit-up</td><td>−0.847</td><td>0.532</td></tr>
+            <tr><td>Jumps</td><td>−0.172</td><td>0.985</td></tr>
+          </table>
+          <p>In Function 1, <em>Sit-ups (−0.847)</em> has a high loading, meaning it is the dominant contributor to the first exercise variate. Jumps has a relatively low loading (−0.172) in Function 1, but contributes significantly to Function 2 (0.985).</p>
+
+          <p><strong>4. Canonical Loadings (Set 2 — Physiological):</strong></p>
+          <table class="ans-table">
+            <tr><th>Variable</th><th>Canonical 1</th><th>Canonical 2</th></tr>
+            <tr><td>Weight</td><td>0.638</td><td>−0.744</td></tr>
+            <tr><td>Waist</td><td>0.933</td><td>−0.357</td></tr>
+            <tr><td>Pulse</td><td>−0.355</td><td>−0.063</td></tr>
+          </table>
+          <p><em>Waist (0.933)</em> is the strongest physiological predictor in Function 1, followed by Weight (0.638). Pulse has a negative loading (−0.355), suggesting it has a mild inverse relationship with the first canonical variate. Since Sit-ups loads negatively and Waist/Weight load positively, this indicates: <strong>as waist size and weight increase, sit-up performance decreases</strong> — a very intuitive and meaningful finding.</p>
+
+          <p><strong>5. Proportion of Variance Explained:</strong></p>
+          <table class="ans-table">
+            <tr><th></th><th>Set 1 by Self</th><th>Set 1 by Set 2</th><th>Set 2 by Self</th><th>Set 2 by Set 1</th></tr>
+            <tr><td>Function 1</td><td>37.3%</td><td>22.2%</td><td>46.8%</td><td>27.8%</td></tr>
+            <tr><td>Function 2</td><td>62.7%</td><td>2.4%</td><td>22.8%</td><td>0.9%</td></tr>
+          </table>
+          <p>Function 1 explains 22.2% of variance in exercise variables through physiological variables — this is the <em>redundancy index</em> for Set 1. Function 1 explains 27.8% of physiological variance through exercise variables. The practical significance lies in Function 1 only, as Function 2's redundancy is negligible (2.4%).</p>
+
+          <div class="insight-box">
+            <strong>Summary:</strong> The analysis reveals one significant canonical relationship. Middle-aged men with larger waists and higher body weight tend to perform fewer sit-ups. Waist size is the most dominant physiological predictor of exercise ability, while sit-up performance is the primary fitness indicator linked to body composition.
+          </div>
+        </div>
+        <div class="memory-box">
+          <div class="memory-box-title">🧠 Memory Tricks</div>
+          <ul>
+            <li><strong>CCA = "Correlation of correlations"</strong> — it finds pairs of composite variables, one from each set, with maximum correlation.</li>
+            <li><strong>Number of functions</strong> = min(variables in Set 1, variables in Set 2). Here min(2, 3) = 2 functions.</li>
+            <li><strong>Loading interpretation:</strong> Loading > |0.5| = important contributor. Like factor analysis, use the "0.5 rule."</li>
+            <li><strong>Wilks' λ close to 0 = strong relationship</strong>; close to 1 = weak/no relationship. Think: "Lambda low = Love (strong correlation)."</li>
+            <li><strong>Redundancy Index</strong> = "How much of one set can I predict from the other?" — directly relevant to business decisions.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card" id="q4">
+    <div class="q-header" onclick="toggle('q4')">
+      <div class="q-num">Q4</div>
+      <div class="q-meta">
+        <div class="q-title">Discriminant Analysis — ACE Ltd. (Online vs. Offline Customers)</div>
+        <div class="q-tags">
+          <span class="badge badge-blue">Discriminant Analysis</span>
+          <span class="badge badge-warn">Wilks' Lambda</span>
+          <span class="badge badge-green">Sessions 7–9</span>
+        </div>
+        <div class="q-text">ACE Ltd. wants to identify factors discriminating online vs. offline customers across 5 variables: Offers, Product Variety, Exchange/Return, Brand Name, Influencers. Interpret the discriminant analysis output fully.</div>
+      </div>
+      <div class="q-toggle">
+        <button class="toggle-btn">Show Q + Answer</button>
+        <div class="toggle-icon">▼</div>
+      </div>
+    </div>
+    <div class="q-body">
+      <div class="q-section">
+        <div class="section-label">Model Answer</div>
+        <div class="answer-body">
+          <h4>Step 1 — Group Statistics: Understanding Who Buys Where</h4>
+          <p>Before interpreting the formal output, we examine the group means to understand the direction of differences:</p>
+          <table class="ans-table">
+            <tr><th>Variable</th><th>Online Mean</th><th>Offline Mean</th><th>Difference</th></tr>
+            <tr><td>Offers</td><td>4.25</td><td>3.87</td><td>Online Higher ↑</td></tr>
+            <tr><td>Product Variety</td><td>3.52</td><td>3.74</td><td>Offline Higher ↑</td></tr>
+            <tr><td>Exchange/Return</td><td>2.88</td><td>4.00</td><td>Offline Much Higher ↑↑</td></tr>
+            <tr><td>Brand Name</td><td>2.51</td><td>2.69</td><td>Offline Slightly Higher</td></tr>
+            <tr><td>Influencers</td><td>2.96</td><td>2.79</td><td>Online Slightly Higher</td></tr>
+          </table>
+          <p>This already tells us: <em>Exchange/Return policies matter far more to offline customers</em>, while <em>Offers/discounts drive online customers</em>.</p>
+
+          <h4>Step 2 — Tests of Equality of Group Means (Wilks' Lambda)</h4>
+          <p>This test checks whether each variable individually significantly differentiates the two groups.</p>
+          <table class="ans-table">
+            <tr><th>Variable</th><th>Wilks' λ</th><th>F</th><th>p-value</th><th>Significant?</th></tr>
+            <tr><td>Offers</td><td>0.931</td><td>20.851</td><td>0.000</td><td>Yes ✓</td></tr>
+            <tr><td>Product Variety</td><td>0.990</td><td>2.787</td><td>0.096</td><td>No ✗</td></tr>
+            <tr><td>Exchange/Return</td><td>0.736</td><td>101.551</td><td>0.000</td><td>Yes ✓ (Strongest)</td></tr>
+            <tr><td>Brand Name</td><td>0.992</td><td>2.367</td><td>0.125</td><td>No ✗</td></tr>
+            <tr><td>Influencers</td><td>0.992</td><td>2.231</td><td>0.136</td><td>No ✗</td></tr>
+          </table>
+          <p>Lower Wilks' λ → greater ability to discriminate. <em>Exchange/Return (λ = 0.736)</em> is by far the most powerful discriminating variable, followed by <em>Offers (λ = 0.931)</em>. Product Variety, Brand Name, and Influencers do not significantly differentiate online from offline customers individually.</p>
+
+          <h4>Step 3 — Eigenvalue & Canonical Correlation</h4>
+          <p>The eigenvalue of the discriminant function is <em>0.640</em>. Eigenvalue represents the ratio of between-group to within-group variability explained by the discriminant function. A value of 0.640 indicates moderate discriminating power.</p>
+          <p>The <em>Canonical Correlation = 0.625</em>, meaning approximately R² = 0.625² ≈ <em>39%</em> of the variance in group membership (online vs. offline) is explained by the discriminant function. This indicates the function has reasonable discriminating ability.</p>
+
+          <h4>Step 4 — Overall Wilks' Lambda (Function Level)</h4>
+          <p>Wilks' λ for the overall function = <em>0.610</em>, χ² = 138.834, df = 5, p = 0.000. Since p < 0.05, the discriminant function is <em>statistically significant</em>. The combination of all five variables together significantly discriminates between online and offline customers.</p>
+
+          <h4>Step 5 — Standardized Canonical Discriminant Function Coefficients (SCDF)</h4>
+          <table class="ans-table">
+            <tr><th>Variable</th><th>SCDF Coefficient</th><th>Interpretation</th></tr>
+            <tr><td>Exchange/Return</td><td>+1.348</td><td>Strongest discriminator — drives customers to offline</td></tr>
+            <tr><td>Product Variety</td><td>−0.611</td><td>Moderate negative — higher variety preference → online</td></tr>
+            <tr><td>Offers</td><td>−0.349</td><td>Offer-seeking → online tendency</td></tr>
+            <tr><td>Brand Name</td><td>−0.385</td><td>Brand-conscious → slight online tendency</td></tr>
+            <tr><td>Influencers</td><td>+0.072</td><td>Negligible discriminating power</td></tr>
+          </table>
+          <p>SCDF coefficients work like standardized regression coefficients — they show the relative contribution of each variable to the discriminant function after controlling for scale differences.</p>
+          <p><em>Exchange/Return (+1.348)</em> has the largest absolute coefficient and is positive, meaning customers who highly value exchange and return policies score higher on the function — which corresponds to offline customers. <em>Product Variety (−0.611)</em> suggests that those who prioritize variety tend toward online shopping.</p>
+
+          <h4>Overall Conclusion</h4>
+          <p>The discriminant analysis successfully identifies two key discriminators between online and offline customers of ACE Ltd.:</p>
+          <ul>
+            <li><strong>Exchange/Return Policy</strong> is the dominant factor that pushes customers toward offline purchasing. Offline customers value the assurance of easy returns and physically verifying items before buying.</li>
+            <li><strong>Offers and Product Variety</strong> are online drivers — customers motivated by discounts and a wide variety of choices prefer the online platform.</li>
+            <li>Brand Name and Influencers are not meaningful discriminators in this study.</li>
+          </ul>
+
+          <div class="insight-box">
+            <strong>Strategic Recommendation:</strong> ACE Ltd. should strengthen its online return/exchange policy to convert offline customers to the online channel. Simultaneously, exclusive online offers and a richer product assortment can retain and grow the online customer base.
+          </div>
+        </div>
+        <div class="memory-box">
+          <div class="memory-box-title">🧠 Memory Tricks</div>
+          <ul>
+            <li><strong>5-Step DA Flow:</strong> Group Stats → Equality Test (Wilks λ per variable) → Eigenvalue → Overall Wilks λ → SCDF Coefficients. Memorise as: <em>"GEEWS"</em> — Group, Equality, Eigenvalue, Wilks overall, Standardized coefficients.</li>
+            <li><strong>Wilks' λ rule:</strong> λ near 0 = Great discriminator | λ near 1 = No discrimination. "Lambda low, discrimination high."</li>
+            <li><strong>SCDF vs. Loading:</strong> SCDF = unique contribution (like partial correlation) | Structure Matrix = total correlation. In exams, SCDF is usually given.</li>
+            <li><strong>Canonical R² trick:</strong> Square the canonical correlation to get % variance explained. 0.625² ≈ 0.39 = 39%.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card" id="q5">
+    <div class="q-header" onclick="toggle('q5')">
+      <div class="q-num">Q5</div>
+      <div class="q-meta">
+        <div class="q-title">Conjoint Analysis — Car Design: Utility Estimates & Product Finalization</div>
+        <div class="q-tags">
+          <span class="badge badge-warn">Conjoint Analysis</span>
+          <span class="badge badge-green">Product Design</span>
+          <span class="badge badge-blue">Sessions 5–6</span>
+        </div>
+        <div class="q-text">A car company evaluated 4 attributes (Fuel Type, Transmission, Category, Price) using conjoint analysis. Interpret the utility estimates, importance values, and finalize the optimal product configuration.</div>
+      </div>
+      <div class="q-toggle">
+        <button class="toggle-btn">Show Q + Answer</button>
+        <div class="toggle-icon">▼</div>
+      </div>
+    </div>
+    <div class="q-body">
+      <div class="q-section">
+        <div class="section-label">Model Answer</div>
+        <div class="answer-body">
+          <h4>Part a) — Interpreting Importance Values</h4>
+          <p>Importance values tell us how much each attribute contributes to the consumer's overall product evaluation. They sum to 100%.</p>
+          <table class="ans-table">
+            <tr><th>Attribute</th><th>Importance Value</th><th>Rank</th></tr>
+            <tr><td>Fuel Type</td><td>34%</td><td>1st (Most Important)</td></tr>
+            <tr><td>Price</td><td>26%</td><td>2nd</td></tr>
+            <tr><td>Category</td><td>24%</td><td>3rd</td></tr>
+            <tr><td>Transmission</td><td>16%</td><td>4th (Least Important)</td></tr>
+          </table>
+          <p><strong>Fuel Type</strong> is the most critical decision factor (34%), indicating consumers are highly sensitive to the type of fuel — likely due to running costs and environmental considerations. <strong>Price</strong> is the second most important driver at 26%, confirming that affordability is a key purchase criterion. <strong>Category</strong> (Sedan, Hatchback, SUV) at 24% reflects the importance of lifestyle fit. <strong>Transmission</strong> is least decisive at 16%, suggesting both manual and automatic buyers exist, but this factor does not dominate the decision.</p>
+
+          <h4>Part a) — Interpreting Utility Estimates</h4>
+          <p>Utility estimates (part-worth utilities) represent the relative desirability of each level within an attribute. Higher utility = more preferred. Within each attribute, you compare levels to identify the most preferred option.</p>
+
+          <p><strong>Fuel Type Utilities:</strong></p>
+          <table class="ans-table">
+            <tr><th>Level</th><th>Utility</th><th>Preference</th></tr>
+            <tr><td>Diesel</td><td>+0.240</td><td>Most Preferred ✓</td></tr>
+            <tr><td>EV</td><td>+0.115</td><td>2nd</td></tr>
+            <tr><td>Petrol</td><td>−0.035</td><td>3rd</td></tr>
+            <tr><td>CNG</td><td>−0.320</td><td>Least Preferred ✗</td></tr>
+          </table>
+          <p>Consumers most prefer <em>Diesel</em> fuel, likely for its mileage efficiency. EV is the second most preferred, reflecting growing interest in electric vehicles. CNG is least preferred, possibly due to limited infrastructure and range anxiety.</p>
+
+          <p><strong>Transmission Utilities:</strong></p>
+          <table class="ans-table">
+            <tr><th>Level</th><th>Utility</th><th>Preference</th></tr>
+            <tr><td>Manual</td><td>+0.153</td><td>Preferred ✓</td></tr>
+            <tr><td>Automatic</td><td>−0.153</td><td>Less Preferred</td></tr>
+          </table>
+          <p>Consumers prefer <em>Manual</em> transmission. This may reflect price sensitivity or the Indian market's preference for fuel-efficient manual gearboxes.</p>
+
+          <p><strong>Category Utilities:</strong></p>
+          <table class="ans-table">
+            <tr><th>Level</th><th>Utility</th><th>Preference</th></tr>
+            <tr><td>Hatchback</td><td>+0.231</td><td>Most Preferred ✓</td></tr>
+            <tr><td>Sedan</td><td>−0.057</td><td>2nd</td></tr>
+            <tr><td>SUV</td><td>−0.174</td><td>Least Preferred</td></tr>
+          </table>
+          <p>The <em>Hatchback</em> is the most preferred car category, consistent with Indian urban consumer behaviour where compactness and affordability are valued.</p>
+
+          <p><strong>Price Utilities:</strong></p>
+          <table class="ans-table">
+            <tr><th>Level</th><th>Utility</th><th>Preference</th></tr>
+            <tr><td>₹25 Lakhs</td><td>+0.303</td><td>Most Preferred ✓</td></tr>
+            <tr><td>₹15 Lakhs</td><td>+0.070</td><td>2nd</td></tr>
+            <tr><td>₹35 Lakhs</td><td>−0.373</td><td>Least Preferred ✗</td></tr>
+          </table>
+          <p>The <em>₹25 Lakh</em> price point generates the highest utility — consumers see it as the sweet spot between affordability and premium positioning. The ₹35 Lakh price point is heavily penalised, indicating strong resistance to premium pricing.</p>
+
+          <h4>Part b) — Finalising the Optimal Product</h4>
+          <p>The optimal product is designed by selecting the level with the highest utility within each attribute:</p>
+          <table class="ans-table">
+            <tr><th>Attribute</th><th>Optimal Level</th><th>Utility</th></tr>
+            <tr><td>Fuel Type</td><td>Diesel</td><td>+0.240</td></tr>
+            <tr><td>Transmission</td><td>Manual</td><td>+0.153</td></tr>
+            <tr><td>Category</td><td>Hatchback</td><td>+0.231</td></tr>
+            <tr><td>Price</td><td>₹25 Lakhs</td><td>+0.303</td></tr>
+          </table>
+
+          <p><strong>Total Utility of Optimal Product:</strong></p>
+          <div class="formula-box">
+            Total Utility = Constant + Utility(Diesel) + Utility(Manual) + Utility(Hatchback) + Utility(₹25L)<br>
+            = 8.497 + 0.240 + 0.153 + 0.231 + 0.303<br>
+            = <strong>9.424</strong>
+          </div>
+          <p>This is the highest achievable total utility score, making the <em>Diesel Manual Hatchback at ₹25 Lakhs</em> the ideal product configuration recommended for development.</p>
+
+          <div class="insight-box">
+            <strong>Final Product:</strong> A Diesel-powered, Manual transmission, Hatchback priced at ₹25 Lakhs. This configuration maximises consumer preference and aligns with urban Indian market realities — fuel efficiency, affordability, and compact design.
+          </div>
+        </div>
+        <div class="memory-box">
+          <div class="memory-box-title">🧠 Memory Tricks</div>
+          <ul>
+            <li><strong>Conjoint = "Considered Jointly"</strong> — consumers evaluate full product profiles, not individual attributes in isolation.</li>
+            <li><strong>Utility Rule:</strong> Highest positive utility in each attribute = most preferred level. Simple as picking the "winners" from each column.</li>
+            <li><strong>Optimal Product formula:</strong> Constant + sum of best utilities from each attribute = Total Utility score of ideal product.</li>
+            <li><strong>Importance Values sum to 100%</strong> — always verify this in exams. If not 100%, recheck your reading.</li>
+            <li><strong>Mnemonic for conjoint steps:</strong> <em>"DIAL"</em> — Design (orthogonal), Importance values, Attribute utilities, Launch (optimal product).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card" id="q6">
+    <div class="q-header" onclick="toggle('q6')">
+      <div class="q-num">Q6</div>
+      <div class="q-meta">
+        <div class="q-title">Decision Tree — Entropy, Information Gain, Overfitting & Bias-Variance</div>
+        <div class="q-tags">
+          <span class="badge badge-purple">Decision Tree</span>
+          <span class="badge badge-blue">Ensemble / ML</span>
+          <span class="badge badge-green">Sessions 10–17</span>
+        </div>
+        <div class="q-text">A decision tree classifies diabetic patients (0/1) based on glucose, BMI, and age. Answer conceptual and applied questions on entropy, information gain, class labels, tree paths, and the bias-variance tradeoff.</div>
+      </div>
+      <div class="q-toggle">
+        <button class="toggle-btn">Show Q + Answer</button>
+        <div class="toggle-icon">▼</div>
+      </div>
+    </div>
+    <div class="q-body">
+      <div class="q-section">
+        <div class="section-label">Model Answer</div>
+        <div class="answer-body">
+          <h4>a) Entropy and Information Gain in Decision Trees</h4>
+          <p><strong>Entropy</strong> is a measure of impurity or uncertainty in a dataset. It quantifies how mixed or disordered a node is in terms of the class labels (0 or 1). The formula is:</p>
+          <div class="formula-box">
+            Entropy (S) = − Σ pᵢ × log₂(pᵢ)<br><br>
+            Where pᵢ = proportion of instances belonging to class i.<br><br>
+            • Entropy = 0 → Pure node (all instances belong to one class) — perfect split<br>
+            • Entropy = 1 → Maximum impurity (50-50 split between classes)
+          </div>
+          <p><strong>Information Gain (IG)</strong> measures the reduction in entropy achieved by splitting the data on a particular attribute. The attribute with the highest information gain is chosen as the best split.</p>
+          <div class="formula-box">
+            Information Gain (A) = Entropy(Parent) − Σ [|Sᵥ|/|S| × Entropy(Sᵥ)]<br><br>
+            Where Sᵥ = subset of S after splitting on attribute A<br>
+            |Sᵥ|/|S| = proportion of samples in each child node
+          </div>
+          <p>In the given tree, the root node splits on <em>glucose ≤ 127.5</em> with entropy = 0.926 (high impurity). After splitting, the left subtree (glucose ≤ 127.5) has entropy = 0.72 (more pure), representing a meaningful reduction. This reduction in entropy quantifies the information gained by using glucose as the first split criterion — confirming it is the most discriminative attribute at the root level.</p>
+
+          <h4>b) Meaning of Class Labels (0 and 1)</h4>
+          <p>In this decision tree for a diabetes classification problem:</p>
+          <ul>
+            <li><strong>Class 0</strong> = Non-diabetic individual. A leaf node classified as Class 0 means the majority of instances in that leaf are individuals who do not have diabetes.</li>
+            <li><strong>Class 1</strong> = Diabetic individual. A leaf classified as Class 1 means the majority of cases in that terminal node are diabetic.</li>
+          </ul>
+          <p>Class labels influence classification at every level: at each split, the tree evaluates the condition (e.g., glucose ≤ 127.5) and directs instances to the left (True) or right (False) subtree. At every non-leaf node, the class label shown represents the <em>majority class</em> at that point — this is the prediction if the tree were pruned at that node. At leaf nodes, the class label is the <em>final prediction</em>. The value array [a, b] at each node shows the count of [Class 0, Class 1] instances at that node.</p>
+
+          <h4>c) Path from Root to Class = 1 Leaf Node</h4>
+          <p>Tracing the path that leads to Class = 1 classification from the decision tree:</p>
+          <p><strong>Path 1 (Right subtree — glucose > 127.5):</strong><br>
+          Root: glucose > 127.5 → (False branch, right side)<br>
+          → BMI ≤ 28.15: No (BMI > 28.15) → entropy = 0.9, class = 1<br>
+          → Further split: glucose > 158.5 → entropy = 0.544, class = 1</p>
+          <p><strong>Conditions required for Class 1 (Diabetic) classification:</strong></p>
+          <ul>
+            <li>High glucose level (> 127.5 at root) — the primary discriminator</li>
+            <li>Higher BMI (> 28.15) — indicating overweight/obese status</li>
+            <li>Further elevated glucose (> 158.5) strengthens the diabetic classification</li>
+          </ul>
+          <p>This path tells us that <em>high glucose combined with high BMI</em> are the key conditions that lead to a diabetic classification. This aligns perfectly with clinical understanding of Type 2 diabetes risk factors.</p>
+
+          <h4>d) Left vs. Right Subtree Performance (Entropy Comparison)</h4>
+          <p><strong>Left Subtree (glucose ≤ 127.5):</strong> Root entropy = 0.72 after first split. The subsequent nodes show entropy values of 0.201 and 0.088 (near-pure nodes at leaf level). This subtree is <em>highly effective</em> at classifying non-diabetic individuals (Class 0) with low entropy, meaning most individuals with glucose ≤ 127.5 are clearly non-diabetic.</p>
+          <p><strong>Right Subtree (glucose > 127.5):</strong> Post-split entropy = 0.833, with leaf entropies around 0.544–0.985. The right subtree has <em>higher entropy overall</em>, indicating that high-glucose individuals are more heterogeneous — not all are diabetic. Additional attributes like BMI and further glucose thresholds are needed to reduce entropy and achieve purer leaf nodes.</p>
+          <p><strong>Conclusion:</strong> The left subtree (glucose ≤ 127.5) performs better in terms of purity, while the right subtree requires deeper splitting to achieve acceptable classification accuracy. This makes glucose the most powerful initial discriminator, but insufficient on its own for classifying the high-glucose group.</p>
+
+          <h4>e) Overfitting and the Bias-Variance Tradeoff</h4>
+          <p><strong>Overfitting occurs</strong> when the decision tree grows too deep with many splits. A deeply grown tree memorises every pattern in the training data — including random noise — and fails to generalise to new/unseen data.</p>
+          <p><strong>Bias-Variance Tradeoff:</strong></p>
+          <ul>
+            <li><strong>Bias</strong> = Error from overly simplistic assumptions. A shallow tree has <em>high bias</em> (underfitting) — it misses important patterns.</li>
+            <li><strong>Variance</strong> = Error from sensitivity to small fluctuations in training data. A very deep tree has <em>high variance</em> (overfitting) — it captures noise as signal.</li>
+          </ul>
+          <div class="formula-box">
+            Total Error = Bias² + Variance + Irreducible Noise<br><br>
+            Ideal model: Low Bias + Low Variance = Optimal generalisation
+          </div>
+          <p>In the given tree, if more splits are added (e.g., going beyond glucose, BMI, and age to include finer conditions), the training accuracy improves dramatically, but the test/validation accuracy degrades — the hallmark of overfitting.</p>
+          <p><strong>Ways to prevent overfitting in decision trees:</strong></p>
+          <ul>
+            <li><strong>Pruning:</strong> Pre-pruning (stop splitting when a minimum number of samples is reached) or Post-pruning (grow full tree, then remove branches that provide little power) — also called cost-complexity pruning.</li>
+            <li><strong>Setting max_depth:</strong> Limit the number of levels the tree can grow.</li>
+            <li><strong>Minimum samples per leaf:</strong> Require a minimum number of training instances in each leaf node.</li>
+            <li><strong>Cross-validation:</strong> Use k-fold cross-validation to evaluate model performance on unseen data during training.</li>
+            <li><strong>Ensemble methods:</strong> Random Forests or Gradient Boosting build multiple trees and aggregate predictions, reducing variance significantly while maintaining low bias.</li>
+          </ul>
+
+          <div class="insight-box">
+            <strong>Key Insight:</strong> The bias-variance tradeoff is the fundamental challenge in machine learning. For decision trees specifically, the solution is not a single fully-grown tree but ensembles (Random Forest, XGBoost) that combine the predictions of many simpler trees to achieve both accuracy and generalisation.
+          </div>
+        </div>
+        <div class="memory-box">
+          <div class="memory-box-title">🧠 Memory Tricks</div>
+          <ul>
+            <li><strong>Entropy rule:</strong> E = 0 → Pure (one class only) | E = 1 → Maximum mess (50-50). "Zero entropy = Zero mess."</li>
+            <li><strong>Information Gain = Parent Entropy − (Weighted Child Entropies).</strong> Think: "How much disorder did I remove by splitting here?"</li>
+            <li><strong>Bias-Variance see-saw:</strong> Imagine a seesaw — when one goes up, the other goes down. Deep tree = low bias, high variance. Shallow tree = high bias, low variance.</li>
+            <li><strong>Overfitting mnemonic:</strong> <em>"Overfitting = Over-remembering."</em> The model remembers training examples instead of learning patterns.</li>
+            <li><strong>Prevention acronym:</strong> <em>"PMAX-C"</em> — Pruning, Max depth, Minimum samples, Cross-validation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end container -->
+
+<footer>
+  MBA 2024–26 · Sem IV ML Exam Prep<br>
+</footer>
+
+<script>
+function toggle(id) {
+  const card = document.getElementById(id);
+  const isActive = card.classList.contains('active');
+  // Close all
+  document.querySelectorAll('.q-card').forEach(c => c.classList.remove('active'));
+  // Toggle target
+  if (!isActive) card.classList.add('active');
+}
+</script>
+</body>
+</html>
